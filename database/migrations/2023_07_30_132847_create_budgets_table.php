@@ -1,0 +1,46 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('budgets', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_id');
+            $table->foreignId('thirdparty_id');
+            $table->date('approved_date')->nullable();
+            $table->integer('fiscal_year');
+            $table->string('number', 25);
+            $table->foreignId('state_id');
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->foreign('thirdparty_id')
+                ->references('id')
+                ->on('thirdparties');
+
+            $table->foreign('company_id')
+                ->references('id')
+                ->on('companies');
+
+            $table->foreign('state_id')
+                ->references('id')
+                ->on('states');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('budgets');
+    }
+};

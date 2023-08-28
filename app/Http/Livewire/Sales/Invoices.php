@@ -1,0 +1,197 @@
+<?php
+
+namespace App\Http\Livewire\Sales;
+
+use App\Classes\PdfInvoice;
+use App\Exports\SalesInvoicesExport;
+use App\Models\SalesInvoice;
+use App\Notifications\SendInvoice;
+use Livewire\Component;
+use App\Traits\WithSorting;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Notification;
+use Livewire\WithPagination;
+
+class Invoices extends Component
+{
+    use WithPagination;
+    use WithSorting;
+
+    public $search;
+    public $selected;
+    public $filters;
+    public $filter_states;
+    public $filter_date;
+    public $working_fiscal_year;
+    public $filter_thirdparties;
+    public $paid_date;
+    public $email_bcc;
+    public $empty_email_invoices;
+    public $email_invoices;
+
+    public function mount()
+    {
+        $this->sortBy = 'number';
+        $this->sortDirection = 'desc';
+        $this->filter_date = [
+            0 => null,
+            1 => null,
+            2 => null,
+        ];
+        $this->selected = [];
+        $this->working_fiscal_year = session('working_year');
+    }
+
+    public function deleteFilter()
+    {
+        $this->filter_date = [
+            0 => [],
+            1 => null,
+            2 => null,
+        ];
+        $this->filter_states = [];
+        $this->reset(['filter_thirdparties']);
+        $this->resetPage();
+    }
+
+    public function filterInvoices()
+    {
+        $this->resetPage();
+        $this->dispatchBrowserEvent('filtermodal', ['open' => false]);
+    }
+
+    public function excelExport() {
+        $export = new SalesInvoicesExport($this->filters);
+        return $export->download();
+    }
+    public function generatePDF()
+    {
+        ini_set('max_execution_time', 120);
+        $this->selected = Arr::where($this->selected, function($value, $key) {
+            return $value;
+        });
+
+        if (length($this->selected) > 0) {
+            $invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected)], ['sales_invoices_products', 'company', 'banks_account']);
+            $this->selected=[];
+            if (length($invoices) > 1) {
+                $vcRutaFic = sys_get_temp_dir().'/';
+                $zip = new \ZipArchive();
+                $zipname = 'facturas.zip';
+                $zipurl = $vcRutaFic . $zipname;
+                if ($zip->open($zipurl, \ZipArchive::CREATE) !== TRUE) {
+                    exit("cannot open <$zipurl>\n");
+                }
+
+                foreach ($invoices as $invoice) {
+                    $pdf = PdfInvoice::generatePDF($invoice);
+                    $zip->addFromString('Factura-'.$invoice->number.'.pdf', $pdf);
+                }
+                $zip->close();
+                $zip_content = file_get_contents($zipurl);
+                unlink($zipurl);
+                $this->dispatchBrowserEvent('buttondd', ['open' => false]);
+                return response()->streamDownload(
+                    fn () => print($zip_content),
+                    'facturas.zip',
+                    ['Content-Type' => 'application/zip']
+                );
+            } else {
+                $invoice = $invoices->first();
+                $pdf = PdfInvoice::generatePDF($invoice);
+                $this->dispatchBrowserEvent('buttondd', ['open' => false]);
+                return response()->streamDownload(
+                    fn () => print($pdf),
+                    'Factura-'.$invoice->number.'.pdf',
+                    ['Content-Type' => 'application/pdf']
+                );
+            }
+
+        } else {
+            $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_invoices_selected'), 'type' => 'info']);
+        }
+    }
+    public function markPaidInvoices()
+    {
+        $this->selected = Arr::where($this->selected, function($value, $key) {
+            return $value;
+        });
+        if (length($this->selected) > 0) {
+            if ($this->paid_date) {
+                $paid_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'states_ids' => [config('constants.states.paid')]], []);
+                if (length($paid_invoices) > 0) {
+                    $this->dispatchBrowserEvent('notify', ['content' => __('sales.paid_invoices_selected'), 'type' => 'error']);
+                } else {
+                    SalesInvoice::whereIn('id', array_keys($this->selected))->update(['state_id' => config('constants.states.paid'), 'paid_date' => today()]);
+                    $this->selected=[];
+                }
+
+            } else {
+                $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_date_selected'), 'type' => 'error']);
+            }
+
+        } else {
+            $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_invoices_selected'), 'type' => 'info']);
+        }
+        $this->dispatchBrowserEvent('paidmodal', ['open' => false]);
+    }
+    public function sendInvoicesModal()
+    {
+        $this->selected = Arr::where($this->selected, function($value, $key) {
+            return $value;
+        });
+        if (length($this->selected) > 0) {
+            $this->empty_email_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'with_out_invoice_email' => true], ['thirdparties']);
+            $this->email_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'with_invoice_email' => true], []);
+            $this->dispatchBrowserEvent('sendmodal', ['open' => true]);
+        } else {
+            $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_invoices_selected'), 'type' => 'info']);
+        }
+    }
+    public function sendInvoices()
+    {
+        ini_set('max_execution_time', 120);
+        if (length($this->selected) > 0 && length($this->email_invoices) > 0) {
+            foreach ($this->email_invoices as $invoice) {
+                $emails = explode(',', $invoice->email);
+                $emails = ['rsimonru@gmail.com'];
+                $emails_bcc = explode(',', $this->email_bcc);
+                Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $invoice, from: null, bcc: $emails_bcc));
+                $invoice->sent_date = empty($invoice->sent_date) ? today() : $invoice->sent_date;
+                $invoice->state_id = ($invoice->state_id == config('constants.states.pending')) ? config('constants.states.sent') : $invoice->state_id;
+                $invoice->save();
+            }
+            $this->selected=[];
+            $this->dispatchBrowserEvent('notify', ['content' => trans_choice('sales.invoices_sent_success', 2), 'type' => 'info']);
+        } else {
+            $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_invoices_selected'), 'type' => 'info']);
+        }
+        $this->dispatchBrowserEvent('sendmodal', ['open' => false]);
+    }
+    public function updated($name, $value)
+    {
+        if ($name == 'working_fiscal_year') {
+            session(['working_year' => $value]);
+        }
+    }
+
+    public function render()
+    {
+        $this->filters=[
+            'company_id' => session('company')->id,
+            'search' => $this->search,
+            'states_ids' => $this->filter_states,
+            'date' => !empty($this->filter_date[0]) ? $this->filter_date : [],
+            'fiscal_year' => $this->working_fiscal_year,
+            'thirdparties_ids' => $this->filter_thirdparties,
+        ];
+        $invoices = SalesInvoice::emtGet(0, 0, [$this->sortBy => $this->sortDirection], $this->filters, ['thirdparty', 'state', 'sales_invoices_products']);
+        $sumary = SalesInvoice::emtGetSummary($this->filters);
+
+        return view('livewire.sales.invoices', [
+            'invoices' => $invoices,
+            'sumary' => $sumary,
+        ]);
+    }
+}

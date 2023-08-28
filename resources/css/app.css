@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=fallback');
+
+/* Line Awesome */
+@import "line-awesome/dist/line-awesome/css/line-awesome.css";
+
+/* Font Awesome */
+@import "@fortawesome/fontawesome-free/css/all.css";
+
+/* Quill */
+/* @import "quill/dist/quill.snow.css"; */
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+
+/* Additional styles */
+@import 'additional-styles/utility-patterns.css';
+@import 'additional-styles/range-slider.css';
+@import 'additional-styles/toggle-switch.css';
+@import 'additional-styles/flatpickr.css';
+@import 'additional-styles/alerts.css';
+@import 'additional-styles/badges.css';
+@import 'additional-styles/cards.css';
+@import 'additional-styles/checkbox.css';
+@import 'additional-styles/footer.css';
+@import 'additional-styles/input-groups.css';
+@import 'additional-styles/table.css';
+@import 'additional-styles/tabs.css';
+@import 'additional-styles/theme.css';
+
+@import 'muniges.css';
+
+@import 'tailwindcss/utilities';
+
+/* See Alpine.js: https://github.com/alpinejs/alpine#x-cloak */
+[x-cloak=""] {
+    display: none;
+}
+
+@media screen and (max-width: theme('screens.lg')) {
+    [x-cloak="lg"] { display: none; }
+}

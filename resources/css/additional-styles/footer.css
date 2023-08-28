@@ -1,0 +1,92 @@
+/*
+Footer Bar
+*/
+.dark .footer-bar {
+    @apply bg-gray-800;
+  }
+
+  .footer-bar {
+    @apply fixed z-10 right-0 bottom-0 left-0 bg-white flex items-center h-20 px-5 shadow;
+    transition-property: left, right;
+    @apply duration-200 ease-linear;
+  }
+
+  @media screen(sm) {
+    .footer-bar {
+      @apply px-10;
+      left: 130px;
+
+      &.absolute {
+        @apply left-0 right-0;
+      }
+    }
+
+    .menu-icon-only {
+      .footer-bar {
+        left: 80px;
+
+        &.absolute {
+          @apply left-0 right-0;
+        }
+      }
+    }
+
+    .menu-wide {
+      .footer-bar {
+        left: 310px;
+
+        &.absolute {
+          @apply left-0 right-0;
+        }
+      }
+    }
+  }
+
+  .menu-hidden {
+    .footer-bar {
+      @apply left-0 right-0;
+    }
+  }
+
+  [dir="rtl"] {
+    @media screen(sm) {
+      .footer-bar {
+        @apply left-0;
+        right: 130px;
+
+        &.absolute {
+          @apply left-0 right-0;
+        }
+      }
+    }
+
+    @media screen(sm) {
+      &.menu-icon-only {
+        .footer-bar {
+          @apply left-0;
+          right: 80px;
+
+          &.absolute {
+            @apply left-0 right-0;
+          }
+        }
+      }
+
+      &.menu-wide {
+        .footer-bar {
+          @apply left-0;
+          right: 310px;
+
+          &.absolute {
+            @apply left-0 right-0;
+          }
+        }
+      }
+    }
+
+    &.menu-hidden {
+      .footer-bar {
+        @apply left-0 right-0;
+      }
+    }
+  }

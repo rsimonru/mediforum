@@ -1,0 +1,160 @@
+/*
+Table
+*/
+.dark .table {
+    tbody {
+      tr {
+        @apply border-gray-900;
+
+        &.row_selected {
+          @apply bg-primary-900 bg-opacity-50;
+
+          &:hover {
+            @apply bg-primary-900 bg-opacity-50;
+          }
+        }
+      }
+    }
+
+    &_striped {
+      tbody {
+        tr {
+          &:nth-of-type(odd) {
+            @apply bg-gray-900;
+          }
+        }
+      }
+    }
+
+    &_bordered {
+      @apply border border-gray-900;
+
+      thead {
+        th {
+          @apply border border-gray-900;
+        }
+      }
+
+      tbody {
+        td {
+          @apply border border-gray-900;
+        }
+      }
+    }
+
+    &_hoverable {
+      tbody {
+        tr {
+          &:hover {
+            @apply bg-primary-900 bg-opacity-50;
+          }
+        }
+      }
+    }
+  }
+
+  .table {
+    thead {
+      @apply font-heading text-primary;
+
+      th {
+        @apply p-2;
+      }
+    }
+
+    tbody {
+      tr {
+        @apply border-t border-gray-200;
+
+        th {
+          @apply p-2;
+        }
+
+        td {
+          @apply px-2 py-3;
+        }
+
+        &.row_selected {
+          @apply bg-primary-100;
+
+          &:hover {
+            @apply bg-primary-100;
+          }
+        }
+      }
+    }
+
+    &_striped {
+      tbody {
+        tr {
+          &:nth-of-type(odd) {
+            @apply bg-gray-100;
+          }
+        }
+      }
+    }
+
+    &_bordered {
+      @apply border border-gray-200;
+
+      thead {
+        th {
+          @apply border border-gray-200;
+        }
+      }
+
+      tbody {
+        td {
+          @apply border border-gray-200;
+        }
+      }
+    }
+
+    &_borderless {
+      tbody {
+        tr {
+          @apply border-none;
+        }
+      }
+    }
+
+    &_hoverable {
+      tbody {
+        tr {
+          &:hover {
+            @apply bg-gray-100;
+          }
+        }
+      }
+    }
+
+    &_list {
+      th,
+      td {
+        &:first-child {
+          @apply pl-0;
+        }
+
+        &:last-child {
+          @apply pr-0;
+        }
+      }
+    }
+  }
+
+  [dir="rtl"] {
+    .table {
+      &_list {
+        th,
+        td {
+          &:first-child {
+            @apply pl-2 pr-0;
+          }
+
+          &:last-child {
+            @apply pr-2 pl-0;
+          }
+        }
+      }
+    }
+  }

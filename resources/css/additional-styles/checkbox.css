@@ -1,0 +1,178 @@
+/*
+Switch
+*/
+.dark .switch {
+    input {
+      + span {
+        @apply bg-gray-700;
+      }
+    }
+
+    &_outlined {
+      input {
+        + span {
+          @apply bg-transparent;
+        }
+      }
+    }
+  }
+
+  .switch {
+    @apply relative flex items-center font-normal cursor-pointer;
+
+    input {
+      @apply absolute top-0 opacity-0;
+
+      + span {
+        @apply relative flex items-center top-0 left-0 w-10 h-6 bg-gray-300 rounded-full;
+        @apply transition-all duration-200 ease-linear;
+
+        &:before {
+          @apply block w-4 h-4 ml-1 bg-white rounded-full;
+          content: "";
+          @apply transition-all duration-200 ease-linear;
+        }
+
+        + span {
+          @apply ml-2;
+        }
+      }
+
+      &:checked {
+        + span {
+          @apply bg-primary;
+
+          &:before {
+            @apply border-primary;
+            margin-left: calc(1.25rem - 1px);
+          }
+        }
+      }
+    }
+
+    &_outlined {
+      input {
+        + span {
+          @apply bg-transparent border border-gray-300;
+
+          &:before {
+            @apply bg-gray-300;
+          }
+        }
+
+        &:checked {
+          + span {
+            @apply bg-transparent border-primary;
+
+            &:before {
+              @apply bg-primary;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  [dir="rtl"] {
+    .switch {
+      input {
+        + span {
+          @apply left-auto right-0;
+
+          &:before {
+            @apply ml-0 mr-1;
+          }
+
+          + span {
+            @apply ml-0 mr-2;
+          }
+        }
+
+        &:checked {
+          + span {
+            &:before {
+              @apply ml-0;
+              margin-right: calc(1.25rem - 1px);
+            }
+          }
+        }
+      }
+    }
+  }
+
+/*
+Custom Checkbox
+*/
+.custom-checkbox {
+    @apply relative flex items-center font-normal text-base cursor-pointer;
+
+    input {
+      @apply absolute top-0 opacity-0;
+
+      + span {
+        @apply relative left-0 w-5 h-5;
+
+        &:before {
+          @apply absolute top-0 left-0 w-5 h-5 border border-gray-300 rounded;
+          content: "";
+        }
+
+        + span {
+          @apply pl-2;
+        }
+      }
+
+      &:checked {
+        + span {
+          &:before {
+            @apply border-primary;
+          }
+
+          &:after {
+            @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2;
+            background: url(../../images/check.svg);
+            width: 10px;
+            height: 10px;
+            content: "";
+            @apply transition-all duration-200 ease-linear;
+          }
+        }
+      }
+
+      &[partial] {
+        + span {
+          &:after {
+            background: url(../../images/check-partial.svg);
+          }
+        }
+      }
+    }
+
+    &:hover {
+      input {
+        + span {
+          &:before {
+            @apply border-primary;
+          }
+        }
+      }
+    }
+  }
+
+  [dir="rtl"] {
+    .custom-checkbox {
+      input {
+        + span {
+          @apply left-auto right-0;
+
+          &:before {
+            @apply left-auto right-0;
+          }
+
+          + span {
+            @apply pl-0 pr-2;
+          }
+        }
+      }
+    }
+  }

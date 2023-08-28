@@ -1,0 +1,134 @@
+/*
+Input Group
+*/
+.dark .input-group {
+    .input-addon {
+      @apply bg-gray-800 border-gray-700;
+
+      &-prepend {
+        border-right-color: transparent;
+      }
+
+      &-append {
+        border-left-color: transparent;
+      }
+    }
+
+    input {
+      + input {
+        border-left-color: transparent;
+      }
+    }
+  }
+
+  .input-group {
+    @apply flex w-full;
+
+    .input-group-item {
+      &:not(:first-child) {
+        @apply rounded-tl-none rounded-bl-none;
+      }
+
+      &:not(:last-child) {
+        @apply rounded-tr-none rounded-br-none;
+      }
+    }
+
+    .input-addon {
+      @apply inline-flex whitespace-nowrap items-center bg-gray-100 border border-gray-300 px-4 rounded text-gray-500;
+
+      &-prepend {
+        border-right-color: transparent;
+      }
+
+      &-append {
+        border-left-color: transparent;
+      }
+    }
+
+    .btn {
+      @apply rounded whitespace-nowrap;
+
+      + .btn {
+        border-left-color: theme("colors.white");
+      }
+    }
+
+    input {
+      + input {
+        border-left-color: transparent;
+      }
+    }
+  }
+
+  [dir="rtl"] {
+    .input-group {
+      .input-group-item {
+        &:not(:first-child) {
+          @apply rounded-tr-none rounded-br-none;
+        }
+
+        &:first-child {
+          @apply rounded-tr rounded-br;
+        }
+
+        &:not(:last-child) {
+          @apply rounded-tl-none rounded-bl-none;
+        }
+
+        &:last-child {
+          @apply rounded-tl rounded-bl;
+        }
+      }
+
+      .input-addon {
+        &-prepend {
+          border-left-color: transparent;
+          border-right-color: theme("colors.gray.300");
+        }
+
+        &-append {
+          border-right-color: transparent;
+          border-left-color: theme("colors.gray.300");
+        }
+      }
+
+      .btn {
+        + .btn {
+          border-left-color: theme("colors.gray.300");
+          border-right-color: theme("colors.white");
+        }
+      }
+
+      input {
+        + input {
+          border-left-color: theme("colors.gray.300");
+          border-right-color: transparent;
+
+          &:focus {
+            @apply border-primary;
+          }
+        }
+      }
+    }
+
+    &.dark {
+      .input-group {
+        .input-addon {
+          &-prepend {
+            border-right-color: theme("colors.gray.700");
+          }
+
+          &-append {
+            border-left-color: theme("colors.gray.700");
+          }
+        }
+      }
+
+      input {
+        + input {
+          border-left-color: theme("colors.gray.700");
+        }
+      }
+    }
+  }

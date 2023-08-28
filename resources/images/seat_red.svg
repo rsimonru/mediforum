@@ -1,0 +1,9 @@
+<svg version="1.1" transform="rotate(0)" fill="#f93a3a" id="1" class="seat " onmouseover="showHoverTaquilla(1,0);" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+    x="0px" y="0px" viewBox="0 0 380 380" enable-background="new 0 0 380 380" xml:space="preserve">
+    <g>
+        <path stroke="#2D2D2D" stroke-width="10.1551" stroke-miterlimit="10" d="M312.491,262.367 c0,6.063-4.554,10.978-10.17,10.978H77.746c-5.617,0-10.17-4.915-10.17-10.978V19.978C67.576,13.915,72.129,9,77.746,9h224.576 c5.616,0,10.17,4.915,10.17,10.978V262.367z"></path>
+        <path stroke="#2D2D2D" stroke-width="10" stroke-miterlimit="10" d="M64.508,250.514 c0,8.182-5.964,14.816-13.322,14.816H22.322C14.964,265.33,9,258.695,9,250.514V23.815C9,15.633,14.964,9,22.322,9h28.864 c7.357,0,13.322,6.633,13.322,14.815V250.514z"></path>
+        <path stroke="#2D2D2D" stroke-width="10" stroke-miterlimit="10" d="M371,250.514 c0,8.182-5.965,14.816-13.322,14.816h-28.864c-7.358,0-13.322-6.635-13.322-14.816V23.815c0-8.183,5.964-14.815,13.322-14.815 h28.864C365.035,9,371,15.633,371,23.815V250.514z"></path> <path stroke="#2D2D2D" stroke-width="10" stroke-miterlimit="10" d="M9,268.077c0-7.832,6.73-14.177,15.031-14.177 L190,267.9l165.965-14c8.306,0,15.035,6.345,15.035,14.177v88.756c0,7.822-6.729,14.167-15.035,14.167H24.031 C15.73,371,9,364.655,9,356.833V268.077z"></path>
+    </g>
+    <text xmlns="http://www.w3.org/2000/svg" transform="matrix(1 0 0 1 0 199)" style="fill:#2D2D2D;font-size:145px;" x="50%" text-anchor="middle"></text>
+</svg>

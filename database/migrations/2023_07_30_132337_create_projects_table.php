@@ -1,0 +1,48 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('projects', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('company_id');
+            $table->foreignId('product_id')->nullable();
+            $table->string('name', 200)->nullable();
+            $table->foreignId('thirdparty_id');
+            $table->mediumText('description')->nullable();
+            $table->string('reference', 50)->nullable();
+            $table->json('month_values');
+            $table->integer('fiscal_year');
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->foreign('product_id')
+                ->references('id')
+                ->on('products');
+
+            $table->foreign('thirdparty_id')
+                ->references('id')
+                ->on('thirdparties');
+
+            $table->foreign('company_id')
+                ->references('id')
+                ->on('companies');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('projects');
+    }
+};
