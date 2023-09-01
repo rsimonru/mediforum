@@ -29,6 +29,7 @@ class Invoice extends Component
     public $thirdparty;
     public $email;
     public $email_bcc;
+    public $send_copy;
 
     protected function rules()
     {
@@ -73,6 +74,7 @@ class Invoice extends Component
             $this->line = (length($this->invoice->sales_invoices_products) >0 ) ? $this->invoice->sales_invoices_products->first() : new SalesInvoicesProduct();
             $this->thirdparty_id = $this->invoice->thirdparty->id;
             $this->email = $this->invoice->email;
+            $this->email_bcc = auth()->user()->email;
         } else {
             $this->invoice = new SalesInvoice();
             $this->line = new SalesInvoicesProduct();
@@ -114,12 +116,16 @@ class Invoice extends Component
         if (empty($this->email)) {
             $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_email'), 'type' => 'error']);
         } else {
-            $validator = Validator::make(['email' => $this->email], ['email' => ['nullable', new Emails]]);
+            $validator = Validator::make([
+                'email' => $this->email], ['email' => ['nullable', new Emails],
+                'email_bcc' => $this->email_bcc], ['email_bcc' => ['nullable', new Emails],
+            ]);
             $validator->validate();
 
             $emails = explode(',', $this->email);
             $emails = ['rsimonru@gmail.com'];
-            Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $this->invoice, from: null, bcc: null));
+            $emails_bcc = ($this->send_copy) ? explode(',', $this->email_bcc) : [];
+            Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $this->invoice, from: null, bcc: $emails_bcc));
             $this->invoice->sent_date = empty($this->invoice->sent_date) ? today() : $this->invoice->sent_date;
             $this->invoice->state_id = ($this->invoice->state_id == config('constants.states.pending')) ? config('constants.states.sent') : $this->invoice->state_id;
             $this->invoice->save();

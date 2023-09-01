@@ -33,7 +33,8 @@ class Project extends Model
         int $records_in_page = 0,
         array $sort = [],
         ?array $filters = [],
-        array $with = []
+        array $with = [],
+        string $paginatorName = 'page'
     ) {
 
         $query = static::select('projects.*', 't.legal_form')
@@ -49,7 +50,7 @@ class Project extends Model
             $query->orderBy($key, $value);
         }
 
-        return static::getModelData($query, $model_id, $records_in_page, $with);
+        return static::getModelData($query, $model_id, $records_in_page, $with, $paginatorName);
     }
 
     public static function dlApplyFilters(

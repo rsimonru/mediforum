@@ -35,6 +35,9 @@
         hr {
             font-weight: bold;
         }
+        code ul {
+            margin-left: 1em;
+        }
         @page {
             header: page-header;
             footer: page-footer;
@@ -56,22 +59,38 @@
 
     <table width="100%" class="mb-4">
         <tr>
-            <td width="50%" class="text-xl" style="color: rgb(20, 83, 136);">{{ $company->legal_form }}</td>
-            <td width="30%" class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE PRESUPUESTO</span></td>
-            <td width="20%" class="right">{{ $budget->number }}</td>
-        </tr>
-        <tr>
-            <td>{{ $company->address }}</td>
-            <td class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">FECHA</span></td>
-            <td class="right">{{ $budget->created_at->format('d/m/Y') }}</td>
-        </tr>
-        <tr>
-            <td>{{ $company->zip }} {{ $company->town }}</td>
-            <td class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE PEDIDO</span></td>
-            <td class="right">{{ $budget->reference }}</td>
-        </tr>
-        <tr>
-            <td colspan="3">CIF: {{ $company->vat }}</td>
+            <td width="50%">
+                <table>
+                    <tr>
+                        <td ><span class="text-xl" style="color: rgb(20, 83, 136);">{{ strtoupper($company->legal_form) }}</span></td>
+                    </tr>
+                    <tr>
+                        <td>{{ $company->address }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ $company->zip }} {{ $company->town }}</td>
+                    </tr>
+                    <tr>
+                        <td>CIF: {{ $company->vat }}</td>
+                    </tr>
+                </table>
+            </td>
+            <td width="50%">
+                <table>
+                    <tr>
+                        <td width="30%" class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE PRESUPUESTO</span></td>
+                        <td width="20%" class="right">{{ $budget->number }}</td>
+                    </tr>
+                    <tr>
+                        <td class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">FECHA</span></td>
+                        <td class="right">{{ $budget->created_at->format('d/m/Y') }}</td>
+                    </tr>
+                    <tr>
+                        <td class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE PEDIDO</span></td>
+                        <td class="right">{{ $budget->reference }}</td>
+                    </tr>
+                </table>
+            </td>
         </tr>
     </table>
     <table width="100%" class="mb-4">

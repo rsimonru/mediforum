@@ -129,6 +129,10 @@
             <div class="flex lg:flex-nowrap flex-wrap w-full">
                 <x-input label="{{ __('generic.email') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-4/12 w-full" wire:model.defer="email" ></x-input>
             </div>
+            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                <x-checkbox classElement="flex w-2/6 flex-grow mr-2" label="{{ __('sales.send_copy') }}" type="switch" value="1" wire:model.defer="send_copy"></x-checkbox>
+                <x-input label="e-mail" skin="input_element" :edit="true" classElement="flex-grow w-4/6 w-full" wire:model.defer="email_bcc" ></x-input>
+            </div>
         </x-slot>
         <x-slot name="buttons">
             <x-button wire:click="sendPDF" :hideText="false" icon="send">

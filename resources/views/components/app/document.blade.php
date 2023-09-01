@@ -1,3 +1,6 @@
+@props([
+    'buttonsWidth', 'breadcrumbsWidth'
+])
 @php
     $buttonsWidth = $buttonsWidth ?? 'lg:w-2/3';
     $breadcrumbsWidth = $breadcrumbsWidth ?? 'lg:w-2/3';

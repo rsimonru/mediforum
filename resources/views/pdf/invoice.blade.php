@@ -53,30 +53,45 @@
             </div>
         </div>
     </htmlpageheader>
-
     <table width="100%" class="mb-4">
         <tr>
-            <td width="50%" class="text-xl" style="color: rgb(20, 83, 136);">{{ $company->legal_form }}</td>
-            <td width="30%" class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE FACTURA</span></td>
-            <td width="20%" class="right">{{ $invoice->number }}</td>
-        </tr>
-        <tr>
-            <td>{{ $company->address }}</td>
-            <td class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">FECHA</span></td>
-            <td class="right">{{ $invoice->invoice_date->format('d/m/Y') }}</td>
-        </tr>
-        <tr>
-            <td>{{ $company->zip }} {{ $company->town }}</td>
-            <td class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE PEDIDO</span></td>
-            <td class="right">{{ $invoice->reference }}</td>
-        </tr>
-        <tr>
-            <td colspan="3">CIF: {{ $company->vat }}</td>
+            <td width="50%">
+                <table>
+                    <tr>
+                        <td ><span class="text-xl" style="color: rgb(20, 83, 136);">{{ strtoupper($company->legal_form) }}</span></td>
+                    </tr>
+                    <tr>
+                        <td>{{ $company->address }}</td>
+                    </tr>
+                    <tr>
+                        <td>{{ $company->zip }} {{ $company->town }}</td>
+                    </tr>
+                    <tr>
+                        <td>CIF: {{ $company->vat }}</td>
+                    </tr>
+                </table>
+            </td>
+            <td width="50%">
+                <table>
+                    <tr>
+                        <td width="30%" class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE FACTURA</span></td>
+                        <td width="20%" class="right">{{ $invoice->number }}</td>
+                    </tr>
+                    <tr>
+                        <td class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">FECHA</span></td>
+                        <td class="right">{{ $invoice->invoice_date->format('d/m/Y') }}</td>
+                    </tr>
+                    <tr>
+                        <td class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE PEDIDO</span></td>
+                        <td class="right">{{ $invoice->reference }}</td>
+                    </tr>
+                </table>
+            </td>
         </tr>
     </table>
     <table width="100%" class="mb-4">
         <tr>
-            <td width="40%"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">FACTURAR A</span></td>
+            <td width="40%"><span class="text-xl" style="color: rgb(20, 83, 136);">FACTURAR A</span></td>
         </tr>
         <tr>
             <td>{{ $invoice->legal_form }}</td>
@@ -91,7 +106,6 @@
             <td>CIF: {{ $invoice->vat }}</td>
         </tr>
     </table>
-
 
     <div class="w-full mb-4" >
         <span class="w-full text-xl" style="color: rgb(20, 83, 136);">CONCEPTO</span>

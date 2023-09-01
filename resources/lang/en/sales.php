@@ -38,6 +38,7 @@ return [
     'budget_sent_success' => 'Budget sent successfully',
 
     'send_cc_to' => 'Send copy to',
+    'send_copy' => 'Send copy',
 
     'delete_budget' => 'Delete budget',
     'delete_invoice' => 'Delete invoice',

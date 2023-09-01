@@ -206,7 +206,8 @@
                 @endif
             </div>
             <div class="flex lg:flex-nowrap flex-wrap w-full">
-                <x-input label="{{ __('sales.send_cc_to') }}" skin="input_element" :edit="true" classElement="flex-grow w-full" wire:model.defer="email_bcc" ></x-input>
+                <x-checkbox classElement="flex w-2/6 flex-grow mr-2" label="{{ __('sales.send_copy') }}" type="switch" value="1" wire:model.defer="send_copy"></x-checkbox>
+                <x-input label="e-mail" skin="input_element" :edit="true" classElement="flex-grow w-4/6 w-full" wire:model.defer="email_bcc" ></x-input>
             </div>
         </x-slot>
         <x-slot name="buttons">

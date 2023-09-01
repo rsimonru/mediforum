@@ -82,9 +82,9 @@ class Thirdparty extends Component
             'company_id' => session('company')->id,
             'thirdparty_id' => empty($this->thirdparty_id) ? -1 : $this->thirdparty_id,
         ];
-        $thirdparty_invoices = SalesInvoice::emtGet(0, 10, ['invoice_date' => 'desc'], $filters, ['state']);
-        $thirdparty_budgets = Budget::emtGet(0, 10, ['created_at' => 'desc'], $filters, ['state']);
-        $thirdparty_services = Project::emtGet(0, 10, ['id' => 'desc'], $filters, ['thirdparty']);
+        $thirdparty_invoices = SalesInvoice::emtGet(0, 10, ['invoice_date' => 'desc'], $filters, ['state'], 'pageInvoices');
+        $thirdparty_budgets = Budget::emtGet(0, 10, ['created_at' => 'desc'], $filters, ['state'], 'pageBudgets');
+        $thirdparty_services = Project::emtGet(0, 10, ['id' => 'desc'], $filters, ['thirdparty'], 'pageProjects');
         return view('livewire.thirdparties.thirdparty', [
             'thirdparty_invoices' => $thirdparty_invoices,
             'thirdparty_budgets' => $thirdparty_budgets,

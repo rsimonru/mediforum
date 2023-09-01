@@ -6,11 +6,13 @@ use App\Classes\PdfInvoice;
 use App\Exports\SalesInvoicesExport;
 use App\Models\SalesInvoice;
 use App\Notifications\SendInvoice;
+use App\Rules\Emails;
 use Livewire\Component;
 use App\Traits\WithSorting;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Validator;
 use Livewire\WithPagination;
 
 class Invoices extends Component
@@ -29,6 +31,7 @@ class Invoices extends Component
     public $email_bcc;
     public $empty_email_invoices;
     public $email_invoices;
+    public $send_copy;
 
     public function mount()
     {
@@ -41,6 +44,7 @@ class Invoices extends Component
         ];
         $this->selected = [];
         $this->working_fiscal_year = session('working_year');
+        $this->email_bcc = auth()->user()->email;
     }
 
     public function deleteFilter()
@@ -142,7 +146,7 @@ class Invoices extends Component
             return $value;
         });
         if (length($this->selected) > 0) {
-            $this->empty_email_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'with_out_invoice_email' => true], ['thirdparties']);
+            $this->empty_email_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'with_out_invoice_email' => true], ['thirdparty']);
             $this->email_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'with_invoice_email' => true], []);
             $this->dispatchBrowserEvent('sendmodal', ['open' => true]);
         } else {
@@ -153,10 +157,12 @@ class Invoices extends Component
     {
         ini_set('max_execution_time', 120);
         if (length($this->selected) > 0 && length($this->email_invoices) > 0) {
+            $validator = Validator::make(['email_bcc' => $this->email_bcc], ['email_bcc' => ['nullable', new Emails]], [], ['email_bcc' => 'e-mail']);
+            $validator->validate();
             foreach ($this->email_invoices as $invoice) {
                 $emails = explode(',', $invoice->email);
                 $emails = ['rsimonru@gmail.com'];
-                $emails_bcc = explode(',', $this->email_bcc);
+                $emails_bcc = ($this->send_copy) ? explode(',', $this->email_bcc) : [];
                 Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $invoice, from: null, bcc: $emails_bcc));
                 $invoice->sent_date = empty($invoice->sent_date) ? today() : $invoice->sent_date;
                 $invoice->state_id = ($invoice->state_id == config('constants.states.pending')) ? config('constants.states.sent') : $invoice->state_id;

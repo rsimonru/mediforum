@@ -38,6 +38,7 @@ return [
     'budget_sent_success' => 'Presupuesto enviado correctamente',
 
     'send_cc_to' => 'Enviar copia a',
+    'send_copy' => 'Enviar copia',
 
     'delete_budget' => 'Borrar presupuesto',
     'delete_invoice' => 'Borrar factura',

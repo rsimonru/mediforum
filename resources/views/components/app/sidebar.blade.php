@@ -32,7 +32,7 @@
                             $segments = url_segments(emt_signedURL($submenu['route']));
                         @endphp
                         <li class="px-3 py-2 rounded-sm mb-0.5 last:mb-0 @if(in_array(Request::segment(1), [$segments[0]])){{ 'bg-slate-900' }}@endif" x-data="{ open: {{ in_array(Request::segment(1), [$segments[0]]) ? 1 : 0 }} }">
-                            <a class="block text-slate-200 hover:text-white truncate transition duration-150 @if(in_array(Request::segment(1), [$segments[0]])){{ 'hover:text-slate-200' }}@endif" href="#0" @click.prevent="sidebarExpanded ? open = !open : sidebarExpanded = true">
+                            <a class="block text-slate-200 hover:text-white truncate transition duration-200 @if(in_array(Request::segment(1), [$segments[0]])){{ 'hover:text-slate-200' }}@endif" href="#0" @click.prevent="sidebarExpanded ? open = !open : sidebarExpanded = true">
                                 <div class="flex items-center justify-between">
                                     <div class="flex items-center">
                                         <span class="text-lg {{ $menu['icon'] }}"></span>
@@ -77,7 +77,7 @@
                                         <li class="mb-1 last:mb-0">
                                             <div class="flex items-center">
                                                 <span class="text-lg {{ $submenu['icon'] ?: $menu['icon']  }} mr-1"></span>
-                                                <a class="block text-slate-400 hover:text-slate-200 transition duration-150 truncate @if(Request::segments() == $segments){{ '!text-white' }}@endif" href="{{ emt_signedURL($submenu['route']) }}">
+                                                <a class="block text-slate-400 hover:text-slate-200 transition duration-200 truncate @if(Request::segments() == $segments){{ '!text-white' }}@endif" href="{{ emt_signedURL($submenu['route']) }}">
                                                     <span class="text-sm font-medium lg:opacity-0 lg:sidebar-expanded:opacity-100 2xl:opacity-100 duration-200">{{ $submenu_name }}</span>
                                                 </a>
                                             </div>

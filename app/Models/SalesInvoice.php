@@ -35,7 +35,8 @@ class SalesInvoice extends Model
         int $records_in_page = 0,
         array $sort = [],
         array $filters = [],
-        array $with = []
+        array $with = [],
+        string $paginatorName = 'page'
     ) {
 
         $oQuery = static::select('sales_invoices.*')
@@ -53,7 +54,7 @@ class SalesInvoice extends Model
             $oQuery->orderBy($key, $value);
         }
         // $oQuery->dd();
-        return static::getModelData($oQuery, $model_id, $records_in_page, $with);
+        return static::getModelData($oQuery, $model_id, $records_in_page, $with, $paginatorName);
     }
     public static function dlApplyFilters(
         $oQuery,
