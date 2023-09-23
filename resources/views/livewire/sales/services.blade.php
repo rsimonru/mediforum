@@ -25,7 +25,7 @@
     <div class="flex flex-col h-auto overflow-y-auto">
         <div class="flex flex-col h-full overflow-y-auto">
             @if (length($services) > 0)
-                <x-table>
+                <x-table class="table_bordered">
                     <thead class="text-xs table-header-group font-semibold uppercase text-slate-500 border-t border-b border-slate-200">
                         <tr>
                             <th width="10%" wire:click="sortBy('id')">

@@ -26,7 +26,7 @@ Route::middleware([
 // Route::middleware('auth')
 ->group(function () {
     Route::get('/', [PanelController::class, 'show'])->name('panel');
-    Route::post('/autocomplete', [Autocomplete::class, 'search'])->name('autocomplete');
+    // Route::post('/autocomplete', [Autocomplete::class, 'search'])->name('autocomplete');
 
     if (env('APP_DEBUG', false)) {
         Route::get('/test', [TestController::class, 'test'])->name('test');
@@ -70,6 +70,11 @@ Route::middleware([
         Route::get('/sales/services', App\Http\Livewire\Sales\Services::class)->name('sales.services');
         Route::get('/sales/service', App\Http\Livewire\Sales\Service::class)->name('sales.service.new');
         Route::get('/sales/services/{id}', App\Http\Livewire\Sales\Service::class)->name('sales.services.id');
+        Route::get('/sales/services-billing', App\Http\Livewire\Sales\ServicesBilling::class)->name('sales.services-billing');
+
+        Route::get('/reports/dashboard', App\Http\Livewire\Reports\Dashboard::class)->name('sales.reports.dashboard');
+        Route::get('/reports/invoices-by-customers', App\Http\Livewire\Reports\InvoicesSummaryCustomers::class)->name('sales.reports.invoices-by-customers');
+        Route::get('/reports/invoices-by-companies', App\Http\Livewire\Reports\InvoicesSummaryCompanies::class)->name('sales.reports.invoices-by-companies');
 
     });
 });

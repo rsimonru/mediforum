@@ -84,6 +84,91 @@ class Project extends Model
 
         return $query;
     }
+    /**
+     * Get projects summary.
+     *
+     * @param array $aFilters
+     * @return mixed Colletion
+     *
+     */
+    public static function emtGetSummary(
+        ?array $filters = []
+    ) {
+        $oQuery = static::selectRaw('
+            count(projects.id) as documents,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[0].amount"))) as total_month_1,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[1].amount"))) as total_month_2,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[2].amount"))) as total_month_3,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[3].amount"))) as total_month_4,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[4].amount"))) as total_month_5,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[5].amount"))) as total_month_6,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[6].amount"))) as total_month_7,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[7].amount"))) as total_month_8,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[8].amount"))) as total_month_9,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[9].amount"))) as total_month_10,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[10].amount"))) as total_month_11,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[11].amount"))) as total_month_12,
+            sum(
+                json_unquote(json_extract(projects.month_values->"$.*", "$[0].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[1].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[2].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[3].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[4].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[5].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[6].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[7].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[8].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[9].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[10].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[11].amount"))
+            ) as total_months
+        ');
+        $oQuery = static::dlApplyFilters($oQuery, $filters);
+
+        return $oQuery->get()->first();
+    }
+    /**
+     * Get projects summary.
+     *
+     * @param array $aFilters
+     * @return mixed Colletion
+     *
+     */
+    public static function emtGetSummaryByCustormers(
+        int $records_in_page = 0,
+        array $sort = [],
+        array $filters = []
+    ) {
+        $oQuery = static::selectRaw('
+            t.id,
+            t.legal_form,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[0].amount"))) as total_month_1,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[1].amount"))) as total_month_2,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[2].amount"))) as total_month_3,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[3].amount"))) as total_month_4,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[4].amount"))) as total_month_5,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[5].amount"))) as total_month_6,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[6].amount"))) as total_month_7,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[7].amount"))) as total_month_8,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[8].amount"))) as total_month_9,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[9].amount"))) as total_month_10,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[10].amount"))) as total_month_11,
+            sum(json_unquote(json_extract(projects.month_values->"$.*", "$[11].amount"))) as total_month_12,
+            sum(
+                json_unquote(json_extract(projects.month_values->"$.*", "$[0].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[1].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[2].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[3].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[4].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[5].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[6].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[7].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[8].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[9].amount"))
+                + json_unquote(json_extract(projects.month_values->"$.*", "$[10].amount")) + json_unquote(json_extract(projects.month_values->"$.*", "$[11].amount"))
+            ) as total_months
+        ')
+        ->join('thirdparties as t', 't.id', 'projects.thirdparty_id');
+        $oQuery = static::dlApplyFilters($oQuery, $filters);
+
+        foreach ($sort as $key => $value) {
+            $oQuery->orderBy($key, $value);
+        }
+
+        $oQuery->groupBy('projects.thirdparty_id');
+
+        return static::getModelData($oQuery, 0, $records_in_page);
+    }
+
     public function company() {
         return $this->hasOne(Company::class, 'id', 'company_id');
     }

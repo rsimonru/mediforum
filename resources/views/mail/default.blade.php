@@ -176,7 +176,7 @@
         }
 
         a {
-            color: #124B7A;
+            color: #f9fbfc;
         }
 
         table {}
@@ -405,19 +405,6 @@
             <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: auto;">
                 {{ $body??'' }}
                 @yield('content')
-            </table>
-            <table  cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: auto;">
-                <tr style="background-color:#124B7A;color:white;">
-                    <td valign="top" width="33.333%">
-                        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
-                            <tr>
-                                <td style="text-align: right; padding-right: 10px; padding-left:20px">
-                                    <p>&copy; {{ date("Y") }} Grupo Mediforum</p>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
             </table>
         </div>
     </center>

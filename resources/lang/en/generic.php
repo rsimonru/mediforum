@@ -94,6 +94,7 @@ return [
     'button_start' => 'Start',
     'button_stop' => 'Stop',
     'button_lightbulb' => 'Light',
+    'button_billing' => 'Billing',
 
     'export_pdf' => 'Export to PDF',
     'export_excel' => 'Export to Excel',

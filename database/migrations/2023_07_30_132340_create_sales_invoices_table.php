@@ -25,14 +25,14 @@ return new class extends Migration
             $table->string('vat', 25);
             $table->string('legal_form', 255)->nullable();
             $table->string('recipient')->nullable();
-            $table->string('reference')->nullable();
-            $table->string('address');
+            $table->string('reference', 100)->nullable();
+            $table->string('address', 100);
             $table->string('zip', 15);
-            $table->string('town');
-            $table->string('province');
+            $table->string('town', 100);
+            $table->string('province', 75);
             $table->foreignId('country_id');
-            $table->string('phone')->nullable();
-            $table->string('email')->nullable();
+            $table->string('phone', 25)->nullable();
+            $table->mediumText('email')->nullable();
 
             $table->foreignId('bank_account_id')->nullable();
             $table->mediumText('observations')->nullable();

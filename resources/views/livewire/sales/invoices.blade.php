@@ -28,6 +28,11 @@
                     <x-icons icon="euro" class="la-lg mr-2"></x-icons>{{ __('sales.mark_paid') }}
                 </a>
             </li>
+            <li class="hover:bg-slate-200">
+                <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center w-40" href="#0" @click="$dispatch('paidmodal',{open:true}); open = false" @focus="open = true" @focusout="open = false">
+                    <x-icons icon="send" class="la-lg mr-2"></x-icons>{{ __('sales.mark_sent') }}
+                </a>
+            </li>
         </x-button-dropdown>
 
         <x-button icon="filter" @click="$dispatch('filtermodal',{open:true})" :hideText="true">
@@ -136,7 +141,7 @@
                                 </div>
                                 <div class="w-2/6">
                                     @if(!empty($invoice->sent_date))
-                                    <i class="las la-lg la-envelope"></i>
+                                    <x-tooltip class="las la-lg la-envelope">{{ __('generic.send_date') . ': '. $invoice->sent_date->format('d-m-Y') }}</x-tooltip>
                                     @endif
                                 </div>
                             </td>
@@ -229,6 +234,22 @@
         <x-slot name="buttons">
             <x-button wire:click="markPaidInvoices" icon="euro" :hideText="false">
                 {{ ucfirst(__('sales.mark_paid')) }}
+            </x-button>
+        </x-slot>
+    </x-modal>
+    {{-- Mark sent modal --}}
+    <x-modal x-data="{ open: false }" @paidmodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="true">
+        <x-slot name="title">
+            {{ __('sales.mark_sent') }}
+        </x-slot>
+        <x-slot name="content">
+            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                <x-datepicker label="{{ __('generic.date') }}" id="sent_date" name="sent_date" wire:model.defer="sent_date" wire:key="sent_date" class="datepicker" classElement="flex-grow w-full"></x-datepicker>
+            </div>
+        </x-slot>
+        <x-slot name="buttons">
+            <x-button wire:click="markSentInvoices" icon="send" :hideText="false">
+                {{ ucfirst(__('sales.mark_sent')) }}
             </x-button>
         </x-slot>
     </x-modal>

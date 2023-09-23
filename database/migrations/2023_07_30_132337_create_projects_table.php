@@ -18,7 +18,8 @@ return new class extends Migration
             $table->string('name', 200)->nullable();
             $table->foreignId('thirdparty_id');
             $table->mediumText('description')->nullable();
-            $table->string('reference', 50)->nullable();
+            $table->string('reference', 100)->nullable();
+            $table->tinyInteger('reference_required')->default(0);
             $table->json('month_values');
             $table->integer('fiscal_year');
             $table->timestamps();

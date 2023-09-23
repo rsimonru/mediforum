@@ -95,21 +95,6 @@ class Invoice extends Component
             ['Content-Type' => 'application/pdf']
         );
     }
-    public function sendPDF0()
-    {
-        if (empty($this->invoice->email)) {
-            $this->dispatchBrowserEvent('notify', ['content' => __('sales.invoice_without_email'), 'type' => 'error']);
-        } else {
-            $emails = explode(',', $this->invoice->email);
-            $emails = ['rsimonru@gmail.com'];
-            $emails_bcc = explode(',', $this->email_bcc);
-            Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $this->invoice, from: null, bcc: $emails_bcc));
-            $this->dispatchBrowserEvent('notify', ['content' => __('sales.invoice_sent_success'), 'type' => 'success']);
-            $this->invoice->sent_date = empty($this->invoice->sent_date) ? today() : $this->invoice->sent_date;
-            $this->invoice->state_id = ($this->invoice->state_id == config('constants.states.pending')) ? config('constants.states.sent') : $this->invoice->state_id;
-            $this->invoice->save();
-        }
-    }
     public function sendPDF()
     {
         $this->resetErrorBag();
@@ -123,9 +108,12 @@ class Invoice extends Component
             $validator->validate();
 
             $emails = explode(',', $this->email);
-            $emails = ['rsimonru@gmail.com'];
+            if (env('DEBUG', true)) {
+                $emails = [auth()->user()->email];
+            }
             $emails_bcc = ($this->send_copy) ? explode(',', $this->email_bcc) : [];
-            Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $this->invoice, from: null, bcc: $emails_bcc));
+            $this->invoice = SalesInvoice::emtGet($this->invoice_id, -1, [], [], ['sales_invoices_products', 'company', 'banks_account']);
+            Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $this->invoice, from: session('company')->email, bcc: $emails_bcc));
             $this->invoice->sent_date = empty($this->invoice->sent_date) ? today() : $this->invoice->sent_date;
             $this->invoice->state_id = ($this->invoice->state_id == config('constants.states.pending')) ? config('constants.states.sent') : $this->invoice->state_id;
             $this->invoice->save();

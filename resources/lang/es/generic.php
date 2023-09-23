@@ -92,6 +92,7 @@ return [
     'button_exit' => 'Salir',
     'button_start' => 'Iniciar',
     'button_stop' => 'Detener',
+    'button_billing' => 'Facturar',
 
     'export_pdf' => 'Exportar a PDF',
     'export_excel' => 'Exportar a Excel',

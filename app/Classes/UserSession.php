@@ -12,7 +12,7 @@ class UserSession
     public static function session_update($update_login = false, $company_id = null)
     {
         if ($update_login) {
-            $bd_user = User::emtGet(auth()->user()->id, -1, [], [], []);
+            $bd_user = User::emtGet(auth()->user()->id);
             $bd_user->last_login = now();
             $bd_user->save();
         }

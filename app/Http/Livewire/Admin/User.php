@@ -84,6 +84,8 @@ class User extends Component
             $this->validate();
 
             if (empty($this->users_id)){
+                $this->user->level_id=$this->user_level_id;
+                $this->user->company_id=1;
                 $this->user->password = Hash::make(time());
             }
             $this->user->save();

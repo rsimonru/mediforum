@@ -10,6 +10,7 @@ use App\Rules\Emails;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Component;
+use Monolog\Handler\NullHandler;
 
 class Budget extends Component
 {
@@ -76,8 +77,7 @@ class Budget extends Component
             $validator->validate();
 
             $emails = explode(',', $this->email);
-            $emails_bcc = explode(',', $this->email_bcc);
-            Notification::route('mail', $emails)->notify(new SendBudget(budget: $this->budget, from: null, bcc: $emails_bcc));
+            Notification::route('mail', $emails)->notify(new SendBudget(budget: $this->budget, from: session('company')->email));
             $this->dispatchBrowserEvent('notify', ['content' => trans_choice('sales.budget_sent_success', 1), 'type' => 'success']);
         }
         $this->dispatchBrowserEvent('sendmodal', ['open' => false]);

@@ -91,6 +91,9 @@ class SalesInvoice extends Model
         ->when(isset($filters['with_invoice_email']) && !empty($filters['with_invoice_email']), function($query) use ($filters) {
             return $query->whereNotNull('sales_invoices.email')->where('sales_invoices.email', '<>', '');
         })
+        ->when(isset($filters['mark_sent']) && !empty($filters['mark_sent']), function($query) use ($filters) {
+            return $query->whereNotNull('sales_invoices.sent_date');
+        })
         ->when(isset($filters['vat']) && !empty($filters['vat']), function($query) use ($filters) {
             return $query->where('sales_invoices.vat', 'vat', '%'.$filters['email'].'%');
         })
@@ -133,6 +136,89 @@ class SalesInvoice extends Model
         return $oQuery->get()->first();
     }
 
+    public static function emtGetSummaryByCustormers(
+        int $records_in_page = 0,
+        array $sort = [],
+        array $filters = []
+    ) {
+        $oQuery = static::selectRaw('
+            t.id,
+            t.legal_form,
+            sum(sip.base_line) as base_line,
+            sum(sip.tax_line) as tax_line,
+            sum(sip.total_line) as total_line,
+            sum(if(sales_invoices.paid_date is not null, sip.total_line,0)) as total_paid
+        ')
+        ->join('thirdparties as t', 't.id', 'sales_invoices.thirdparty_id')
+        ->leftJoin('sales_invoices_products as sip', 'sip.sinvoice_id', 'sales_invoices.id');
+        $oQuery = static::dlApplyFilters($oQuery, $filters);
+
+        foreach ($sort as $key => $value) {
+            $oQuery->orderBy($key, $value);
+        }
+
+        $oQuery->groupBy('sales_invoices.thirdparty_id');
+
+        return static::getModelData($oQuery, 0, $records_in_page);
+    }
+    public static function emtGetSummaryByCompanies(
+        int $records_in_page = 0,
+        array $sort = [],
+        array $filters = []
+    ) {
+        $filters['company_id'] = null;
+        $oQuery = static::selectRaw('
+            c.id,
+            c.legal_form,
+            sum(sip.base_line) as base_line,
+            sum(sip.tax_line) as tax_line,
+            sum(sip.total_line) as total_line,
+            sum(if(sales_invoices.paid_date is not null, sip.total_line,0)) as total_paid,
+            if(o.amount is not null, o.amount, 0) as total_objective
+        ')
+        ->join('companies as c', 'c.id', 'sales_invoices.company_id')
+        ->leftJoin('objectives as o', function($join) {
+            $join->on('o.company_id', 'sales_invoices.company_id')
+                ->whereColumn('o.fiscal_year', 'sales_invoices.fiscal_year');
+        })
+        ->leftJoin('sales_invoices_products as sip', 'sip.sinvoice_id', 'sales_invoices.id');
+        $oQuery = static::dlApplyFilters($oQuery, $filters);
+
+        foreach ($sort as $key => $value) {
+            $oQuery->orderBy($key, $value);
+        }
+
+        $oQuery->groupBy('sales_invoices.company_id');
+
+        return static::getModelData($oQuery, 0, $records_in_page);
+    }
+    public static function emtGetSummaryByYearsCompanies() {
+        $oQuery = static::selectRaw('
+            c.id as company_id,
+            c.legal_form,
+            sales_invoices.fiscal_year,
+            sum(sip.base_line) as base_line,
+            sum(sip.tax_line) as tax_line,
+            sum(sip.total_line) as total_line,
+            sum(if(sales_invoices.paid_date is not null, sip.total_line,0)) as total_paid,
+            if(o.amount is not null, o.amount, 0) as total_objective
+        ')
+        ->join('companies as c', 'c.id', 'sales_invoices.company_id')
+        ->leftJoin('objectives as o', function($join) {
+            $join->on('o.company_id', 'sales_invoices.company_id')
+                ->whereColumn('o.fiscal_year', 'sales_invoices.fiscal_year');
+        })
+        ->leftJoin('sales_invoices_products as sip', 'sip.sinvoice_id', 'sales_invoices.id');
+
+        $oQuery->groupBy('sales_invoices.company_id','sales_invoices.fiscal_year');
+
+        $oQuery->orderBy('sales_invoices.company_id', 'asc');
+        $oQuery->orderBy('sales_invoices.fiscal_year', 'asc');
+
+        return $oQuery->get();
+
+    }
+
     public function save(array $options = array(), $do_log = true)
     {
         $is_new = empty($this->id) ? true : false;
@@ -173,6 +259,7 @@ class SalesInvoice extends Model
                 $sequential->decrement('sequential');
             }
             parent::delete($do_log);
+            SalesInvoicesProduct::where('sinvoice_id', $this->id)->delete();
         }
     }
 

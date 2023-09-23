@@ -12,7 +12,7 @@
             display: none;
         }
     </style>
-    <div class="relative text-sm w-full">
+    <div class="relative text-sm w-full" wire:ignore>
         @if(!empty($label))
         <label class="label absolute block bg-gray-200 border rounded border-gray-300 text-gray-600 ml-4 px-2" for="{{ $component_id }}" style="z-index:1">{{ $label }}</label>
         @endif

@@ -1,7 +1,10 @@
+@props([
+    'fontClass' => 'text-base',
+])
 @php
     $component_id = ($attributes->get('id')) ? $attributes->get('id'):$attributes->whereStartsWith('wire:model')->first();
     $clean_component_id = str_replace('.', '_', $component_id);
-    $class = "text-base text-primary-700 bg-gray-100 border border-gray-300 w-full h-10 px-3";
+    $class = $fontClass." text-primary-700 bg-gray-100 border border-gray-300 w-full h-10 px-3";
     $divClass = "input-group";
     $labelClass= "label absolute block border rounded bg-gray-200 border-gray-300 text-gray-600 top-0 ml-4 px-2 font-heading"
 @endphp

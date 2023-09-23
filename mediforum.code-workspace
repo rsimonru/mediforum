@@ -4,5 +4,11 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"workbench.colorCustomizations": {
+            "activityBar.background": "#07357a",
+			"titleBar.activeBackground": "#07357a",
+			"titleBar.activeForeground": "#FFFCFD"
+		}
+	}
 }

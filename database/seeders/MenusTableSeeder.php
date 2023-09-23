@@ -42,6 +42,17 @@ class MenusTableSeeder extends Seeder
                 "route" => "/sales/invoices" ,"pmenus_id" => 9, "order" => 3, "deep" => 2, "type" => "route", "icon" => "las la-file-invoice-dollar", "level" => 2, "group" => null, "group_description" => null, ],
             ["id" => 12, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Services", "es": "Servicios"}',
                 "route" => "/sales/services" ,"pmenus_id" => 9, "order" => 4, "deep" => 2, "type" => "route", "icon" => "las la-sitemap", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 13, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Invoicing", "es": "Prev. facturación"}',
+                "route" => "/sales/services-billing" ,"pmenus_id" => 9, "order" => 4, "deep" => 2, "type" => "route", "icon" => "las la-calendar", "level" => 2, "group" => null, "group_description" => null, ],
+
+            ["id" => 14, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Reports", "es": "Informes"}',
+                "route" => "" ,"pmenus_id" => 14, "order" => 4, "deep" => 1, "type" => "route", "icon" => "las la-file-invoice", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 15, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Billing per client", "es": "Fact. por cliente"}',
+                "route" => "/reports/invoices-by-customers" ,"pmenus_id" => 14, "order" => 2, "deep" => 2, "type" => "route", "icon" => "la la-users", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 16, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Dashboard", "es": "Panel"}',
+                "route" => "/reports/dashboard" ,"pmenus_id" => 14, "order" => 1, "deep" => 2, "type" => "route", "icon" => "las la-chart-pie", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 17, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Billing per company", "es": "Fact. por empresa"}',
+                "route" => "/reports/invoices-by-companies" ,"pmenus_id" => 14, "order" => 3, "deep" => 2, "type" => "route", "icon" => "la la-users", "level" => 2, "group" => null, "group_description" => null, ],
         ];
 
         Menu::upsert($records, ['id'], ['description', 'route', 'pmenus_id', 'order', 'deep', 'type', 'group', 'group_description', 'created_at', 'updated_at']);

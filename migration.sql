@@ -5,6 +5,23 @@ INSERT INTO `mediforum`.`thirdparties` (`id`, `number`, `legal_form`, `vat`, `co
 SELECT `id`, `numero`, `empresa`, trim(replace(replace(`cif`,'-',''),' ', '')),  `contacto`, `direccion`, `poblacion`, `provincia`, `postal`, `fijo`, `movil`, `mail`, '', `observaciones`, 1, now(), now()
 FROM `mediforumold`.`clientes`;
 
+-- Objetivos ------------------------------------------------
+-- Mediforum
+INSERT INTO `mediforum`.`objectives` (`company_id`, fiscal_year, amount, `created_at`, `updated_at`)
+SELECT 1, ano, objetivo, now(), now() FROM `mediforumold`.`objetivo`;
+-- Blansa
+INSERT INTO `mediforum`.`objectives` (`company_id`, fiscal_year, amount, `created_at`, `updated_at`)
+SELECT 2, ano, objetivo, now(), now() FROM `mediforumold`.`objetivoB`;
+-- Estetic
+INSERT INTO `mediforum`.`objectives` (`company_id`, fiscal_year, amount, `created_at`, `updated_at`)
+SELECT 3, ano, objetivo, now(), now() FROM `mediforumold`.`objetivoE`;
+-- Social Health
+INSERT INTO `mediforum`.`objectives` (`company_id`, fiscal_year, amount, `created_at`, `updated_at`)
+SELECT 4, ano, objetivo, now(), now() FROM `mediforumold`.`objetivoS`;
+-- Pluvia
+INSERT INTO `mediforum`.`objectives` (`company_id`, fiscal_year, amount, `created_at`, `updated_at`)
+SELECT 5, ano, objetivo, now(), now() FROM `mediforumold`.`objetivoT`;
+
 -- Productos ------------------------------------------------
 -- Mediforum
 INSERT INTO `mediforum`.`products` (`company_id`, `description`, fiscal_year, `created_at`, `updated_at`)
@@ -21,42 +38,49 @@ SELECT 5, articulo, 2023, now(), now() FROM `mediforumold`.`articuloT`;
 
 -- Proyectos / Servicios ------------------------------------------------
 -- Mediforum
-INSERT INTO `mediforum`.`projects` (`company_id`, `product_id`, `thirdparty_id`, `description`, fiscal_year, month_values,
+INSERT INTO `mediforum`.`projects` (`company_id`, `product_id`, `thirdparty_id`, `name`, `description`, fiscal_year, `reference`, month_values,
 	`created_at`, `updated_at`)
-SELECT 1, p1.id, t.id, concepto, ano, json_object(1, p.enero, 2, p.febrero, 3, p.marzo, 4, p.abril, 5, p.mayo, 6, p.junio,
-	7, p.julio, 8, p.agosto, 9, p.septiembre, 10, p.octubre, 11, p.noviembre, 12, p.diciembre),
+SELECT 1, p1.id, t.id, articulo, concepto, ano, pedido, json_object(1, json_object('ref', '', 'amount',p.enero), 2, json_object('ref', '', 'amount',p.febrero), 3, json_object('ref', '', 'amount',p.marzo),
+    4, json_object('ref', '', 'amount',p.abril), 5, json_object('ref', '', 'amount',p.mayo), 6, json_object('ref', '', 'amount',p.junio),
+	7, json_object('ref', '', 'amount',p.julio), 8, json_object('ref', '', 'amount',p.agosto), 9, json_object('ref', '', 'amount',p.septiembre),
+    10, json_object('ref', '', 'amount',p.octubre), 11, json_object('ref', '', 'amount',p.noviembre), 12, json_object('ref', '', 'amount',p.diciembre)),
 	now(), now()
 FROM `mediforumold`.`producto` p
 left join `mediforum`.`products` p1 on p1.description=p.articulo and p1.company_id=1
 left join `mediforum`.`thirdparties` t on t.legal_form=p.empresa;
 -- Estetic
-INSERT INTO `mediforum`.`projects` (`company_id`, `product_id`, `thirdparty_id`, `description`, fiscal_year, month_values,
+INSERT INTO `mediforum`.`projects` (`company_id`, `product_id`, `thirdparty_id`, `name`, `description`, fiscal_year, `reference`, month_values,
 	`created_at`, `updated_at`)
-SELECT 3, p1.id, t.id, concepto, ano, json_object(1, p.enero, 2, p.febrero, 3, p.marzo, 4, p.abril, 5, p.mayo, 6, p.junio,
-	7, p.julio, 8, p.agosto, 9, p.septiembre, 10, p.octubre, 11, p.noviembre, 12, p.diciembre),
+SELECT 3, p1.id, t.id, articulo, concepto, ano, pedido, json_object(1, json_object('ref', '', 'amount',p.enero), 2, json_object('ref', '', 'amount',p.febrero), 3, json_object('ref', '', 'amount',p.marzo),
+    4, json_object('ref', '', 'amount',p.abril), 5, json_object('ref', '', 'amount',p.mayo), 6, json_object('ref', '', 'amount',p.junio),
+	7, json_object('ref', '', 'amount',p.julio), 8, json_object('ref', '', 'amount',p.agosto), 9, json_object('ref', '', 'amount',p.septiembre),
+    10, json_object('ref', '', 'amount',p.octubre), 11, json_object('ref', '', 'amount',p.noviembre), 12, json_object('ref', '', 'amount',p.diciembre)),
 	now(), now()
 FROM `mediforumold`.`productoE` p
 left join `mediforum`.`products` p1 on p1.description=p.articulo and p1.company_id=3
 left join `mediforum`.`thirdparties` t on t.legal_form=p.empresa;
 -- Social Health
-INSERT INTO `mediforum`.`projects` (`company_id`, `product_id`, `thirdparty_id`, `description`, fiscal_year, month_values,
+INSERT INTO `mediforum`.`projects` (`company_id`, `product_id`, `thirdparty_id`, `name`, `description`, fiscal_year, `reference`, month_values,
 	`created_at`, `updated_at`)
-SELECT 4, p1.id, t.id, concepto, ano, json_object(1, p.enero, 2, p.febrero, 3, p.marzo, 4, p.abril, 5, p.mayo, 6, p.junio,
-	7, p.julio, 8, p.agosto, 9, p.septiembre, 10, p.octubre, 11, p.noviembre, 12, p.diciembre),
+SELECT 4, p1.id, t.id, articulo, concepto, ano, pedido, json_object(1, json_object('ref', '', 'amount',p.enero), 2, json_object('ref', '', 'amount',p.febrero), 3, json_object('ref', '', 'amount',p.marzo),
+    4, json_object('ref', '', 'amount',p.abril), 5, json_object('ref', '', 'amount',p.mayo), 6, json_object('ref', '', 'amount',p.junio),
+	7, json_object('ref', '', 'amount',p.julio), 8, json_object('ref', '', 'amount',p.agosto), 9, json_object('ref', '', 'amount',p.septiembre),
+    10, json_object('ref', '', 'amount',p.octubre), 11, json_object('ref', '', 'amount',p.noviembre), 12, json_object('ref', '', 'amount',p.diciembre)),
 	now(), now()
 FROM `mediforumold`.`productoS` p
 left join `mediforum`.`products` p1 on p1.description=p.articulo and p1.company_id=4
 left join `mediforum`.`thirdparties` t on t.legal_form=p.empresa;
 -- Pluvia
-INSERT INTO `mediforum`.`projects` (`company_id`, `product_id`, `thirdparty_id`, `description`, fiscal_year, month_values,
+INSERT INTO `mediforum`.`projects` (`company_id`, `product_id`, `thirdparty_id`, `name`, `description`, fiscal_year, `reference`, month_values,
 	`created_at`, `updated_at`)
-SELECT 5, p1.id, t.id, concepto, ano, json_object(1, p.enero, 2, p.febrero, 3, p.marzo, 4, p.abril, 5, p.mayo, 6, p.junio,
-	7, p.julio, 8, p.agosto, 9, p.septiembre, 10, p.octubre, 11, p.noviembre, 12, p.diciembre),
+SELECT 5, p1.id, t.id, articulo, concepto, ano, pedido, json_object(1, json_object('ref', '', 'amount',p.enero), 2, json_object('ref', '', 'amount',p.febrero), 3, json_object('ref', '', 'amount',p.marzo),
+    4, json_object('ref', '', 'amount',p.abril), 5, json_object('ref', '', 'amount',p.mayo), 6, json_object('ref', '', 'amount',p.junio),
+	7, json_object('ref', '', 'amount',p.julio), 8, json_object('ref', '', 'amount',p.agosto), 9, json_object('ref', '', 'amount',p.septiembre),
+    10, json_object('ref', '', 'amount',p.octubre), 11, json_object('ref', '', 'amount',p.noviembre), 12, json_object('ref', '', 'amount',p.diciembre)),
 	now(), now()
 FROM `mediforumold`.`productoT` p
 left join `mediforum`.`products` p1 on p1.description=p.articulo and p1.company_id=5
 left join `mediforum`.`thirdparties` t on t.legal_form=p.empresa;
-
 
 -- Facturas ------------------------------------------------
 -- Mediforum
@@ -72,7 +96,7 @@ order by f.fecha_factura;
 
 INSERT INTO `mediforum`.`sales_invoices_products` (`sinvoice_id`, `project_id`, `month`, `description`, units, discount_type, discountp, discounti,
 	base_unit, base_result, base_line, tax_type, tax_unit, tax_line, total_line, `created_at`, `updated_at`)
-SELECT f2.id, pj.id, p.description, getMonth(f.mes), f.concepto, 1, 'P', 0, 0,
+SELECT f2.id, pj.id, getMonth(f.mes), f.concepto, 1, 'P', 0, 0,
 	replace(f.importe,',','.'), replace(f.importe,',','.'), replace(f.importe,',','.'), replace(f.iva,'%','')/100, f.importe_iva, f.importe_iva, f.total_importe, f.fecha_factura, f.fecha_factura
 FROM `mediforumold`.`factura` f
 inner join `mediforum`.`sales_invoices` f2 on f.id_factura=f2.number and f2.company_id=1
@@ -112,7 +136,7 @@ order by f.fecha_factura;
 
 INSERT INTO `mediforum`.`sales_invoices_products` (`sinvoice_id`, `project_id`, `month`, `description`, units, discount_type, discountp, discounti,
 	base_unit, base_result, base_line, tax_type, tax_unit, tax_line, total_line, `created_at`, `updated_at`)
-SELECT f2.id, pj.id, p.description, getMonth(f.mes), f.concepto, 1, 'P', 0, 0,
+SELECT f2.id, pj.id, getMonth(f.mes), f.concepto, 1, 'P', 0, 0,
 	replace(f.importe,',','.'), replace(f.importe,',','.'), replace(f.importe,',','.'), replace(f.iva,'%','')/100, f.importe_iva, f.importe_iva, f.total_importe, f.fecha_factura, f.fecha_factura
 FROM `mediforumold`.`facturaE` f
 inner join `mediforum`.`sales_invoices` f2 on f.id_factura=f2.number and f2.company_id=3
@@ -133,7 +157,7 @@ order by f.fecha_factura;
 
 INSERT INTO `mediforum`.`sales_invoices_products` (`sinvoice_id`, `project_id`, `month`, `description`, units, discount_type, discountp, discounti,
 	base_unit, base_result, base_line, tax_type, tax_unit, tax_line, total_line, `created_at`, `updated_at`)
-SELECT f2.id, pj.id, p.description, getMonth(f.mes), f.concepto, 1, 'P', 0, 0,
+SELECT f2.id, pj.id, getMonth(f.mes), f.concepto, 1, 'P', 0, 0,
 	replace(f.importe,',','.'), replace(f.importe,',','.'), replace(f.importe,',','.'), replace(f.iva,'%','')/100, f.importe_iva, f.importe_iva, f.total_importe, f.fecha_factura, f.fecha_factura
 FROM `mediforumold`.`facturaS` f
 inner join `mediforum`.`sales_invoices` f2 on f.id_factura=f2.number and f2.company_id=4
@@ -154,7 +178,7 @@ order by f.fecha_factura;
 
 INSERT INTO `mediforum`.`sales_invoices_products` (`sinvoice_id`, `project_id`, `month`, `description`, units, discount_type, discountp, discounti,
 	base_unit, base_result, base_line, tax_type, tax_unit, tax_line, total_line, `created_at`, `updated_at`)
-SELECT f2.id, pj.id, p.description, getMonth(f.mes), f.concepto, 1, 'P', 0, 0,
+SELECT f2.id, pj.id, getMonth(f.mes), f.concepto, 1, 'P', 0, 0,
 	replace(f.importe,',','.'), replace(f.importe,',','.'), replace(f.importe,',','.'), replace(f.iva,'%','')/100, f.importe_iva, f.importe_iva, f.total_importe, f.fecha_factura, f.fecha_factura
 FROM `mediforumold`.`facturaT` f
 inner join `mediforum`.`sales_invoices` f2 on f.id_factura=f2.number and f2.company_id=5

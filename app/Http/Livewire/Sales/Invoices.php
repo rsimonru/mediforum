@@ -28,6 +28,7 @@ class Invoices extends Component
     public $working_fiscal_year;
     public $filter_thirdparties;
     public $paid_date;
+    public $sent_date;
     public $email_bcc;
     public $empty_email_invoices;
     public $email_invoices;
@@ -138,6 +139,31 @@ class Invoices extends Component
         } else {
             $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_invoices_selected'), 'type' => 'info']);
         }
+        $this->dispatchBrowserEvent('sentmodal', ['open' => false]);
+    }
+    public function markSentInvoices()
+    {
+        $this->selected = Arr::where($this->selected, function($value, $key) {
+            return $value;
+        });
+        if (length($this->selected) > 0) {
+            if ($this->sent_date) {
+                $sent_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'mark_sent' => true]);
+                if (length($sent_invoices) > 0) {
+                    $this->dispatchBrowserEvent('notify', ['content' => __('sales.sent_invoices_selected'), 'type' => 'error']);
+                } else {
+                    SalesInvoice::whereIn('id', array_keys($this->selected))->where('state_id', config('constants.states.pending'))->update(['state_id' => config('constants.states.sent'), 'sent_date' => today()]);
+                    SalesInvoice::whereIn('id', array_keys($this->selected))->where('state_id', '<>', config('constants.states.pending'))->update(['sent_date' => today()]);
+                    $this->selected=[];
+                }
+
+            } else {
+                $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_date_selected'), 'type' => 'error']);
+            }
+
+        } else {
+            $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_invoices_selected'), 'type' => 'info']);
+        }
         $this->dispatchBrowserEvent('paidmodal', ['open' => false]);
     }
     public function sendInvoicesModal()
@@ -159,11 +185,14 @@ class Invoices extends Component
         if (length($this->selected) > 0 && length($this->email_invoices) > 0) {
             $validator = Validator::make(['email_bcc' => $this->email_bcc], ['email_bcc' => ['nullable', new Emails]], [], ['email_bcc' => 'e-mail']);
             $validator->validate();
+            $this->email_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'with_invoice_email' => true], []);
             foreach ($this->email_invoices as $invoice) {
                 $emails = explode(',', $invoice->email);
-                $emails = ['rsimonru@gmail.com'];
+                if (env('DEBUG', true)) {
+                    $emails = [auth()->user()->email];
+                }
                 $emails_bcc = ($this->send_copy) ? explode(',', $this->email_bcc) : [];
-                Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $invoice, from: null, bcc: $emails_bcc));
+                Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $invoice, from: session('company')->email, bcc: $emails_bcc));
                 $invoice->sent_date = empty($invoice->sent_date) ? today() : $invoice->sent_date;
                 $invoice->state_id = ($invoice->state_id == config('constants.states.pending')) ? config('constants.states.sent') : $invoice->state_id;
                 $invoice->save();

@@ -25,8 +25,10 @@ class Service extends Component
             'project.fiscal_year' => 'required',
             'project.name' => '',
             'project.reference' => '',
+            'project.reference_required' => '',
             'project.description' => '',
-            'project.month_values.*' => '',
+            'project.month_values.*.ref' => '',
+            'project.month_values.*.amount' => '',
         ];
     }
     protected function validationAttributes()
@@ -47,9 +49,19 @@ class Service extends Component
             $this->project->fiscal_year = session('working_year');
             $this->project->company_id = session('company')->id;
             $this->project->month_values = [
-                1 => 0, 2 => 0, 3 => 0, 4 => 0, 5 => 0, 6 => 0,
-                7 => 0, 8 => 0, 9 => 0, 10 => 0, 11 => 0, 12 => 0,
+                "1" => ['ref'=> '', 'amount' => 0], "2" => ['ref'=> '', 'amount' => 0], "3" => ['ref'=> '', 'amount' => 0], "4" => ['ref'=> '', 'amount' => 0],
+                "5" => ['ref'=> '', 'amount' => 0], "6" => ['ref'=> '', 'amount' => 0], "7" => ['ref'=> '', 'amount' => 0], "8" => ['ref'=> '', 'amount' => 0],
+                "9" => ['ref'=> '', 'amount' => 0], "10" => ['ref'=> '', 'amount' => 0], "11" => ['ref'=> '', 'amount' => 0], "12" => ['ref'=> '', 'amount' => 0],
             ];
+        }
+    }
+    public function confirmDelete($state)
+    {
+        if ($state==true) {
+            $this->project->delete();
+            return redirect()->to(emt_signedRoute('sales.services'));
+        } else {
+            $this->dispatchBrowserEvent('deletemodal', ['open' => false]);
         }
     }
     public function saveProject()
@@ -59,6 +71,8 @@ class Service extends Component
             $this->project->company_id = session('company')->id;
         }
         $this->project->thirdparty_id = $this->thirdparty_id;
+
+        $this->project->month_values = array_combine(["1","2","3","4","5","6","7","8","9","10","11","12"], array_values($this->project->month_values));
 
         $this->project->save();
 
