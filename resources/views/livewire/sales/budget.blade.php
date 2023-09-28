@@ -106,7 +106,7 @@
     {{-- Send budget Modal --}}
     <x-modal x-data="{ open: false }" @sendmodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="true" :diposable="true">
         <x-slot name="title">
-            {{ __('sales.send_budgets') }}
+            {{ trans_choice('sales.send_budgets',1) }}
         </x-slot>
         <x-slot name="content">
             <div class="flex lg:flex-nowrap flex-wrap w-full">

@@ -127,14 +127,15 @@ class Budget extends Model
             $this->fiscal_year = empty($this->fiscal_year) ? $current_year : $this->fiscal_year;
             $this->company_id = empty($this->company_id) ? session('company')->id : $this->company_id;
             $last_budget = Budget::where('fiscal_year', $this->fiscal_year)->where('company_id', $this->company_id)->orderBy('id', 'desc')->take(1)->get()->first();
-            if ($current_year == $this->fiscal_year) {
-                $sequential = DocumentsSequential::where('model', static::class)->where('company_id', $this->company_id)->first();
-                $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential->sequential);
-                $sequential->increment('sequential');
-            } else {
-                $sequential = ($last_budget) ? substr($last_budget->number, 5) + 1 : 1;
+            // if ($current_year == $this->fiscal_year) {
+            //     $sequential = DocumentsSequential::where('model', static::class)->where('company_id', $this->company_id)->first();
+            //     $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential->sequential);
+            //     $sequential->increment('sequential');
+            // } else {
+                // $sequential = ($last_budget) ? substr($last_budget->number, 5) + 1 : 1;
+                $sequential = ($last_budget) ? $last_budget->sequential + 1 : 1;
                 $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential);
-            }
+            // }
         }
         parent::save($options, $do_log);
     }

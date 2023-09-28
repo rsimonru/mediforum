@@ -28,7 +28,11 @@
                 <div class="flex lg:flex-nowrap flex-wrap w-full">
                     <x-input label="{{ __('generic.vat') }}" skin="input_element" classElement="flex-grow lg:w-6/12 w-full lg:mr-2" wire:model.defer="thirdparty.vat"></x-input>
                     <x-checkbox label="{{ __('generic.foreign') }}" type="switch" class="w-full" classElement="lg:w-3/12 flex-grow lg:mr-2" value="1" wire:model.defer="thirdparty.foreign"></x-checkbox>
-                    <x-input label="{{ __('generic.number') }}" skin="input_element" classElement="flex-grow lg:w-3/12 w-full" wire:model.defer="thirdparty.number"></x-input>
+                    <x-checkbox label="{{ __('generic.tax_exempt') }}" type="switch" class="w-full" classElement="lg:w-3/12 flex-grow" value="1" wire:model.defer="thirdparty.tax_exempt"></x-checkbox>
+                </div>
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-input label="{{ __('generic.customer_number') }}" skin="input_element" classElement="flex-grow lg:w-6/12 w-full lg:mr-2" wire:model.defer="thirdparty.customer_number"></x-input>
+                    <x-input label="{{ __('generic.supplier_number') }}" skin="input_element" classElement="flex-grow lg:w-6/12 w-full" wire:model.defer="thirdparty.supplier_number"></x-input>
                 </div>
                 <div class="flex lg:flex-nowrap flex-wrap w-full">
                     <x-input label="{{ __('generic.contact') }}" skin="input_element" classElement="flex-grow w-full" wire:model.defer="thirdparty.contact"></x-input>

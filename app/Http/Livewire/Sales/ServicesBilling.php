@@ -3,6 +3,7 @@
 namespace App\Http\Livewire\Sales;
 
 use App\Exports\ProjectsExport;
+use App\Models\Objective;
 use App\Models\Project;
 use App\Models\SalesInvoice;
 use App\Models\SalesInvoicesProduct;
@@ -27,6 +28,9 @@ class ServicesBilling extends Component
     public $month;
     public $state;
     public $references;
+    public $objectives;
+    public $objective_amount;
+    public $objective_company_id;
 
     public function mount()
     {
@@ -46,6 +50,8 @@ class ServicesBilling extends Component
     {
         return [
             'references.*' => '',
+            'objective_company_id' => '',
+            'objective_amount' => '',
         ];
     }
 
@@ -139,6 +145,26 @@ class ServicesBilling extends Component
             $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_services_selected'), 'type' => 'info']);
         }
     }
+    public function editObjective($company_id, $amount)
+    {
+        $this->objective_company_id = $company_id;
+        $this->objective_amount = $amount;
+    }
+    public function saveObjective()
+    {
+        $objectives = Objective::emtGet(0, -1, [], ['fiscal_year' => $this->working_fiscal_year, 'company_id' => $this->objective_company_id]);
+        if (length($objectives)>0) {
+            $objective = $objectives->first();
+            $objective->amount = $this->objective_amount;
+            $objective->save();
+        } else {
+            $objective = new Objective();
+            $objective->amount = $this->objective_amount;
+            $objective->fiscal_year =  $this->working_fiscal_year;
+            $objective->company_id = $this->objective_company_id;
+            $objective->save();
+        }
+    }
 
     public function excelExport() {
         $export = new ProjectsExport($this->filters);
@@ -175,6 +201,8 @@ class ServicesBilling extends Component
                 $grand_total_invoiced += isset($sales_invoices_products[$i]) ? $sales_invoices_products[$i]->base_line : 0;
             }
         }
+
+        $this->objectives = Objective::emtGet(0, -1, [], ['fiscal_year' => $this->working_fiscal_year])->keyBy('company_id');
 
         return view('livewire.sales.services-billing', [
             'services' => $services,

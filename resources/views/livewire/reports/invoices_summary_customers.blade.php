@@ -9,9 +9,9 @@
         </x-button>
     @endsection
     @section('breadcrumbs')
-        <li class="flex">{{ __('sales.sales') }}</li>
+        <li class="flex">{{ __('sales.reports') }}</li>
         <li class="flex las la-braille"></li>
-        <li class="flex">{{ trans_choice('sales.invoices', 2) }}</li>
+        <li class="flex">{{ __('sales.billing_customer') }}</li>
     @endsection
     <div class="flex flex-col h-auto overflow-y-auto">
         <div class="flex w-full lg:h-10 lg:flex-nowrap flex-wrap">

@@ -22,6 +22,7 @@ return [
     'filter_groups' => 'Filter groups',
     'delete_group' => 'Delete group',
     'no_groups' => 'There are no groups to show',
+    'delete_bank_account' => 'Delete bank account',
 
     'name' => 'Name',
     'short_name' => 'Short name',

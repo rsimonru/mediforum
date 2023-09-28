@@ -1,6 +1,8 @@
 <?php
 return [
     'sales' => 'Sales',
+    'reports' => 'Reports',
+    'dashboard' => 'dashboard',
     'companies' => 'Company|Companies',
     'customers' => 'Customer|Customers',
     'invoices' => 'Invoice|Invoices',
@@ -30,10 +32,13 @@ return [
     'name_customer' => 'Name or customer',
     'billing' => 'Billing',
     'billing_state' => 'Billing state',
+    'billing_customer' => 'Billing by customer',
+    'billing_company' => 'Billing by company',
 
     'no_invoices' => 'There no invoices to show',
     'no_budgets' => 'There no budgets to show',
     'no_services' => 'There no services to show',
+    'no_objectives' => 'There no objectives to show',
 
     'invoice_sent_success' => 'Invoice sent successfully',
     'invoice_without_email' => "Invoice without email",

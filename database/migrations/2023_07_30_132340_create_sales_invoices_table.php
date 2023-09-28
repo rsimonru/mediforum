@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('company_id');
             $table->foreignId('thirdparty_id');
             $table->integer('fiscal_year');
+            $table->integer('sequential')->nullable();
             $table->string('number', 25);
             $table->date('invoice_date');
             $table->date('sent_date')->nullable();

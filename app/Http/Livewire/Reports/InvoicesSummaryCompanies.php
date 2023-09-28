@@ -3,6 +3,8 @@
 namespace App\Http\Livewire\Reports;
 
 use App\Exports\SalesInvoicesExport;
+use App\Models\Objective;
+use App\Models\Project;
 use App\Models\SalesInvoice;
 use Livewire\Component;
 use App\Traits\WithSorting;
@@ -45,10 +47,20 @@ class InvoicesSummaryCompanies extends Component
         ];
         $invoices = SalesInvoice::emtGetSummaryByCompanies(0, [$this->sortBy => $this->sortDirection], $this->filters);
         $sumary = SalesInvoice::emtGetSummary($this->filters);
+        $objectives = Objective::emtGet(0, -1, [], $this->filters)->keyBy('company_id');
+        $objectives_summary = Objective::emtGetSummary($this->filters);
+        $projects_summary = Project::emtGetSummary($this->filters);
+        $projects = Project::emtGetSummaryByCompanies(0, [], $this->filters);
+
+        // dd($objectives);
 
         return view('livewire.reports.invoices_summary_companies', [
             'invoices' => $invoices,
             'sumary' => $sumary,
+            'objectives' => $objectives,
+            'objectives_summary' => $objectives_summary,
+            'projects_summary' => $projects_summary,
+            'projects' => $projects,
         ]);
     }
 }

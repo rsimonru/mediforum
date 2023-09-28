@@ -35,8 +35,8 @@
                         <th wire:click="sortBy('legal_form')">
                             @include('/layouts/sorting-icon',['vcField'=>[ __('generic.name'), 'legal_form']])
                         </th>
-                        <th width="15%" wire:click="sortBy('email')">
-                            @include('/layouts/sorting-icon',['vcField'=>['e-mail','email']])
+                        <th width="15%" wire:click="sortBy('invoice_email')">
+                            @include('/layouts/sorting-icon',['vcField'=>[ __('generic.invoice_email'),'invoice_email']])
                         </th>
                         <th width="20%" wire:click="sortBy('address')">
                             @include('/layouts/sorting-icon',['vcField'=>[ __('generic.address'), 'address']])
@@ -66,7 +66,7 @@
                                 {{ $thirdparty->legal_form }}
                             </a>
                         </td>
-                        <td class="">{{ $thirdparty->email }}</td>
+                        <td class="">{{ $thirdparty->invoice_email }}</td>
                         <td class="text-center">{{ ($thirdparty->address) }}</td>
                         <td class="text-center">{{ ($thirdparty->town) }}</td>
                         <td class="text-center">

@@ -37,7 +37,10 @@ return [
     'invoice_email' => 'e-mail facturación',
     'vat' => 'CIF/NIF',
     'foreign' => 'Extranjero',
+    'tax_exempt' => 'Exento imp.',
     'number' => 'Número',
+    'customer_number' => 'Núm. cliente',
+    'supplier_number' => 'Núm. proveedor',
     'legal_form' => 'Razón social',
     'confirm_email' => 'Repetir e-mail',
     'thirdparties' => 'Tercero|Terceros',
@@ -93,6 +96,7 @@ return [
     'button_start' => 'Iniciar',
     'button_stop' => 'Detener',
     'button_billing' => 'Facturar',
+    'button_objectives' => 'Objetivos',
 
     'export_pdf' => 'Exportar a PDF',
     'export_excel' => 'Exportar a Excel',

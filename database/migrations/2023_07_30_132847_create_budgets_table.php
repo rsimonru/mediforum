@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('thirdparty_id');
             $table->date('approved_date')->nullable();
             $table->integer('fiscal_year');
+            $table->integer('sequential')->nullable();
             $table->string('number', 25);
             $table->foreignId('state_id');
             $table->timestamps();

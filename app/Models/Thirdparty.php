@@ -67,6 +67,7 @@ class Thirdparty extends Model
             return $query->where(function ($query) use ($filters){
                 $query->where('thirdparties.legal_form', 'like', '%'.$filters['search'].'%')
                 ->orWhere('thirdparties.email', 'like', '%'.$filters['search'].'%')
+                ->orWhere('thirdparties.invoice_email', 'like', '%'.$filters['search'].'%')
                 ->orWhere('thirdparties.vat', 'like', '%'.$filters['search'].'%');
             });
         });

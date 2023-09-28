@@ -1,14 +1,14 @@
 
 <x-app.documents buttonsWidth="lg:w-2/3" breadcrumbsWidth="lg:w-1/3">
     @section('buttons')
-        <x-search-form :placeholder="__('sales.customer_vat_number')" wire:model.debounce.500ms="search" />
+        {{-- <x-search-form :placeholder="__('sales.customer_vat_number')" wire:model.debounce.500ms="search" /> --}}
         <x-select query="fiscal_years" id="filter_fiscal_year0" name="filter_fiscal_year0" placeholder="{{ __('generic.choose') }}" skin="inline"
                 :allowClear="false" :multiple="false" wire:model="working_fiscal_year" wire:key.defer='filter_fiscal_year0' class="w-15"></x-select>
     @endsection
     @section('breadcrumbs')
-        <li class="flex">{{ __('sales.sales') }}</li>
+        <li class="flex">{{ __('sales.reports') }}</li>
         <li class="flex las la-braille"></li>
-        <li class="flex">{{ trans_choice('sales.invoices', 2) }}</li>
+        <li class="flex">{{ __('sales.dashboard') }}</li>
     @endsection
     <div class="flex h-full overflow-y-auto">
         <div class="flex flex-col w-full h-full">
@@ -168,30 +168,38 @@
                             }
                         },
                         chart: {
+                            toolbar: {
+                                show: false,
+                            },
                             height: 300,
                             width: '80%',
                             type: 'line',
                         },
                         labels: Object.keys(this.dataline),
                         tooltip: {
+                            followCursor: true,
+                            x: {
+                                show: true,
+                                format: 'yyyy',
+                            },
                             y: {
                                 formatter: function(value, { series, seriesIndex, dataPointIndex, w }) {
                                     return Euro.format(value)
-                                }
+                                },
                             }
                         },
                         colors: [
                             '#2E93fA', '#66DA26', '#546E7A', '#E91E63', '#FF9800', '#2E294E',
-                            // 'rgba(' + this.color + ',0.9)',
-                            // 'rgba(' + this.color + ',0.8)',
-                            // 'rgba(' + this.color + ',0.7)',
-                            // 'rgba(' + this.color + ',0.6)',
-                            // 'rgba(' + this.color + ',0.5)',
-                            // 'rgba(' + this.color + ',0.4)',
-                            // 'rgba(' + this.color + ',0.3)',
-                            // 'rgba(' + this.color + ',0.2)',
-                            // 'rgba(' + this.color + ',0.17)',
-                            // 'rgba(' + this.color + ',0.15)',
+                            'rgba(' + this.color + ',0.9)',
+                            'rgba(' + this.color + ',0.8)',
+                            'rgba(' + this.color + ',0.7)',
+                            'rgba(' + this.color + ',0.6)',
+                            'rgba(' + this.color + ',0.5)',
+                            'rgba(' + this.color + ',0.4)',
+                            'rgba(' + this.color + ',0.3)',
+                            'rgba(' + this.color + ',0.2)',
+                            'rgba(' + this.color + ',0.17)',
+                            'rgba(' + this.color + ',0.15)',
                         ],
                         legend: {
                             position: 'right',

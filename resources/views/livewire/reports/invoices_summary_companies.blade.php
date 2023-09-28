@@ -9,23 +9,29 @@
         </x-button>
     @endsection
     @section('breadcrumbs')
-        <li class="flex">{{ __('sales.sales') }}</li>
+        <li class="flex">{{ __('sales.reports') }}</li>
         <li class="flex las la-braille"></li>
-        <li class="flex">{{ trans_choice('sales.invoices', 2) }}</li>
+        <li class="flex">{{ __('sales.billing_company') }}</li>
     @endsection
     <div class="flex flex-col h-auto overflow-y-auto">
         <div class="flex w-full lg:h-10 lg:flex-nowrap flex-wrap">
-            <div class="flex card lg:w-3/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold">{{ __('sales.base_amount') }}: {{ number_format($sumary->base_line, 2, ',', '.') }}€</span>
+            <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
+                <span class="text-primary font-bold text-sm">{{ __('sales.base_amount') }}: {{ number_format($sumary->base_line, 2, ',', '.') }}€</span>
             </div>
-            <div class="flex card lg:w-3/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold">{{ trans_choice('sales.tax_line', 2) }}: {{ number_format($sumary->tax_line, 0, ',', '.') }}</span>
+            <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
+                <span class="text-primary font-bold text-sm">{{ trans_choice('sales.tax_line', 2) }}: {{ number_format($sumary->tax_line, 0, ',', '.') }}</span>
             </div>
-            <div class="flex card lg:w-3/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold">{{ __('sales.total_invoiced') }}: {{ number_format($sumary->total_line, 2, ',', '.') }}€</span>
+            <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
+                <span class="text-primary font-bold text-sm">{{ __('sales.total_invoiced') }}: {{ number_format($sumary->total_line, 2, ',', '.') }}€</span>
             </div>
-            <div class="flex card lg:w-3/12 w-full mb-2 justify-center p-1">
-                <span class="text-primary font-bold">{{ __('sales.total_charged') }}: {{ number_format($sumary->total_paid, 2, ',', '.') }}€</span>
+            <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
+                <span class="text-primary font-bold text-sm">{{ __('sales.total_charged') }}: {{ number_format($sumary->total_paid, 2, ',', '.') }}€</span>
+            </div>
+            <div class="flex card lg:w-2/12 w-full mb-2 justify-center p-1">
+                <span class="text-primary font-bold text-sm">{{ __('sales.total_forecast') }}: {{ number_format($projects_summary->total_months, 2, ',', '.') }}€</span>
+            </div>
+            <div class="flex card lg:w-2/12 w-full mb-2 justify-center p-1">
+                <span class="text-primary font-bold text-sm">{{ trans_choice('sales.objectives', 1) }}: {{ number_format($objectives_summary->total_amount, 2, ',', '.') }}€</span>
             </div>
         </div>
         <div class="flex flex-col h-full overflow-y-auto">
@@ -46,6 +52,12 @@
                                 {{ __('sales.total_amount') }}
                             </th>
                             <th width="10%">
+                                {{ __('sales.total_charged') }}
+                            </th>
+                            <th width="10%">
+                                {{ __('sales.total_forecast') }}
+                            </th>
+                            <th width="10%">
                                 {{ trans_choice('sales.objectives', 1) }}
                             </th>
                             <th width="10%" wire:click="sortBy('base_line')">
@@ -60,7 +72,9 @@
                             <td class="text-center {{ ($invoice->base_line < 0 ? 'text-red': '' ) }}">{{ number_format($invoice->base_line, 2, ',', '.') }}€</td>
                             <td class="text-center">{{ number_format($invoice->tax_line, 2, ',', '.') }}€</td>
                             <td class="text-center {{ ($invoice->total_line < 0 ? 'text-red': '' ) }}">{{ number_format($invoice->total_line, 2, ',', '.') }}€</td>
-                            <td class="text-center {{ ($invoice->total_objective < 0 ? 'text-red': '' ) }}">{{ number_format($invoice->total_objective, 2, ',', '.') }}€</td>
+                            <td class="text-center {{ ($invoice->total_line < 0 ? 'text-red': '' ) }}">{{ number_format($invoice->total_paid, 2, ',', '.') }}€</td>
+                            <td class="text-center">{{ number_format($projects[$invoice->id]->total_months ?? 0, 2, ',', '.') }}€</td>
+                            <td class="text-center">{{ number_format($objectives[$invoice->id]->amount ?? 0, 2, ',', '.') }}€</td>
                             <td class="text-center {{ ($invoice->total_line < 0 ? 'text-red': '' ) }}">{{ number_format($invoice->total_line/$sumary->total_line*100, 2, ',', '.') }} %</td>
                         </tr>
                         @endforeach

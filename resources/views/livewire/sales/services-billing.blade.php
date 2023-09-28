@@ -8,8 +8,8 @@
         <x-button icon="filter" @click="$dispatch('filtermodal',{open:true})" :hideText="true">
             {{ __('generic.button_filter') }}
         </x-button>
-        <x-button icon="filter" @click="$wire.objectivesModal" :hideText="true">
-            {{ __('generic.button_filter') }}
+        <x-button icon="objective" @click="$dispatch('objectivesmodal',{open:true})" :hideText="true">
+            {{ __('generic.button_objectives') }}
         </x-button>
         <x-button icon="excel" color="success" wire:click="excelExport" :hideText="true">
             Excel
@@ -94,8 +94,8 @@
                                     {{ is_numeric($service->month_values[$i]['amount']) ? number_format($service->month_values[$i]['amount'],0,',','.') : 'ERR' }}
                                 </td>
                             @endfor
-                            <td>
-                                {{ number_format($total_line,0,',','.') }}
+                            <td class="text-right">
+                                {{ number_format($total_line,2,',','.') }}
                             </td>
                         </tr>
                         {{-- @dd($service->sales_invoices_products) --}}
@@ -249,44 +249,52 @@
         </x-slot>
     </x-modal>
     {{-- Objectives modal --}}
-    {{-- <x-modal x-data="{ open: false }" @objectivesmodal.window="open=event.detail.open;" maxWidth="max-w-2xl" :btnCancel="true">
+    <x-modal x-data="{ open: false }" @objectivesmodal.window="open=event.detail.open;" maxWidth="max-w-2xl" :btnCancel="true">
         <x-slot name="title">
-            {{ trans_choice('sales.objectives', 2) }}
+            {{ trans_choice('sales.objectives', 2) . ' ' . $this->working_fiscal_year }}
         </x-slot>
         <x-slot name="content">
-            @if (length($objectives) > 0)
+            <div class="max-h-96">
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-select query="companies" id="objective_company_id" name="objective_company_id" placeholder="{{ __('generic.choose') }}"
+                        :allowClear="true" :multiple="false" wire:model.defer="objective_company_id" wire:key.defer='objective_company_id' class="lg:w-5/12 w-full lg:mr-2"></x-select>
+                    <x-input skin="input_numeric" :edit="true" class="text-right" classElement="lg:w-5/12 w-full lg:mr-2" wire:model.defer="objective_amount" wire:key="objective_amount_{{ now()}}" addOn="las la-lg la-euro-sign"></x-input>
+                    <div class="flex lg:w-2/12 w-full pt-1 items-center">
+                        <x-button icon="save" wire:click="saveObjective" :hideText="true"></x-button>
+                    </div>
+                </div>
+            </div>
             <div class="max-h-96 overflow-y-auto">
                 <x-table class="table_bordered">
                     <thead class="text-xs table-header-group font-semibold uppercase text-slate-500 border-t border-b border-slate-200">
                         <tr>
                             <th>
-                                {{ __('generic.year') }}
+                                {{ trans_choice('sales.companies', 1) }}
                             </th>
                             <th>
                                 {{ __('generic.amount') }}
                             </th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody class=" text-xs divide-y divide-slate-200 border-b border-slate-200">
                         @foreach($objectives as $objective)
                             <tr>
-                                <td class="">{{ $objective->fiscal_year->legal_form }}</td>
-                                <td class="">{{ number_format($objective->amount,0,',','.') }} €</td>
+                                <td class="">{{ $objective->company->legal_form }}</td>
+                                <td class="text-center">
+                                    {{ number_format($objective->amount,0,',','.') }} €
+                                </td>
+                                <td class="text-center">
+                                    <x-button icon="edit" wire:click="editObjective({{$objective->company->id}}, {{$objective->amount}})" :hideText="true"></x-button>
+                                </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </x-table>
             </div>
-            @else
-                <div class="h-full">
-                    <div class="alert bg-primary-300 text-white mt-3 text-center">
-                        {{ __('sales.no_objectives') }}
-                    </div>
-                </div>
-            @endif
         </x-slot>
         <x-slot name="buttons">
         </x-slot>
-    </x-modal> --}}
+    </x-modal>
 </x-app.documents>
 

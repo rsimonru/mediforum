@@ -16,6 +16,7 @@ class CompanyAccounts extends Component
     public $filters;
     public $search_account;
     public $account_to_edit;
+    public $account_to_delete;
     public $company_id;
 
     protected $listeners = ['setAccount'];
@@ -47,13 +48,19 @@ class CompanyAccounts extends Component
         }
         $this->dispatchBrowserEvent('editaccountmodal', ['open' => true]);
     }
-    public function saveAccount() {
+    public function saveAccount()
+    {
         $this->validate();
         $this->account_to_edit->active = ($this->account_to_edit->active == null) ? 0:$this->account_to_edit->active;
         $this->account_to_edit->default = ($this->account_to_edit->default == null) ? 0:$this->account_to_edit->default;
         $this->account_to_edit->company_id = $this->company_id;
         $this->account_to_edit->save();
         $this->dispatchBrowserEvent('editaccountmodal', ['open' => false]);
+    }
+    public function deleteBAccount($id)
+    {
+        $this->account_to_delete = BanksAccount::emtGet($id);
+        $this->dispatchBrowserEvent('deletemodal', ['open' => true]);
     }
     public function excelExport()
     {

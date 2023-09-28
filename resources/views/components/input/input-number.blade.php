@@ -18,7 +18,8 @@
         <div class="">
             <input type="{{ $attributes->get('type') ?? 'text' }}"
             {{ $attributes->whereDoesntStartWith('wire:model')->merge(['class' => $class . ' w-full pr-9 pl-3 mt-3 pt-3 ']) }}
-            {{ ($attributes->get('id')) ? '':'id='.$clean_component_id }} x-on:change="update()">
+            {{ ($attributes->get('id')) ? '':'id='.$clean_component_id }} x-on:change="update()"
+            >
             <input type="hidden" {{ $attributes->whereStartsWith('wire:model') }} id="numeric_{{ $clean_component_id }}">
             @if(!empty($addOn))
                 <div class="absolute inset-0 left-auto flex items-center pointer-events-none pt-3 h-10">

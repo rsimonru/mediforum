@@ -34,7 +34,6 @@
 
         <!-- Page wrapper -->
         <div class="flex h-screen overflow-hidden">
-
             <x-app.sidebar />
 
             <!-- Content area -->

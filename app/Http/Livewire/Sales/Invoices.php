@@ -128,7 +128,7 @@ class Invoices extends Component
                 if (length($paid_invoices) > 0) {
                     $this->dispatchBrowserEvent('notify', ['content' => __('sales.paid_invoices_selected'), 'type' => 'error']);
                 } else {
-                    SalesInvoice::whereIn('id', array_keys($this->selected))->update(['state_id' => config('constants.states.paid'), 'paid_date' => today()]);
+                    SalesInvoice::whereIn('id', array_keys($this->selected))->update(['state_id' => config('constants.states.paid'), 'paid_date' => $this->paid_date]);
                     $this->selected=[];
                 }
 
@@ -152,8 +152,8 @@ class Invoices extends Component
                 if (length($sent_invoices) > 0) {
                     $this->dispatchBrowserEvent('notify', ['content' => __('sales.sent_invoices_selected'), 'type' => 'error']);
                 } else {
-                    SalesInvoice::whereIn('id', array_keys($this->selected))->where('state_id', config('constants.states.pending'))->update(['state_id' => config('constants.states.sent'), 'sent_date' => today()]);
-                    SalesInvoice::whereIn('id', array_keys($this->selected))->where('state_id', '<>', config('constants.states.pending'))->update(['sent_date' => today()]);
+                    SalesInvoice::whereIn('id', array_keys($this->selected))->where('state_id', config('constants.states.pending'))->update(['state_id' => config('constants.states.sent'), 'sent_date' => $this->sent_date]);
+                    SalesInvoice::whereIn('id', array_keys($this->selected))->where('state_id', '<>', config('constants.states.pending'))->update(['sent_date' => $this->sent_date]);
                     $this->selected=[];
                 }
 
@@ -188,7 +188,7 @@ class Invoices extends Component
             $this->email_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'with_invoice_email' => true], []);
             foreach ($this->email_invoices as $invoice) {
                 $emails = explode(',', $invoice->email);
-                if (env('DEBUG', true)) {
+                if (env('APP_ENV', 'local') == 'local') {
                     $emails = [auth()->user()->email];
                 }
                 $emails_bcc = ($this->send_copy) ? explode(',', $this->email_bcc) : [];

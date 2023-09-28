@@ -38,7 +38,10 @@ return [
     'invoice_email' => 'Invoicing e-mail',
     'vat' => 'VAT number',
     'foreign' => 'Foreign',
+    'tax_exempt' => 'Tax exempt',
     'number' => 'Number',
+    'customer_number' => 'Cust. number',
+    'supplier_number' => 'Suppl. number',
     'legal_form' => 'Legal form',
     'confirm_email' => 'Repeat e-mail',
     'thirdparties' => 'Thirdparty|Thirdparties',
@@ -95,6 +98,7 @@ return [
     'button_stop' => 'Stop',
     'button_lightbulb' => 'Light',
     'button_billing' => 'Billing',
+    'button_objectives' => 'Objectives',
 
     'export_pdf' => 'Export to PDF',
     'export_excel' => 'Export to Excel',

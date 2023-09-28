@@ -238,14 +238,15 @@ class SalesInvoice extends Model
             } else {
                 $this->invoice_date = ($this->invoice_date >= $last_invoice->invoice_date) ? $this->invoice_date : $last_invoice->invoice_date;
             }
-            if ($current_year == $this->fiscal_year) {
-                $sequential = DocumentsSequential::where('model', static::class)->where('company_id', $this->company_id)->first();
-                $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential->sequential);
-                $sequential->increment('sequential');
-            } else {
-                $sequential = ($last_invoice) ? substr($last_invoice->number, 5) + 1 : 1;
+            // if ($current_year == $this->fiscal_year) {
+            //     $sequential = DocumentsSequential::where('model', static::class)->where('company_id', $this->company_id)->first();
+            //     $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential->sequential);
+            //     $sequential->increment('sequential');
+            // } else {
+                // $sequential = ($last_invoice) ? substr($last_invoice->number, 5) + 1 : 1;
+                $sequential = ($last_invoice) ? $last_invoice->sequential + 1 : 1;
                 $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential);
-            }
+            // }
         }
         parent::save($options, $do_log);
     }
@@ -254,10 +255,10 @@ class SalesInvoice extends Model
         $current_year = date("Y");
         $last_invoice = SalesInvoice::where('fiscal_year', $this->fiscal_year)->where('company_id', $this->company_id)->orderBy('id', 'desc')->take(1)->get()->first();
         if ($last_invoice->id == $this->id) {
-            if ($current_year == $this->fiscal_year) {
-                $sequential = DocumentsSequential::where('model', static::class)->where('company_id', $this->company_id)->first();
-                $sequential->decrement('sequential');
-            }
+            // if ($current_year == $this->fiscal_year) {
+            //     $sequential = DocumentsSequential::where('model', static::class)->where('company_id', $this->company_id)->first();
+            //     $sequential->decrement('sequential');
+            // }
             parent::delete($do_log);
             SalesInvoicesProduct::where('sinvoice_id', $this->id)->delete();
         }

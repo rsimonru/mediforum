@@ -1,6 +1,8 @@
 <?php
 return [
     'sales' => 'Ventas',
+    'reports' => 'Informes',
+    'dashboard' => 'Panel',
     'companies' => 'Empresa|Empresas',
     'customers' => 'Cliente|Clientes',
     'invoices' => 'Factura|Facturas',
@@ -30,10 +32,13 @@ return [
     'name_customer' => 'Nombre o cliente',
     'billing' => 'Facturar',
     'billing_state' => 'Estado facturación',
+    'billing_customer' => 'Fact. por cliente',
+    'billing_company' => 'Fact. por empresa',
 
     'no_invoices' => 'No hay facturas para mostrar',
     'no_budgets' => 'No hay presupuestos para mostrar',
     'no_services' => 'No hay servicios para mostrar',
+    'no_objectives' => 'No hay objetivos para mostrar',
 
     'invoices_sent_success' => 'Factura enviada correctamente|Facturas enviadas correctamente',
     'invoice_without_email' => "La factura no tiene email grabado",

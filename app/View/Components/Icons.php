@@ -133,6 +133,9 @@ class Icons extends Component
             case 'back':
                 $this->icon = 'fas fa-angle-left';
                 break;
+            case 'objective':
+                $this->icon = 'fas fa-bullseye';
+                break;
             default:
                 # code...
                 break;

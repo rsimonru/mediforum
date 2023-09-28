@@ -55,7 +55,7 @@
                         </div>
                     </div>
                     <div class="w-full" x-cloak>
-                        <div x-show.transition.origin.top="isOpen()" class="absolute shadow top-100 bg-white min-w-min left-0 rounded w-full z-50 border" @click.away="close">
+                        <div x-show.transition.origin.top="isOpen()" class="absolute shadow top-100 bg-white min-w-min left-0 rounded w-full z-60 border" @click.away="close">
                             <div class="flex flex-col px-2 py-1 w-full" x-show="optionsLength > 10">
                                 <input class="w-full h-full px-2 py-1 rounded border border-grey-200" id="search_{{ $component_id }}" x-model="search" x-ref="searchInput">
                             </div>

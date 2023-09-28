@@ -29,7 +29,7 @@
                 </a>
             </li>
             <li class="hover:bg-slate-200">
-                <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center w-40" href="#0" @click="$dispatch('paidmodal',{open:true}); open = false" @focus="open = true" @focusout="open = false">
+                <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center w-40" href="#0" @click="$dispatch('sentmodal',{open:true}); open = false" @focus="open = true" @focusout="open = false">
                     <x-icons icon="send" class="la-lg mr-2"></x-icons>{{ __('sales.mark_sent') }}
                 </a>
             </li>
@@ -60,9 +60,6 @@
             <div class="flex card lg:w-3/12 w-full lg:mr-2 mb-2 justify-center p-1">
                 <span class="text-primary font-bold">{{ __('sales.base_amount') }}: {{ number_format($sumary->base_line, 2, ',', '.') }}€</span>
             </div>
-            {{-- <div class="flex card lg:w-3/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold">{{ __('sales.taxes_amount') }}: {{ number_format($sumary->tax_line, 2, ',', '.') }}€</span>
-            </div> --}}
             <div class="flex card lg:w-3/12 w-full lg:mr-2 mb-2 justify-center p-1">
                 <span class="text-primary font-bold">{{ __('sales.total_invoiced') }}: {{ number_format($sumary->total_line, 2, ',', '.') }}€</span>
             </div>
@@ -83,7 +80,7 @@
                                     </label>
                                 </div>
                             </th>
-                            <th wire:click="sortBy('number')">
+                            <th width="10%" wire:click="sortBy('number')">
                                 @include('/layouts/sorting-icon',['vcField'=>[ __('sales.invoice_number'), 'number']])
                             </th>
                             {{-- <th wire:click="sortBy('invoice_date')">
@@ -162,96 +159,103 @@
 
         </div>
     </div>
-
-    {{-- Filter modal --}}
-    <x-modal x-data="{ open: false }" @filtermodal.window="open=event.detail.open;" maxWidth="max-w-2xl" :btnCancel="false">
-        <x-slot name="title">
-            {{ __('generic.filter') }}
-        </x-slot>
-        <x-slot name="content">
-            <div class="flex lg:flex-nowrap flex-wrap w-full">
-                <x-select label="{{ trans_choice('generic.states', 1) }}" query="states" :parameters="['parameter1' => App\Models\SalesInvoice::class]" id="filter_states" name="filter_states" placeholder="{{ __('generic.choose') }}"
-                    :allowClear="true" :multiple="true" wire:model.defer="filter_states" wire:key.defer='filter_states' class="lg:w-1/2 w-full lg:mr-2"></x-select>
-                {{-- <x-select label="{{ trans_choice('generic.years', 1) }}" query="fiscal_years" id="filter_fiscal_year" name="filter_fiscal_year" placeholder="{{ __('generic.choose') }}"
-                        :allowClear="true" :multiple="false" wire:model.defer="filter_fiscal_year" wire:key.defer='filter_fiscal_year' class="lg:w-1/2 w-full"></x-select> --}}
-            </div>
-            <div class="flex lg:flex-nowrap flex-wrap w-full">
-                <x-select label="{{ __('generic.date') }}" query="dates_invoices" id="filter_date_date" name="filter_date_date" placeholder="{{ __('generic.choose') }}"
-                    :allowClear="true" wire:model.defer="filter_date.0" wire:key='filter_date_date' class="flex-grow lg:w-1/3 w-full lg:mr-2"></x-select>
-                <x-datepicker label="{{ __('generic.from') }}" id="filter_date_from" name="filter_date_from" wire:model.defer="filter_date.1" wire:key="filter_date_from" class="datepicker" classElement="flex-grow lg:w-1/3 w-full lg:mr-2"></x-datepicker>
-                <x-datepicker label="{{ __('generic.to') }}" id="filter_date_to" name="filter_date_to" wire:model.defer="filter_date.2" wire:key="filter_date_to" class="datepicker" classElement="flex-grow lg:w-1/3 w-full"></x-datepicker>
-            </div>
-            <div class="flex lg:flex-nowrap flex-wrap w-full">
-                <x-select label="{{ trans_choice('sales.customers', 1) }}" query="thirdparties" :parameters="['parameter1'=> 1 ]" id="filter_thirdparties" name="filter_thirdparties" placeholder="{{ __('generic.choose') }}"
-                    :allowClear="true" :multiple="true" wire:model.defer="filter_thirdparties" wire:key='filter_thirdparties' class="flex-grow lg:w-1/2 w-full"></x-select>
-            </div>
-        </x-slot>
-        <x-slot name="buttons">
-            <x-button wire:click="deleteFilter" icon="delete" :hideText="false">
-                {{ ucfirst(__('generic.button_delete')) }}
-            </x-button>
-            <x-button wire:click="filterInvoices" icon="filter" :hideText="false">
-                {{ ucfirst(__('generic.button_filter')) }}
-            </x-button>
-        </x-slot>
-    </x-modal>
-    {{-- Send modal --}}
-    <x-modal x-data="{ open: false }" @sendmodal.window="open=event.detail.open;" maxWidth="max-w-2xl" :btnCancel="true" :diposable="true">
-        <x-slot name="title">
-            {{ trans_choice('sales.send_invoices', 2) }}
-        </x-slot>
-        <x-slot name="content">
-            <div class="flex flex-wrap w-full">
-                <h5 class="mb-2">Se han seleccionado {{ length($selected) }} facturas</h5>
-                @if(length($empty_email_invoices) > 0)
-                    <h2 class="flex w-full">Facturas sin email</h2>
-                    @foreach($empty_email_invoices as $invoice)
-                        <span class="flex w-full">{{ $invoice->number}} - {{ $invoice->thirdparty->legal_form }}</span>
-                    @endforeach
-                @endif
-            </div>
-            <div class="flex lg:flex-nowrap flex-wrap w-full">
-                <x-checkbox classElement="flex w-2/6 flex-grow mr-2" label="{{ __('sales.send_copy') }}" type="switch" value="1" wire:model.defer="send_copy"></x-checkbox>
-                <x-input label="e-mail" skin="input_element" :edit="true" classElement="flex-grow w-4/6 w-full" wire:model.defer="email_bcc" ></x-input>
-            </div>
-        </x-slot>
-        <x-slot name="buttons">
-            <x-button wire:click="sendInvoices" icon="send" :hideText="false">
-                {{ ucfirst(__('generic.button_send')) }}
-            </x-button>
-        </x-slot>
-    </x-modal>
-    {{-- Paid modal --}}
-    <x-modal x-data="{ open: false }" @paidmodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="true">
-        <x-slot name="title">
-            {{ __('sales.mark_paid') }}
-        </x-slot>
-        <x-slot name="content">
-            <div class="flex lg:flex-nowrap flex-wrap w-full">
-                <x-datepicker label="{{ __('generic.date') }}" id="paid_date" name="paid_date" wire:model.defer="paid_date" wire:key="paid_date" class="datepicker" classElement="flex-grow w-full"></x-datepicker>
-            </div>
-        </x-slot>
-        <x-slot name="buttons">
-            <x-button wire:click="markPaidInvoices" icon="euro" :hideText="false">
-                {{ ucfirst(__('sales.mark_paid')) }}
-            </x-button>
-        </x-slot>
-    </x-modal>
-    {{-- Mark sent modal --}}
-    <x-modal x-data="{ open: false }" @paidmodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="true">
-        <x-slot name="title">
-            {{ __('sales.mark_sent') }}
-        </x-slot>
-        <x-slot name="content">
-            <div class="flex lg:flex-nowrap flex-wrap w-full">
-                <x-datepicker label="{{ __('generic.date') }}" id="sent_date" name="sent_date" wire:model.defer="sent_date" wire:key="sent_date" class="datepicker" classElement="flex-grow w-full"></x-datepicker>
-            </div>
-        </x-slot>
-        <x-slot name="buttons">
-            <x-button wire:click="markSentInvoices" icon="send" :hideText="false">
-                {{ ucfirst(__('sales.mark_sent')) }}
-            </x-button>
-        </x-slot>
-    </x-modal>
+    <div>
+        {{-- Filter modal --}}
+        <x-modal x-data="{ open: false }" @filtermodal.window="open=event.detail.open;" maxWidth="max-w-2xl" :btnCancel="false">
+            <x-slot name="title">
+                {{ __('generic.filter') }}
+            </x-slot>
+            <x-slot name="content">
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-select label="{{ trans_choice('generic.states', 1) }}" query="states" :parameters="['parameter1' => App\Models\SalesInvoice::class]" id="filter_states" name="filter_states" placeholder="{{ __('generic.choose') }}"
+                        :allowClear="true" :multiple="true" wire:model.defer="filter_states" wire:key.defer='filter_states' class="lg:w-1/2 w-full lg:mr-2"></x-select>
+                </div>
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-select label="{{ __('generic.date') }}" query="dates_invoices" id="filter_date_date" name="filter_date_date" placeholder="{{ __('generic.choose') }}"
+                        :allowClear="true" wire:model.defer="filter_date.0" wire:key='filter_date_date' class="flex-grow lg:w-1/3 w-full lg:mr-2"></x-select>
+                    <x-datepicker label="{{ __('generic.from') }}" id="filter_date_from" name="filter_date_from" wire:model.defer="filter_date.1" wire:key="filter_date_from" class="datepicker" classElement="flex-grow lg:w-1/3 w-full lg:mr-2"></x-datepicker>
+                    <x-datepicker label="{{ __('generic.to') }}" id="filter_date_to" name="filter_date_to" wire:model.defer="filter_date.2" wire:key="filter_date_to" class="datepicker" classElement="flex-grow lg:w-1/3 w-full"></x-datepicker>
+                </div>
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-select label="{{ trans_choice('sales.customers', 1) }}" query="thirdparties" :parameters="['parameter1'=> 1 ]" id="filter_thirdparties" name="filter_thirdparties" placeholder="{{ __('generic.choose') }}"
+                        :allowClear="true" :multiple="true" wire:model.defer="filter_thirdparties" wire:key='filter_thirdparties' class="flex-grow lg:w-1/2 w-full"></x-select>
+                </div>
+            </x-slot>
+            <x-slot name="buttons">
+                <x-button wire:click="deleteFilter" icon="delete" :hideText="false">
+                    {{ ucfirst(__('generic.button_delete')) }}
+                </x-button>
+                <x-button wire:click="filterInvoices" icon="filter" :hideText="false">
+                    {{ ucfirst(__('generic.button_filter')) }}
+                </x-button>
+            </x-slot>
+        </x-modal>
+        {{-- Send modal --}}
+        <x-modal x-data="{ open: false }" @sendmodal.window="open=event.detail.open;" maxWidth="max-w-2xl" :btnCancel="true" :diposable="true">
+            <x-slot name="title">
+                {{ trans_choice('sales.send_invoices', 2) }}
+            </x-slot>
+            <x-slot name="content">
+                <div class="flex flex-wrap w-full">
+                    <h5 class="mb-2">Se han seleccionado {{ length($selected) }} facturas</h5>
+                    @if(length($empty_email_invoices) > 0)
+                        <h2 class="flex w-full">Facturas sin email</h2>
+                        @foreach($empty_email_invoices as $invoice)
+                            <span class="flex w-full">{{ $invoice->number}} - {{ $invoice->thirdparty->legal_form }}</span>
+                        @endforeach
+                    @endif
+                    @if(length($email_invoices) > 0)
+                        <h2 class="flex w-full text-black">Facturas a enviar</h2>
+                        <ul>
+                            @foreach($email_invoices as $invoice)
+                                <li class="flex w-full ml-4">{{ $invoice->number}} - {{ $invoice->email}}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
+                <div class="flex lg:flex-nowrap flex-wrap w-full mt-2">
+                    <x-checkbox classElement="flex w-2/6 flex-grow mr-2" label="{{ __('sales.send_copy') }}" type="switch" value="1" wire:model.defer="send_copy"></x-checkbox>
+                    <x-input label="e-mail" skin="input_element" :edit="true" classElement="flex-grow w-4/6 w-full" wire:model.defer="email_bcc" ></x-input>
+                </div>
+            </x-slot>
+            <x-slot name="buttons">
+                <x-button wire:click="sendInvoices" icon="send" :hideText="false">
+                    {{ ucfirst(__('generic.button_send')) }}
+                </x-button>
+            </x-slot>
+        </x-modal>
+        {{-- Paid modal --}}
+        <x-modal x-data="{ open: false }" @paidmodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="true">
+            <x-slot name="title">
+                {{ __('sales.mark_paid') }}
+            </x-slot>
+            <x-slot name="content">
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-datepicker label="{{ __('generic.date') }}" id="paid_date" name="paid_date" wire:model.defer="paid_date" wire:key="paid_date" class="datepicker" classElement="flex-grow w-full"></x-datepicker>
+                </div>
+            </x-slot>
+            <x-slot name="buttons">
+                <x-button wire:click="markPaidInvoices" icon="euro" :hideText="false">
+                    {{ ucfirst(__('sales.mark_paid')) }}
+                </x-button>
+            </x-slot>
+        </x-modal>
+        {{-- Mark sent modal --}}
+        <x-modal x-data="{ open: false }" @sentmodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="true">
+            <x-slot name="title">
+                {{ __('sales.mark_sent') }}
+            </x-slot>
+            <x-slot name="content">
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-datepicker label="{{ __('generic.date') }}" id="sent_date" name="sent_date" wire:model.defer="sent_date" wire:key="sent_date" class="datepicker" classElement="flex-grow w-full"></x-datepicker>
+                </div>
+            </x-slot>
+            <x-slot name="buttons">
+                <x-button wire:click="markSentInvoices" icon="send" :hideText="false">
+                    {{ ucfirst(__('sales.mark_sent')) }}
+                </x-button>
+            </x-slot>
+        </x-modal>
+    </div>
 </x-app.documents>
 

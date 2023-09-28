@@ -13,7 +13,10 @@ return new class extends Migration
     {
         Schema::create('thirdparties', function (Blueprint $table) {
             $table->id();
-            $table->string('number', 25);
+            $table->string('customer_number', 25);
+            $table->string('supplier_number', 25);
+            $table->integer('customers_sequential')->nullable();
+            $table->integer('suppliers_sequential')->nullable();
             $table->string('legal_form', 75);
             $table->string('vat', 45);
             $table->tinyInteger('foreign')->default(0);

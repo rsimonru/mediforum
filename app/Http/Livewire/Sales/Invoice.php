@@ -108,7 +108,7 @@ class Invoice extends Component
             $validator->validate();
 
             $emails = explode(',', $this->email);
-            if (env('DEBUG', true)) {
+            if (env('APP_ENV', 'local') == 'local') {
                 $emails = [auth()->user()->email];
             }
             $emails_bcc = ($this->send_copy) ? explode(',', $this->email_bcc) : [];

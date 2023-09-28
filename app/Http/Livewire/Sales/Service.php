@@ -73,6 +73,7 @@ class Service extends Component
         $this->project->thirdparty_id = $this->thirdparty_id;
 
         $this->project->month_values = array_combine(["1","2","3","4","5","6","7","8","9","10","11","12"], array_values($this->project->month_values));
+        $this->project->reference_required = ($this->project->reference_required) ? true : false;
 
         $this->project->save();
 

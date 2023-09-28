@@ -22,7 +22,7 @@ class Objective extends Model
      * @return mixed Colletion
      *
      */
-    public static function dlGet(
+    public static function emtGet(
         ?int $model_id = 0,
         int $records_in_page = 0,
         array $sort = [],
@@ -62,6 +62,21 @@ class Objective extends Model
         ;
 
         return $query;
+    }
+    public static function emtGetSummary(
+        ?array $filters = []
+    ) {
+        $oQuery = static::selectRaw('
+            count(objectives.company_id) as companies,
+            sum(objectives.amount) as total_amount
+        ');
+        $oQuery = static::dlApplyFilters($oQuery, $filters);
+
+        return $oQuery->get()->first();
+    }
+
+    public function company() {
+        return $this->hasOne(Company::class, 'id', 'company_id');
     }
 
 }
