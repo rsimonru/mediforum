@@ -77,13 +77,16 @@ class Thirdparty extends Model
 
     public function save(array $options = array(), $do_log = true)
     {
-        $is_new = false;
-        if (empty($this->id)) {
-            $is_new = true;
-        }
-        if ($is_new && $this->is_customer){
+        if (empty($this->customer_number) && $this->is_customer){
             $sequential = DocumentsSequential::where('model', 'App\Models\Customer')->first();
-            $this->number = '43.'.$sequential->sequential;
+            $this->customer_number = '43:'.$sequential->sequential;
+            $this->customers_sequential = $sequential->sequential;
+            $sequential->increment('sequential');
+        }
+        if (empty($this->supplier_number) && $this->is_supplier){
+            $sequential = DocumentsSequential::where('model', 'App\Models\Supplier')->first();
+            $this->supplier_number = '40:'.$sequential->sequential;
+            $this->suppliers_sequential = $sequential->sequential;
             $sequential->increment('sequential');
         }
         parent::save($options, $do_log);
