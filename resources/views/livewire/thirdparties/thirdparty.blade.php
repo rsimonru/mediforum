@@ -26,6 +26,11 @@
                     <x-input label="{{ __('generic.name') }}" skin="input_element" :edit="true" classElement="flex-grow w-full" wire:model.defer="thirdparty.legal_form"></x-input>
                 </div>
                 <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-checkbox label="{{ __('generic.is_customer') }}" type="switch" class="w-full" classElement="lg:w-3/12 flex-grow lg:mr-2" value="1" wire:model.defer="thirdparty.is_customer"></x-checkbox>
+                    <x-checkbox label="{{ __('generic.is_supplier') }}" type="switch" class="w-full" classElement="lg:w-3/12 flex-grow lg:mr-2" value="1" wire:model.defer="thirdparty.is_supplier"></x-checkbox>
+                    <x-input label="{{ __('generic.created') }}" class="text-center" skin="input_element" classElement="flex-grow lg:w-6/12 w-full" :edit="false" :value="($thirdparty->created_at) ? $thirdparty->created_at->format('d-m-Y H:i'):'*'"></x-input>
+                </div>
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
                     <x-input label="{{ __('generic.vat') }}" skin="input_element" classElement="flex-grow lg:w-6/12 w-full lg:mr-2" wire:model.defer="thirdparty.vat"></x-input>
                     <x-checkbox label="{{ __('generic.foreign') }}" type="switch" class="w-full" classElement="lg:w-3/12 flex-grow lg:mr-2" value="1" wire:model.defer="thirdparty.foreign"></x-checkbox>
                     <x-checkbox label="{{ __('generic.tax_exempt') }}" type="switch" class="w-full" classElement="lg:w-3/12 flex-grow" value="1" wire:model.defer="thirdparty.tax_exempt"></x-checkbox>
@@ -59,11 +64,6 @@
                 </div>
                 <div class="flex lg:flex-nowrap flex-wrap w-full">
                     <x-textarea label="{{ __('generic.observations') }}" skin="textarea-element" rows="3" classElement="flex-grow w-full" wire:model.defer="thirdparty.observations"></x-input>
-                </div>
-                <div class="flex lg:flex-nowrap flex-wrap w-full">
-                    <x-checkbox label="{{ __('generic.is_customer') }}" type="switch" class="w-full" classElement="lg:w-3/12 flex-grow lg:mr-2" value="1" wire:model.defer="thirdparty.is_customer"></x-checkbox>
-                    <x-checkbox label="{{ __('generic.is_supplier') }}" type="switch" class="w-full" classElement="lg:w-3/12 flex-grow lg:mr-2" value="1" wire:model.defer="thirdparty.is_supplier"></x-checkbox>
-                    <x-input label="{{ __('generic.created') }}" class="text-center" skin="input_element" classElement="flex-grow lg:w-6/12 w-full" :edit="false" :value="($thirdparty->created_at) ? $thirdparty->created_at->format('d-m-Y H:i'):'*'"></x-input>
                 </div>
                 {{-- <div class="flex flex-wrap w-full justify-end">
                     <x-button icon="save" wire:click="saveThirdparty()" :hideText="false">
