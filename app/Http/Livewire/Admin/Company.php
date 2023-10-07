@@ -33,9 +33,11 @@ class Company extends Component
             'company.province' => 'required|min:3',
             'company.zip' => 'required|digits:5',
             'company.phone' => '',
-            'company.fiscal_start_month' => 'required|numeric|min:1|max:12',
-            'company.fiscal_end_month' => 'required|numeric|min:1|max:12',
+            // 'company.fiscal_start_month' => 'required|numeric|min:1|max:12',
+            // 'company.fiscal_end_month' => 'required|numeric|min:1|max:12',
             'company.active' => '',
+            'company.email_invoice_template' => '',
+            'company.email_budget_template' => '',
         ];
     }
 

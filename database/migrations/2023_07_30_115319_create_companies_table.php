@@ -32,8 +32,10 @@ return new class extends Migration
             $table->integer('fiscal_year');
             $table->smallInteger('fiscal_start_month')->default(1);
             $table->smallInteger('fiscal_end_month')->default(12);
-
             $table->string('logo', 250)->nullable();
+            $table->text('email_invoice_template')->nullable();
+            $table->text('email_budget_template')->nullable();
+
             $table->timestamps();
             $table->softDeletes()->index();
 

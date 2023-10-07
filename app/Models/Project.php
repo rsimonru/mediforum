@@ -128,7 +128,7 @@ class Project extends Model
      * @return mixed Colletion
      *
      */
-    public static function emtGetSummaryByCustormers(
+    public static function emtGetSummaryByCustomers(
         int $records_in_page = 0,
         array $sort = [],
         array $filters = []

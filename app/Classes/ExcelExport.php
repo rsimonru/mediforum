@@ -94,7 +94,7 @@ class ExcelExport
     //         return false;
     //     }
     // }
-    public function download()
+    public function download($records = null)
     {
         $this->setQuery();
         if (!empty($this->query)) {
@@ -103,11 +103,17 @@ class ExcelExport
             $headers = $this->headings();
             $excel->writeSheetHeader('Datos', array_column($headers, 'type', 'title'), $this->headerStyles + ['widths' => array_column($headers, 'width')]);
 
-            $this->query->chunk($this->recordsInPage, function ($records) use ($excel) {
+            if ($records) {
                 foreach ($records as $record) {
                     $excel->writeSheetRow('Datos', $this->map($record), $this->cellsStyles);
                 }
-            });
+            } else {
+                $this->query->chunk($this->recordsInPage, function ($records) use ($excel) {
+                    foreach ($records as $record) {
+                        $excel->writeSheetRow('Datos', $this->map($record), $this->cellsStyles);
+                    }
+                });
+            }
 
             return response()->streamDownload(
                 fn () => print($excel->writeToString()),

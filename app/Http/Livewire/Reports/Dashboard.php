@@ -40,7 +40,7 @@ class Dashboard extends Component
             'search' => $this->search,
             'fiscal_year' => $this->working_fiscal_year,
         ];
-        $customers = SalesInvoice::emtGetSummaryByCustormers(0, [$this->sortBy => $this->sortDirection], $this->filters);
+        $customers = SalesInvoice::emtGetSummaryByCustomers(0, [$this->sortBy => $this->sortDirection], $this->filters);
         $companies = SalesInvoice::emtGetSummaryByCompanies(0, [$this->sortBy => $this->sortDirection], $this->filters);
         $year_billing = SalesInvoice::emtGetSummaryByYearsCompanies();
 

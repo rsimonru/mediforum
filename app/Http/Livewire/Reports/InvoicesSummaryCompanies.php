@@ -2,7 +2,7 @@
 
 namespace App\Http\Livewire\Reports;
 
-use App\Exports\SalesInvoicesExport;
+use App\Exports\InvoicesByCompaniesExport;
 use App\Models\Objective;
 use App\Models\Project;
 use App\Models\SalesInvoice;
@@ -27,8 +27,13 @@ class InvoicesSummaryCompanies extends Component
     }
 
     public function excelExport() {
-        $export = new SalesInvoicesExport($this->filters);
-        return $export->download();
+        $export = new InvoicesByCompaniesExport($this->filters);
+        $invoices = SalesInvoice::emtGetSummaryByCompanies(0, [$this->sortBy => $this->sortDirection], $this->filters);
+        $projects = Project::emtGetSummaryByCompanies(0, [], $this->filters);
+        foreach ($invoices as $invoice) {
+            $invoices[$invoice->id]->total_months = $projects[$invoice->id]->total_months;
+        }
+        return $export->download($invoices);
     }
 
     public function updated($name, $value)

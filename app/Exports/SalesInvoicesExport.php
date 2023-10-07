@@ -16,7 +16,7 @@ class SalesInvoicesExport extends ExcelExport
     {
         return [
             ['title' => 'id', 'type' => 'integer', 'width' => 10],
-            ['title' =>  __('sales.invoice_number'), 'type' => 'integer', 'width' => 20],
+            ['title' =>  __('sales.invoice_number'), 'type' => 'string', 'width' => 15],
             ['title' => __('generic.invoice_date'), 'type' => 'string', 'width' => 15],
             ['title' => __('generic.vat'), 'type' => 'string', 'width' => 15],
             ['title' => __('generic.name'), 'type' => 'string', 'width' => 50],

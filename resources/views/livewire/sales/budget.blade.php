@@ -112,6 +112,9 @@
             <div class="flex lg:flex-nowrap flex-wrap w-full">
                 <x-input label="{{ __('generic.email') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-4/12 w-full" wire:model.defer="email" ></x-input>
             </div>
+            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                <x-input label="{{ __('sales.email_text') }}" skin="tinymce" classElement="flex-grow w-full" data-height="250" wire:model.defer="email_text"></x-input>
+            </div>
         </x-slot>
         <x-slot name="buttons">
             <x-button wire:click="sendPDF" :hideText="false" icon="send">

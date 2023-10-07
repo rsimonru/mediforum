@@ -58,6 +58,8 @@ return [
     'fiscal_start_month' => 'Fiscal start month',
     'fiscal_end_month' => 'Fiscal end month',
     'fiscal_year' => 'Fiscal year',
+    'email_invoice_template' => 'Invoice email template',
+    'email_budget_template' => 'Budget email template',
 
     'description' => 'Description',
     'no_menus' => 'There are no menus to show',

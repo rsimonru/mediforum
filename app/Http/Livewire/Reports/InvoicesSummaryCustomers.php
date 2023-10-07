@@ -2,7 +2,7 @@
 
 namespace App\Http\Livewire\Reports;
 
-use App\Exports\SalesInvoicesExport;
+use App\Exports\InvoicesByCustomersExport;
 use App\Models\Project;
 use App\Models\SalesInvoice;
 use Livewire\Component;
@@ -26,8 +26,15 @@ class InvoicesSummaryCustomers extends Component
     }
 
     public function excelExport() {
-        $export = new SalesInvoicesExport($this->filters);
-        return $export->download();
+        $export = new InvoicesByCustomersExport($this->filters);
+        $invoices = SalesInvoice::emtGetSummaryByCustomers(0, [$this->sortBy => $this->sortDirection], $this->filters);
+        $projects = Project::emtGetSummaryByCustomers(0, [], $this->filters);
+        $sumary = SalesInvoice::emtGetSummary($this->filters);
+        foreach ($invoices as $invoice) {
+            $invoices[$invoice->id]->total_months = $projects[$invoice->id]->total_months;
+            $invoices[$invoice->id]->percent = $invoice->total_line/$sumary->total_line*100;
+        }
+        return $export->download($invoices);
     }
 
     public function updated($name, $value)
@@ -44,10 +51,10 @@ class InvoicesSummaryCustomers extends Component
             'search' => $this->search,
             'fiscal_year' => $this->working_fiscal_year,
         ];
-        $invoices = SalesInvoice::emtGetSummaryByCustormers(0, [$this->sortBy => $this->sortDirection], $this->filters);
+        $invoices = SalesInvoice::emtGetSummaryByCustomers(0, [$this->sortBy => $this->sortDirection], $this->filters);
         $sumary = SalesInvoice::emtGetSummary($this->filters);
         $projects_summary = Project::emtGetSummary($this->filters);
-        $projects = Project::emtGetSummaryByCustormers(0, [], $this->filters);
+        $projects = Project::emtGetSummaryByCustomers(0, [], $this->filters);
 
         return view('livewire.reports.invoices_summary_customers', [
             'invoices' => $invoices,

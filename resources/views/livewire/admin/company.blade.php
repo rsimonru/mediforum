@@ -54,14 +54,18 @@
                                 <x-input label="{{ __('generic.province') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-3/12 w-full lg:mr-2" wire:model.defer="company.province"></x-input>
                                 <x-input label="{{ __('generic.zip') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-2/12 w-full" wire:model.defer="company.zip"></x-input>
                             </div>
-                            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                            {{-- <div class="flex lg:flex-nowrap flex-wrap w-full">
                                 <x-input label="{{ __('admin.fiscal_year') }}" skin="input_element" :edit="false" classElement="flex-grow lg:w-1/3 w-full lg:mr-2" value="{{ $company->fiscal_year }}"></x-input>
                                 <x-select label="{{ __('admin.fiscal_start_month') }}" query="months" id="fiscal_start_month" name="fiscal_start_month" placeholder="{{ __('generic.choose') }}"
                                     :allow-clear="false" skin="single" :multiple="false" wire:model.defer="company.fiscal_start_month" wire:key='fiscal_start_month' class="flex-grow lg:w-2/6 w-full lg:mr-2"></x-select>
                                 <x-select label="{{ __('admin.fiscal_end_month') }}" query="months" id="fiscal_end_month" name="fiscal_end_month" placeholder="{{ __('generic.choose') }}"
                                     :allow-clear="false" skin="single" :multiple="false" wire:model.defer="company.fiscal_end_month" wire:key='fiscal_end_month' class="flex-grow lg:w-2/6 w-full"></x-select>
+                            </div> --}}
+                            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                                <x-input label="{{ __('admin.email_invoice_template') }}" skin="tinymce" classElement="flex-grow lg:w-1/2 w-full lg:mr-2" data-height="250" wire:model.defer="company.email_invoice_template"></x-input>
+                                <x-input label="{{ __('admin.email_budget_template') }}" skin="tinymce" classElement="flex-grow lg:w-1/2 w-full" data-height="250" wire:model.defer="company.email_budget_template"></x-input>
                             </div>
-                            <div class="flex flex-wrap w-full justify-end">
+                            <div class="flex flex-wrap w-full justify-end mt-2">
                                 <x-button icon="save" wire:click="saveCompany()" :hideText="false">
                                     {{ __('generic.button_save') }}
                                 </x-button>
@@ -94,4 +98,7 @@
             @endif
         </x-slot>
     </x-modal>
+    @section('js-scripts')
+    <script src="/build/tinymce/tinymce.min.js"></script>
+    @endsection
 </x-app.document>

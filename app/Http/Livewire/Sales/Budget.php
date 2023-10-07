@@ -20,6 +20,7 @@ class Budget extends Component
     public $active_tab;
     public $email;
     public $email_bcc;
+    public $email_text;
 
     protected function rules()
     {
@@ -30,6 +31,7 @@ class Budget extends Component
             'budget.fiscal_year' => 'required',
             'line.description' => '',
             'line.amount' => 'required|numeric',
+            'email_text' => '',
         ];
     }
     public function mount($id=0)
@@ -76,8 +78,8 @@ class Budget extends Component
             $validator = Validator::make(['email' => $this->email], ['email' => ['nullable', new Emails]]);
             $validator->validate();
 
-            $emails = explode(',', $this->email);
-            Notification::route('mail', $emails)->notify(new SendBudget(budget: $this->budget, from: session('company')->email));
+            $emails = explode(',', clean_email($this->email));
+            Notification::route('mail', $emails)->notify(new SendBudget(budget: $this->budget, from: session('company')->email, extra_text: $this->email_text));
             $this->dispatchBrowserEvent('notify', ['content' => trans_choice('sales.budget_sent_success', 1), 'type' => 'success']);
         }
         $this->dispatchBrowserEvent('sendmodal', ['open' => false]);

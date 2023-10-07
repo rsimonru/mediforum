@@ -153,3 +153,10 @@ if (!function_exists('url_segments')) {
         }));
     }
 }
+
+if (!function_exists('clean_email')) {
+    function clean_email($value) {
+        $value = str_replace(' ','', $value);
+        return str_replace(';',',', $value);
+    }
+}

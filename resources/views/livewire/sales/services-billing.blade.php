@@ -11,9 +11,9 @@
         <x-button icon="objective" @click="$dispatch('objectivesmodal',{open:true})" :hideText="true">
             {{ __('generic.button_objectives') }}
         </x-button>
-        <x-button icon="excel" color="success" wire:click="excelExport" :hideText="true">
+        {{-- <x-button icon="excel" color="success" wire:click="excelExport" :hideText="true">
             Excel
-        </x-button>
+        </x-button> --}}
         {{-- @can("INVOICES_CREATE") --}}
         <x-button icon="new" type="a" href="{{ emt_signedRoute('sales.service.new') }}" :hideText="true">
             {{ __('generic.button_new') }}

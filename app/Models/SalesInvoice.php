@@ -136,7 +136,7 @@ class SalesInvoice extends Model
         return $oQuery->get()->first();
     }
 
-    public static function emtGetSummaryByCustormers(
+    public static function emtGetSummaryByCustomers(
         int $records_in_page = 0,
         array $sort = [],
         array $filters = []
@@ -192,7 +192,8 @@ class SalesInvoice extends Model
 
         return static::getModelData($oQuery, 0, $records_in_page);
     }
-    public static function emtGetSummaryByYearsCompanies() {
+    public static function emtGetSummaryByYearsCompanies()
+    {
         $oQuery = static::selectRaw('
             c.id as company_id,
             c.legal_form,
@@ -222,13 +223,12 @@ class SalesInvoice extends Model
     public function save(array $options = array(), $do_log = true)
     {
         $is_new = empty($this->id) ? true : false;
-
         if ($is_new){
             $current_year = date("Y");
             $this->company_id = empty($this->company_id) ? session('company')->id : $this->company_id;
             $this->fiscal_year = empty($this->fiscal_year) ? $current_year : $this->fiscal_year;
 
-            $last_invoice = SalesInvoice::where('fiscal_year', $this->fiscal_year)->where('company_id', $this->company_id)->orderBy('id', 'desc')->take(1)->get()->first();
+            $last_invoice = SalesInvoice::where('fiscal_year', $this->fiscal_year)->where('company_id', $this->company_id)->orderBy('sequential', 'desc')->take(1)->get()->first();
             if (empty($this->invoice_date)) {
                 if ($current_year == $this->fiscal_year) {
                     $this->invoice_date = (today() >= $last_invoice->invoice_date) ? today() : $last_invoice->invoice_date;
@@ -238,27 +238,17 @@ class SalesInvoice extends Model
             } else {
                 $this->invoice_date = ($this->invoice_date >= $last_invoice->invoice_date) ? $this->invoice_date : $last_invoice->invoice_date;
             }
-            // if ($current_year == $this->fiscal_year) {
-            //     $sequential = DocumentsSequential::where('model', static::class)->where('company_id', $this->company_id)->first();
-            //     $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential->sequential);
-            //     $sequential->increment('sequential');
-            // } else {
-                // $sequential = ($last_invoice) ? substr($last_invoice->number, 5) + 1 : 1;
-                $sequential = ($last_invoice) ? $last_invoice->sequential + 1 : 1;
-                $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential);
-            // }
+            $sequential = ($last_invoice) ? $last_invoice->sequential + 1 : 1;
+            $this->sequential = $sequential;
+            $this->number = $this->fiscal_year.'-'.sprintf('%04d', $sequential);
+
         }
         parent::save($options, $do_log);
     }
     public function delete($do_log = true)
     {
-        $current_year = date("Y");
         $last_invoice = SalesInvoice::where('fiscal_year', $this->fiscal_year)->where('company_id', $this->company_id)->orderBy('id', 'desc')->take(1)->get()->first();
         if ($last_invoice->id == $this->id) {
-            // if ($current_year == $this->fiscal_year) {
-            //     $sequential = DocumentsSequential::where('model', static::class)->where('company_id', $this->company_id)->first();
-            //     $sequential->decrement('sequential');
-            // }
             parent::delete($do_log);
             SalesInvoicesProduct::where('sinvoice_id', $this->id)->delete();
         }

@@ -14,6 +14,7 @@ return [
     'total_amount' => 'Total',
     'total_charged' => 'Cobrado',
     'total_invoiced' => 'Facturado',
+    'total_pending' => 'Pendiente',
     'total_forecast' => 'Previsto',
     'reference' => 'Referencia/Pedido',
     'reference_required' => 'Ref. requerida',
@@ -34,6 +35,7 @@ return [
     'billing_state' => 'Estado facturación',
     'billing_customer' => 'Fact. por cliente',
     'billing_company' => 'Fact. por empresa',
+    'email_text' => 'Texto email',
 
     'no_invoices' => 'No hay facturas para mostrar',
     'no_budgets' => 'No hay presupuestos para mostrar',

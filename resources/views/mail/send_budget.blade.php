@@ -9,11 +9,7 @@
     <tr style="background-color: white; color:black;">
         <td valign="middle" class="hero">
             <div class="text" style="margin-left: 30px;margin-right: 30px; padding:15px; text-align: left;color:black">
-                Buenos días,
-                <br><br>
-                Adjuntamos presupuesto {{ $budget->number }} de fecha {{ $budget->created_at->format('d-m-Y') }}.
-                <br><br>
-                Muchas gracias,
+                {!! $mail_text !!}
                 <h2>{{ $budget->company->name }}<h2>
             </div>
         </td>

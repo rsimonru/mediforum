@@ -30,6 +30,7 @@ class Invoice extends Component
     public $email;
     public $email_bcc;
     public $send_copy;
+    public $email_text;
 
     protected function rules()
     {
@@ -49,7 +50,8 @@ class Invoice extends Component
             'line.month' => '',
             'line.description' => 'required',
             'line.project_id' => '',
-            'line.tax_type' => 'required'
+            'line.tax_type' => 'required',
+            'email_text' => '',
         ];
     }
     protected function validationAttributes()
@@ -107,13 +109,13 @@ class Invoice extends Component
             ]);
             $validator->validate();
 
-            $emails = explode(',', $this->email);
+            $emails = explode(',', clean_email($this->email));
             if (env('APP_ENV', 'local') == 'local') {
                 $emails = [auth()->user()->email];
             }
-            $emails_bcc = ($this->send_copy) ? explode(',', $this->email_bcc) : [];
+            $emails_bcc = ($this->send_copy) ? explode(',', clean_email($this->email_bcc)) : [];
             $this->invoice = SalesInvoice::emtGet($this->invoice_id, -1, [], [], ['sales_invoices_products', 'company', 'banks_account']);
-            Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $this->invoice, from: session('company')->email, bcc: $emails_bcc));
+            Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $this->invoice, from: session('company')->email, bcc: $emails_bcc, extra_text: $this->email_text));
             $this->invoice->sent_date = empty($this->invoice->sent_date) ? today() : $this->invoice->sent_date;
             $this->invoice->state_id = ($this->invoice->state_id == config('constants.states.pending')) ? config('constants.states.sent') : $this->invoice->state_id;
             $this->invoice->save();

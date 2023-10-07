@@ -16,7 +16,7 @@ class BudgetsExport extends ExcelExport
     {
         return [
             ['title' => 'id', 'type' => 'integer', 'width' => 10],
-            ['title' =>  __('sales.budget_number'), 'type' => 'integer', 'width' => 20],
+            ['title' =>  __('sales.budget_number'), 'type' => 'string', 'width' => 15],
             ['title' => trans_choice('generic.customers', 1), 'type' => 'string', 'width' => 50],
             ['title' => __('generic.concept'), 'type' => 'string', 'width' => 50],
             ['title' => __('generic.amount'), 'type' => 'euro', 'width' => 15],

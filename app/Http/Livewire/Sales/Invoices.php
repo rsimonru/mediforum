@@ -33,6 +33,7 @@ class Invoices extends Component
     public $empty_email_invoices;
     public $email_invoices;
     public $send_copy;
+    public $email_text;
 
     public function mount()
     {
@@ -187,12 +188,12 @@ class Invoices extends Component
             $validator->validate();
             $this->email_invoices = SalesInvoice::emtGet(0, -1, [], ['sinvoice_ids' => array_keys($this->selected), 'with_invoice_email' => true], []);
             foreach ($this->email_invoices as $invoice) {
-                $emails = explode(',', $invoice->email);
+                $emails = explode(',', clean_email($invoice->email));
                 if (env('APP_ENV', 'local') == 'local') {
                     $emails = [auth()->user()->email];
                 }
-                $emails_bcc = ($this->send_copy) ? explode(',', $this->email_bcc) : [];
-                Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $invoice, from: session('company')->email, bcc: $emails_bcc));
+                $emails_bcc = ($this->send_copy) ? explode(',', clean_email($this->email_bcc)) : [];
+                Notification::route('mail', $emails)->notify(new SendInvoice(invoice: $invoice, from: session('company')->email, bcc: $emails_bcc, extra_text: $this->email_text));
                 $invoice->sent_date = empty($invoice->sent_date) ? today() : $invoice->sent_date;
                 $invoice->state_id = ($invoice->state_id == config('constants.states.pending')) ? config('constants.states.sent') : $invoice->state_id;
                 $invoice->save();

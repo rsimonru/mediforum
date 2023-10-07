@@ -58,6 +58,8 @@ return [
     'fiscal_start_month' => 'Inicio año fiscal',
     'fiscal_end_month' => 'Fin año fiscal',
     'fiscal_year' => 'Año fiscal',
+    'email_invoice_template' => 'Plantilla correo factura',
+    'email_budget_template' => 'Plantilla correo presupuesto',
 
     'description' => 'Descripción',
     'no_menus' => 'No hay menús para mostrar',

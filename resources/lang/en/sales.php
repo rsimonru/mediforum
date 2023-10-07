@@ -14,6 +14,7 @@ return [
     'total_amount' => 'Total amount',
     'total_charged' => 'Charged',
     'total_invoiced' => 'Invoiced',
+    'total_pending' => 'Pending',
     'total_forecast' => 'Forecast',
     'reference' => 'Reference/Order',
     'reference_required' => 'Ref. required',
@@ -34,6 +35,7 @@ return [
     'billing_state' => 'Billing state',
     'billing_customer' => 'Billing by customer',
     'billing_company' => 'Billing by company',
+    'email_text' => 'Email text',
 
     'no_invoices' => 'There no invoices to show',
     'no_budgets' => 'There no budgets to show',

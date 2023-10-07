@@ -123,7 +123,7 @@
                             </td>
                             {{-- <td class="text-center">{{ ($invoice->invoice_date) ? $invoice->invoice_date->format('d-m-Y'):'' }}</td> --}}
                             <td class="">{{ $invoice->legal_form }}</td>
-                            <td class=""><span>{{ strip_tags($invoice->sales_invoices_products->first()->description) }}</span></td>
+                            <td class=""><span>{{ html_entity_decode(strip_tags($invoice->sales_invoices_products->first()->description)) }}</span></td>
                             <td class="text-center {{ ($invoice->base_line < 0 ? 'text-red': '' ) }}">{{ number_format($invoice->base_line, 2, ',', '.') }}€</td>
                             {{-- <td class="text-center">{{ number_format($invoice->tax_line, 2, ',', '.') }}€</td> --}}
                             <td class="text-center {{ ($invoice->total_line < 0 ? 'text-red': '' ) }}">{{ number_format($invoice->total_line, 2, ',', '.') }}€</td>
@@ -217,6 +217,9 @@
                     <x-checkbox classElement="flex w-2/6 flex-grow mr-2" label="{{ __('sales.send_copy') }}" type="switch" value="1" wire:model.defer="send_copy"></x-checkbox>
                     <x-input label="e-mail" skin="input_element" :edit="true" classElement="flex-grow w-4/6 w-full" wire:model.defer="email_bcc" ></x-input>
                 </div>
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-input label="{{ __('sales.email_text') }}" skin="tinymce" classElement="flex-grow w-full" data-height="250" wire:model.defer="email_text"></x-input>
+                </div>
             </x-slot>
             <x-slot name="buttons">
                 <x-button wire:click="sendInvoices" icon="send" :hideText="false">
@@ -257,5 +260,8 @@
             </x-slot>
         </x-modal>
     </div>
+    @section('js-scripts')
+    <script src="/build/tinymce/tinymce.min.js"></script>
+    @endsection
 </x-app.documents>
 

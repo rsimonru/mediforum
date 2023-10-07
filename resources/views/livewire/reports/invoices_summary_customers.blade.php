@@ -55,7 +55,7 @@
                                 {{ __('sales.total_forecast') }}
                             </th>
                             <th width="10%" wire:click="sortBy('base_line')">
-                                @include('/layouts/sorting-icon',['vcField'=>[ '% Total', 'base_line']])
+                                @include('/layouts/sorting-icon',['vcField'=>[ '% ' . __('sales.total_amount') , 'base_line']])
                             </th>
                         </tr>
                     </thead>

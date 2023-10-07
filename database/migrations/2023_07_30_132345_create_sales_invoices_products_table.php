@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('sinvoice_id');
             $table->foreignId('project_id')->nullable();
-            $table->smallInteger('month')->default(0);
+            $table->smallInteger('month')->nullable()->default(0);
             $table->mediumText('description')->nullable();
             $table->integer('units');
             $table->string('discount_type', 5)->nullable()->default('P');

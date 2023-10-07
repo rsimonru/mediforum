@@ -13,9 +13,6 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule): void
     {
         // $schedule->command('inspire')->hourly();
-        $schedule->command('sports:cancel-reservations')->everyMinute();
-        $schedule->command('events:liberate-tickets')->everyMinute();
-        $schedule->command('models:year-start-init')->yearly();
     }
 
     /**
