@@ -34,7 +34,7 @@
 
                         <div class="w-full max-w-sm mx-auto px-4 py-8">
                             <div class="flex flex-wrap w-full justify-center mb-5">
-                                <img src="/img/logo-large.png" class="h-24">
+                                <img src="/img/logo-large.png" class="h-full">
                                 {{-- <h2 class="uppercase w-full text-center">Grupo Mediforum</h2> --}}
                             </div>
                             {{ $slot }}

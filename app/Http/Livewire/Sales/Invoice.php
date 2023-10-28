@@ -177,7 +177,7 @@ class Invoice extends Component
         $this->invoice->address = $this->thirdparty->address;
         $this->invoice->town = $this->thirdparty->town;
         $this->invoice->province = $this->thirdparty->province;
-        $this->invoice->zip = $this->thirdparty->vat;
+        $this->invoice->zip = $this->thirdparty->zip;
         $this->invoice->phone = $this->thirdparty->phone;
         $this->invoice->email = (empty($this->invoice->email)) ? $this->thirdparty->invoice_email : $this->invoice->email;
 

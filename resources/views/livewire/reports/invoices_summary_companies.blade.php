@@ -16,22 +16,25 @@
     <div class="flex flex-col h-auto overflow-y-auto">
         <div class="flex w-full lg:h-10 lg:flex-nowrap flex-wrap">
             <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold text-sm">{{ __('sales.base_amount') }}: {{ number_format($sumary->base_line, 2, ',', '.') }}€</span>
+                <span class="text-primary font-bold text-xs">{{ __('sales.base_amount') }}: {{ number_format($sumary->base_line, 2, ',', '.') }}€</span>
             </div>
             <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold text-sm">{{ trans_choice('sales.taxes_amount', 2) }}: {{ number_format($sumary->tax_line, 0, ',', '.') }}</span>
+                <span class="text-primary font-bold text-xs">{{ trans_choice('sales.taxes_amount', 2) }}: {{ number_format($sumary->tax_line, 0, ',', '.') }}</span>
             </div>
             <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold text-sm">{{ __('sales.total_invoiced') }}: {{ number_format($sumary->total_line, 2, ',', '.') }}€</span>
+                <span class="text-primary font-bold text-xs">{{ __('sales.total_invoiced') }}: {{ number_format($sumary->total_line, 2, ',', '.') }}€</span>
             </div>
             <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold text-sm">{{ __('sales.total_charged') }}: {{ number_format($sumary->total_paid, 2, ',', '.') }}€</span>
+                <span class="text-primary font-bold text-xs">{{ __('sales.total_charged') }}: {{ number_format($sumary->total_paid, 2, ',', '.') }}€</span>
             </div>
             <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
-                <span class="text-primary font-bold text-sm">{{ __('sales.total_forecast') }}: {{ number_format($projects_summary->total_months, 2, ',', '.') }}€</span>
+                <span class="text-primary font-bold text-xs">{{ __('sales.total_pending') }}: {{ number_format($sumary->total_line-$sumary->total_paid, 2, ',', '.') }}€</span>
+            </div>
+            <div class="flex card lg:w-2/12 w-full lg:mr-2 mb-2 justify-center p-1">
+                <span class="text-primary font-bold text-xs">{{ __('sales.total_forecast') }}: {{ number_format($projects_summary->total_months, 2, ',', '.') }}€</span>
             </div>
             <div class="flex card lg:w-2/12 w-full mb-2 justify-center p-1">
-                <span class="text-primary font-bold text-sm">{{ trans_choice('sales.objectives', 1) }}: {{ number_format($objectives_summary->total_amount, 2, ',', '.') }}€</span>
+                <span class="text-primary font-bold text-xs">{{ trans_choice('sales.objectives', 1) }}: {{ number_format($objectives_summary->total_amount, 2, ',', '.') }}€</span>
             </div>
         </div>
         <div class="flex flex-col h-full overflow-y-auto">

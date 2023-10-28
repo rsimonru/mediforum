@@ -110,7 +110,7 @@ class ServicesBilling extends Component
                 $invoice->address = $thirdparty->address;
                 $invoice->town = $thirdparty->town;
                 $invoice->province = $thirdparty->province;
-                $invoice->zip = $thirdparty->vat;
+                $invoice->zip = $thirdparty->zip;
                 $invoice->phone = $thirdparty->phone;
                 $invoice->email = $thirdparty->invoice_email;
                 $invoice->bank_account_id = session('company')->banks_account->id ?? null;
