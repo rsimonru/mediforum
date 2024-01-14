@@ -100,6 +100,9 @@ class SalesInvoice extends Model
         ->when(isset($filters['fiscal_year']) && !empty($filters['fiscal_year']), function($query) use ($filters) {
             return $query->where('sales_invoices.fiscal_year', $filters['fiscal_year']);
         })
+        ->when(isset($filters['assigned_to']) && !empty($filters['assigned_to']), function($query) use ($filters) {
+            return $query->whereIn('sales_invoices.assigned_to',$filters['assigned_to']);
+        })
         ->when(isset($filters['date']) && !empty($filters['date']), function ($query) use ($filters) {
             return $query->whereBetween('sales_invoices.' . $filters['date'][0], [$filters['date'][1], $filters['date'][2]]);
         })
@@ -230,13 +233,17 @@ class SalesInvoice extends Model
 
             $last_invoice = SalesInvoice::where('fiscal_year', $this->fiscal_year)->where('company_id', $this->company_id)->orderBy('sequential', 'desc')->take(1)->get()->first();
             if (empty($this->invoice_date)) {
-                if ($current_year == $this->fiscal_year) {
-                    $this->invoice_date = (today() >= $last_invoice->invoice_date) ? today() : $last_invoice->invoice_date;
+                if (empty($last_invoice)) {
+                    $this->invoice_date = today();
                 } else {
-                    $this->invoice_date = $last_invoice->invoice_date;
+                    if ($current_year == $this->fiscal_year) {
+                        $this->invoice_date = (today() >= $last_invoice->invoice_date) ? today() : $last_invoice->invoice_date;
+                    } else {
+                        $this->invoice_date = $last_invoice->invoice_date;
+                    }
                 }
             } else {
-                $this->invoice_date = ($this->invoice_date >= $last_invoice->invoice_date) ? $this->invoice_date : $last_invoice->invoice_date;
+                $this->invoice_date = (empty($last_invoice) || $this->invoice_date >= $last_invoice->invoice_date) ? $this->invoice_date : $last_invoice->invoice_date;
             }
             $sequential = ($last_invoice) ? $last_invoice->sequential + 1 : 1;
             $this->sequential = $sequential;

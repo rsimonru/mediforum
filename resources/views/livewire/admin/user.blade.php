@@ -25,7 +25,8 @@
                     <x-input label="{{ __('generic.created') }}" class="text-center" skin="input_element" classElement="flex-grow lg:w-2/6 w-full" :edit="false" :value="($user->created_at) ? $user->created_at->format('d-m-Y H:i'):'*'"></x-input>
                 </div>
                 <div class="flex lg:flex-nowrap flex-wrap w-full">
-                    <x-checkbox label="{{ __('admin.active') }}" type="switch" class="lg:w-2/6 w-full lg:mr-2" classElement="flex-grow" value="1" wire:model.defer="user.active"></x-checkbox>
+                    <x-checkbox label="{{ __('admin.commission_on_invoices') }}" type="switch" class="" classElement="lg:w-1/3 flex-grow lg:mr-2" value="1" wire:model.defer="user.commission_on_invoices"></x-checkbox>
+                    <x-checkbox label="{{ __('admin.active') }}" type="switch" class="" classElement="lg:w-1/3 flex-grow" value="1" wire:model.defer="user.active"></x-checkbox>
                 </div>
                 <div class="flex flex-wrap w-full justify-end">
                     <x-button icon="save" wire:click="saveUser()" :hideText="false">

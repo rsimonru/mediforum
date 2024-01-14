@@ -25,6 +25,7 @@ class Invoices extends Component
     public $filters;
     public $filter_states;
     public $filter_date;
+    public $filter_assigned_to;
     public $working_fiscal_year;
     public $filter_thirdparties;
     public $paid_date;
@@ -34,6 +35,7 @@ class Invoices extends Component
     public $email_invoices;
     public $send_copy;
     public $email_text;
+    public $assigned_to;
 
     public function mount()
     {
@@ -48,7 +50,6 @@ class Invoices extends Component
         $this->working_fiscal_year = session('working_year');
         $this->email_bcc = auth()->user()->email;
     }
-
     public function deleteFilter()
     {
         $this->filter_date = [
@@ -57,17 +58,17 @@ class Invoices extends Component
             2 => null,
         ];
         $this->filter_states = [];
+        $this->filter_assigned_to = [];
         $this->reset(['filter_thirdparties']);
         $this->resetPage();
     }
-
     public function filterInvoices()
     {
         $this->resetPage();
         $this->dispatchBrowserEvent('filtermodal', ['open' => false]);
     }
-
-    public function excelExport() {
+    public function excelExport()
+    {
         $export = new SalesInvoicesExport($this->filters);
         return $export->download();
     }
@@ -205,6 +206,20 @@ class Invoices extends Component
         }
         $this->dispatchBrowserEvent('sendmodal', ['open' => false]);
     }
+    public function assignToInvoices()
+    {
+        $this->selected = Arr::where($this->selected, function($value, $key) {
+            return $value;
+        });
+        $this->assigned_to = empty($this->assigned_to) ? null : $this->assigned_to;
+        if (length($this->selected) > 0) {
+                SalesInvoice::whereIn('id', array_keys($this->selected))->update(['assigned_to' => $this->assigned_to]);
+                $this->selected=[];
+        } else {
+            $this->dispatchBrowserEvent('notify', ['content' => __('sales.no_invoices_selected'), 'type' => 'info']);
+        }
+        $this->dispatchBrowserEvent('assigntomodal', ['open' => false]);
+    }
     public function updated($name, $value)
     {
         if ($name == 'working_fiscal_year') {
@@ -221,6 +236,7 @@ class Invoices extends Component
             'date' => !empty($this->filter_date[0]) ? $this->filter_date : [],
             'fiscal_year' => $this->working_fiscal_year,
             'thirdparties_ids' => $this->filter_thirdparties,
+            'assigned_to' => (auth()->user()->commission_on_invoices) ? [auth()->user()->id] : $this->filter_assigned_to,
         ];
         $invoices = SalesInvoice::emtGet(0, 0, [$this->sortBy => $this->sortDirection], $this->filters, ['thirdparty', 'state', 'sales_invoices_products']);
         $sumary = SalesInvoice::emtGetSummary($this->filters);

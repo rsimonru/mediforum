@@ -41,6 +41,7 @@ class User extends Component
             'user_level_id' => 'required',
             'user.email' => 'required|unique:users,email,'.$this->users_id.'|email:rfc,dns',
             'user.active' => 'required|boolean',
+            'user.commission_on_invoices' => 'required|boolean',
             'user_permissions' => 'array'
         ];
     }
@@ -57,6 +58,7 @@ class User extends Component
         } else {
             $this->user = new UserModel();
             $this->user->active = true;
+            $this->user->commission_on_invoices = false;
             $this->user_level_id = null;
         }
     }

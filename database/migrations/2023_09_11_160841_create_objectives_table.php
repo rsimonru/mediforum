@@ -13,14 +13,11 @@ return new class extends Migration
     {
         Schema::create('objectives', function (Blueprint $table) {
             $table->id();$table->foreignId('company_id');
+            $table->foreign('company_id')->references('id')->on('companies');
             $table->integer('fiscal_year');
             $table->decimal('amount', 12, 2);
             $table->timestamps();
             $table->softDeletes();
-
-            $table->foreign('company_id')
-                ->references('id')
-                ->on('companies');
         });
     }
 

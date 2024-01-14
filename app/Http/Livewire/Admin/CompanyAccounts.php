@@ -26,6 +26,7 @@ class CompanyAccounts extends Component
         return [
             'account_to_edit.name' => 'required|min:4',
             'account_to_edit.bank' => 'required|min:2',
+            'account_to_edit.address' => 'required|min:4',
             'account_to_edit.iban' => 'required|iban',
             'account_to_edit.active' => '',
             'account_to_edit.default' => '',
@@ -61,6 +62,13 @@ class CompanyAccounts extends Component
     {
         $this->account_to_delete = BanksAccount::emtGet($id);
         $this->dispatchBrowserEvent('deletemodal', ['open' => true]);
+    }
+    public function confirmDelete($state)
+    {
+        if ($state==true) {
+            $this->account_to_delete->delete();
+        }
+        $this->dispatchBrowserEvent('deletemodal', ['open' => false]);
     }
     public function excelExport()
     {

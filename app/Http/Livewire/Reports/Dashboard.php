@@ -79,7 +79,7 @@ class Dashboard extends Component
                 $serie = [];
             }
             $serie['name'] = $billing->legal_form;
-            $serie['data'][] = ["x" => $billing->fiscal_year, "y" => $billing->base_line*1];
+            $serie['data'][] = ["x" => $billing->fiscal_year.'/12/01', "y" => $billing->base_line*1];
 
             $totals[$billing->fiscal_year] = isset($totals[$billing->fiscal_year]) ? $totals[$billing->fiscal_year]+$billing->base_line*1 : $billing->base_line*1;
         }
@@ -87,7 +87,7 @@ class Dashboard extends Component
         $serie = [];
         foreach($totals as $fiscal_year => $total) {
             $serie['name'] = 'Total';
-            $serie['data'][] = ["x" => $fiscal_year, "y" => $total];
+            $serie['data'][] = ["x" => $fiscal_year.'/12/01', "y" => $total];
         }
         $series[] = $serie;
         // dd($series);

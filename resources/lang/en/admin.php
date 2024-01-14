@@ -18,6 +18,7 @@ return [
     'downgrade_group_info' => 'When downgrade an group, all non acceptable permissions will be deleted',
     'upgrade_group' => 'Upgrade group',
     'downgrade_group_info' => 'When upgrade an group, all non acceptable users will be deleted from group',
+    'commission_on_invoices' => 'Commission on invoices',
 
     'filter_groups' => 'Filter groups',
     'delete_group' => 'Delete group',

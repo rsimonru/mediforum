@@ -5,35 +5,42 @@
         <x-select query="fiscal_years" id="filter_fiscal_year0" name="filter_fiscal_year0" placeholder="{{ __('generic.choose') }}" skin="inline"
                 :allowClear="false" :multiple="false" wire:model="working_fiscal_year" wire:key.defer='filter_fiscal_year0' class="w-15"></x-select>
 
-        <x-button-dropdown class="w-40" @buttondd.window="open=event.detail.open;">
-            <li class="hover:bg-slate-200">
-                <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center" href="#0" wire:click="generatePDF" @focus="open = true" @focusout="open = false">
-                    {{-- <x-icons icon="pdf" class="la-lg mr-2"></x-icons> {{ __('generic.button_print') }} --}}
-                    <div wire:loading.remove wire:target="generatePDF">
-                        <x-icons icon="pdf" :noText="false" class='la-xl py-1'></x-icons>
-                        {{ __('generic.button_print') }}
-                    </div>
-                    <div wire:loading wire:target="generatePDF">
-                        <i class="fas fa-circle-notch fa-spin mr-2"></i>
-                    </div>
-                </a>
-            </li>
-            <li class="hover:bg-slate-200">
-                <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center" href="#0" wire:click="sendInvoicesModal" @focus="open = true" @focusout="open = false">
-                    <x-icons icon="send" class="la-lg mr-2"></x-icons> {{ __('generic.button_send') }}
-                </a>
-            </li>
-            <li class="hover:bg-slate-200">
-                <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center w-40" href="#0" @click="$dispatch('paidmodal',{open:true}); open = false" @focus="open = true" @focusout="open = false">
-                    <x-icons icon="euro" class="la-lg mr-2"></x-icons>{{ __('sales.mark_paid') }}
-                </a>
-            </li>
-            <li class="hover:bg-slate-200">
-                <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center w-40" href="#0" @click="$dispatch('sentmodal',{open:true}); open = false" @focus="open = true" @focusout="open = false">
-                    <x-icons icon="send" class="la-lg mr-2"></x-icons>{{ __('sales.mark_sent') }}
-                </a>
-            </li>
-        </x-button-dropdown>
+        @if(!auth()->user()->commission_on_invoices)
+            <x-button-dropdown class="w-40" @buttondd.window="open=event.detail.open;">
+                <li class="hover:bg-slate-200">
+                    <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center" href="#0" wire:click="generatePDF" @focus="open = true" @focusout="open = false">
+                        {{-- <x-icons icon="pdf" class="la-lg mr-2"></x-icons> {{ __('generic.button_print') }} --}}
+                        <div wire:loading.remove wire:target="generatePDF">
+                            <x-icons icon="pdf" :noText="false" class='la-xl py-1'></x-icons>
+                            {{ __('generic.button_print') }}
+                        </div>
+                        <div wire:loading wire:target="generatePDF">
+                            <i class="fas fa-circle-notch fa-spin mr-2"></i>
+                        </div>
+                    </a>
+                </li>
+                <li class="hover:bg-slate-200">
+                    <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center" href="#0" wire:click="sendInvoicesModal" @focus="open = true" @focusout="open = false">
+                        <x-icons icon="send" class="la-lg mr-2"></x-icons> {{ __('generic.button_send') }}
+                    </a>
+                </li>
+                <li class="hover:bg-slate-200">
+                    <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center w-40" href="#0" @click="$dispatch('paidmodal',{open:true}); open = false" @focus="open = true" @focusout="open = false">
+                        <x-icons icon="euro" class="la-lg mr-2"></x-icons>{{ __('sales.mark_paid') }}
+                    </a>
+                </li>
+                <li class="hover:bg-slate-200">
+                    <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center w-40" href="#0" @click="$dispatch('sentmodal',{open:true}); open = false" @focus="open = true" @focusout="open = false">
+                        <x-icons icon="send" class="la-lg mr-2"></x-icons>{{ __('sales.mark_sent') }}
+                    </a>
+                </li>
+                <li class="hover:bg-slate-200">
+                    <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center w-40" href="#0" @click="$dispatch('assigntomodal',{open:true}); open = false" @focus="open = true" @focusout="open = false">
+                        <x-icons icon="accept" class="la-lg mr-2"></x-icons>{{ __('sales.assign_to') }}
+                    </a>
+                </li>
+            </x-button-dropdown>
+        @endif
 
         <x-button icon="filter" @click="$dispatch('filtermodal',{open:true})" :hideText="true">
             {{ __('generic.button_filter') }}
@@ -169,6 +176,8 @@
                 <div class="flex lg:flex-nowrap flex-wrap w-full">
                     <x-select label="{{ trans_choice('generic.states', 1) }}" query="states" :parameters="['parameter1' => App\Models\SalesInvoice::class]" id="filter_states" name="filter_states" placeholder="{{ __('generic.choose') }}"
                         :allowClear="true" :multiple="true" wire:model.defer="filter_states" wire:key.defer='filter_states' class="lg:w-1/2 w-full lg:mr-2"></x-select>
+                    <x-select label="{{ __('sales.assigned_to') }}" query="users" :parameters="['parameter2' => 1]" id="filter_assigned_to" name="filter_assigned_to" placeholder="{{ __('generic.choose') }}"
+                        :allowClear="true" :multiple="true" wire:model.defer="filter_assigned_to" wire:key.defer='filter_assigned_to' class="lg:w-1/2 w-full"></x-select>
                 </div>
                 <div class="flex lg:flex-nowrap flex-wrap w-full">
                     <x-select label="{{ __('generic.date') }}" query="dates_invoices" id="filter_date_date" name="filter_date_date" placeholder="{{ __('generic.choose') }}"
@@ -256,6 +265,21 @@
             <x-slot name="buttons">
                 <x-button wire:click="markSentInvoices" icon="send" :hideText="false">
                     {{ ucfirst(__('sales.mark_sent')) }}
+                </x-button>
+            </x-slot>
+        </x-modal>
+        {{-- Assign to modal --}}
+        <x-modal x-data="{ open: false }" @assigntomodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="true">
+            <x-slot name="title">
+                {{ __('sales.assign_to') }}
+            </x-slot>
+            <x-slot name="content">
+                <x-select label="{{ trans_choice('generic.users', 1) }}" query="users" :parameters="['parameter2' => 1]" id="assigned_to" name="assigned_to" placeholder="{{ __('generic.choose') }}"
+                    :allowClear="true" :multiple="false" wire:model.defer="assigned_to" wire:key='assigned_to' class="w-full"></x-select>
+            </x-slot>
+            <x-slot name="buttons">
+                <x-button wire:click="assignToInvoices" icon="accept" :hideText="false">
+                    {{ ucfirst(__('sales.assign')) }}
                 </x-button>
             </x-slot>
         </x-modal>

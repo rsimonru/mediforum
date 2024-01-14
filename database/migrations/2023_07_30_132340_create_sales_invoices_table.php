@@ -38,6 +38,7 @@ return new class extends Migration
             $table->foreignId('bank_account_id')->nullable();
             $table->mediumText('observations')->nullable();
             $table->mediumText('internal_note')->nullable();
+            $table->foreignId('assigned_to')->nullable();
 
             $table->timestamps();
             $table->softDeletes();
@@ -57,6 +58,10 @@ return new class extends Migration
             $table->foreign('bank_account_id')
                 ->references('id')
                 ->on('banks_accounts');
+
+            $table->foreign('assigned_to')
+                ->references('id')
+                ->on('users');
         });
     }
 

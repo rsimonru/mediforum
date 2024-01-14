@@ -25,7 +25,7 @@ class ThirdpartiesExport extends ExcelExport
             ['title' => __('generic.phone'), 'type' => 'string', 'width' => 10],
             ['title' => __('generic.is_customer'), 'type' => 'string', 'width' => 10],
             ['title' => __('generic.is_supplier'), 'type' => 'string', 'width' => 10],
-            ['title' => __('generic.created'), 'type' => 'string', 'width' => 30],
+            ['title' => __('generic.created'), 'type' => 'DD/MM/YYYY HH:MM', 'width' => 30],
         ];
     }
     public function map($record): array
@@ -41,7 +41,7 @@ class ThirdpartiesExport extends ExcelExport
             $record->phone,
             ($record->is_customer) ? __('generic.true') : __('generic.false'),
             ($record->is_supllier) ? __('generic.true') : __('generic.false'),
-            $record->created_at->format('d-m-Y H:i'),
+            $record->created_at->format('Y-m-d H:i:s'),
         ];
     }
     public function setQuery()

@@ -34,14 +34,18 @@
             <div class="flex lg:flex-nowrap flex-wrap w-full">
                 <x-input label="{{ __('sales.invoice_number') }}" skin="input_element" :edit="false" classElement="flex-grow lg:w-3/12 w-full lg:mr-2" value="{{ $invoice->number }}"></x-input>
                 <x-select label="{{ trans_choice('generic.years', 1) }}" query="fiscal_years" id="fiscal_year" name="fiscal_year" placeholder="{{ __('generic.choose') }}"
-                    :allowClear="false" :multiple="false" wire:model.defer="invoice.fiscal_year" wire:key='fiscal_year' class="lg:w-2/12 w-full lg:mr-2"></x-select>
-                <x-datepicker label="{{ __('sales.invoice_date') }}" id="invoice_date" name="invoice_date" wire:model.defer="invoice.invoice_date" wire:key="invoice_date"
-                    class="flex datepicker" classElement="flex-grow lg:w-3/12 w-full lg:mr-2"></x-datepicker>
-                <x-input label="{{ __('sales.reference') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-4/12 w-full" wire:model.defer="invoice.reference"></x-input>
+                    :allowClear="false" :multiple="false" wire:model.defer="invoice.fiscal_year" wire:key='fiscal_year' class="lg:w-3/12 w-full lg:mr-2"></x-select>
+                <x-input label="{{ __('sales.reference') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-6/12 w-full" wire:model.defer="invoice.reference"></x-input>
             </div>
             <div class="flex lg:flex-nowrap flex-wrap w-full">
                 <x-select label="{{ trans_choice('generic.states', 1) }}" query="states" :parameters="['parameter1' => App\Models\SalesInvoice::class]" id="state_id" name="state_id" placeholder="{{ __('generic.choose') }}"
-                    :allowClear="false" :multiple="false" wire:model.defer="invoice.state_id" wire:key='state_id' class="lg:w-4/12 w-full lg:mr-2"></x-select>
+                    :allowClear="false" :multiple="false" wire:model.defer="invoice.state_id" wire:key='state_id' class="lg:w-1/2 w-full lg:mr-2"></x-select>
+                <x-select label="{{ __('sales.assigned_to') }}" query="users" :parameters="['parameter2' => 1]" id="assigned_to" name="assigned_to" placeholder="{{ __('generic.choose') }}"
+                    :allowClear="true" :multiple="false" wire:model.defer="invoice.assigned_to" wire:key='assigned_to' class="lg:w-1/2 w-full"></x-select>
+            </div>
+            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                <x-datepicker label="{{ __('sales.invoice_date') }}" id="invoice_date" name="invoice_date" wire:model.defer="invoice.invoice_date" wire:key="invoice_date"
+                    class="flex datepicker" classElement="flex-grow lg:w-3/12 w-full lg:mr-2"></x-datepicker>
                 <x-datepicker label="{{ __('generic.payment_date') }}" id="paid_date" name="paid_date" wire:model.defer="invoice.paid_date" wire:key="paid_date"
                     class="datepicker" classElement="flex-grow lg:w-4/12 w-full lg:mr-2"></x-datepicker>
                 <x-datepicker label="{{ __('generic.send_date') }}" id="sent_date" name="sent_date" wire:model.defer="invoice.sent_date" wire:key="sent_date"

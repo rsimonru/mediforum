@@ -11,7 +11,7 @@ trait WithExtensions
         return emtSign::sign($this->id);
     }
 
-    public static function getModelData($oQuery, $iModel_id, $iRecordsInPage = 0, $aWithDerived = [], $paginatorName = 'page') {
+    public static function getModelData($oQuery, $iModel_id, $iRecordsInPage = 0, $aWithDerived = [], $paginatorName = 'page', $keyBy = 'id') {
 
         if (!empty($aWithDerived)) {
             $oQuery->with($aWithDerived);
@@ -21,10 +21,10 @@ trait WithExtensions
             $iRecordsInPage = ($iRecordsInPage == 0 ) ? config('constants.pagination.DEFAULT_PAGE_RECORDS') : $iRecordsInPage;
             if ($iRecordsInPage>0) {
                 $oRecords = $oQuery->paginate($iRecordsInPage, ['*'], $paginatorName);
-                $oRecordsC = $oRecords->getCollection()->keyBy('id');
+                $oRecordsC = $oRecords->getCollection()->keyBy($keyBy);
                 $oRecords->setCollection($oRecordsC);
             } else {
-                $oRecords = $oQuery->get()->keyBy('id');
+                $oRecords = $oQuery->get()->keyBy($keyBy);
             }
         } else {
             $oRecords = $oQuery->get()->first();

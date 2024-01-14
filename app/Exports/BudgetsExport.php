@@ -21,8 +21,8 @@ class BudgetsExport extends ExcelExport
             ['title' => __('generic.concept'), 'type' => 'string', 'width' => 50],
             ['title' => __('generic.amount'), 'type' => 'euro', 'width' => 15],
             ['title' => __('generic.state'), 'type' => 'string', 'width' => 10],
-            ['title' => __('generic.approval_date'), 'type' => 'string', 'width' => 20],
-            ['title' => __('generic.created'), 'type' => 'string', 'width' => 30],
+            ['title' => __('generic.approval_date'), 'type' => 'DD/MM/YYYY', 'width' => 20],
+            ['title' => __('generic.created'), 'type' => 'DD/MM/YYYY HH:MM', 'width' => 30],
         ];
     }
     public function map($record): array
@@ -34,8 +34,8 @@ class BudgetsExport extends ExcelExport
             $record->budgets_lines->first()->description,
             $record->amount,
             $record->state->description,
-            ($record->approved_date) ? $record->approved_date->format('d-m-Y') : '',
-            $record->created_at->format('d-m-Y H:i'),
+            ($record->approved_date) ? $record->approved_date->format('Y-m-d') : '',
+            $record->created_at->format('Y-m-d H:i:s'),
         ];
     }
     public function setQuery()

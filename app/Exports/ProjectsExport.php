@@ -21,7 +21,7 @@ class ProjectsExport extends ExcelExport
             ['title' => __('generic.description'), 'type' => 'string', 'width' => 50],
             ['title' => __('sales.reference'), 'type' => 'string', 'width' => 15],
             ['title' => trans_choice('generic.years', 1), 'type' => 'string', 'width' => 10],
-            ['title' => __('generic.created'), 'type' => 'string', 'width' => 30],
+            ['title' => __('generic.created'), 'type' => 'DD/MM/YYYY HH:MM', 'width' => 30],
         ];
     }
     public function map($record): array
@@ -33,7 +33,7 @@ class ProjectsExport extends ExcelExport
             $record->description,
             $record->reference,
             $record->fiscal_year,
-            $record->created_at->format('d-m-Y H:i'),
+            $record->created_at->format('Y-m-d H:i:s'),
         ];
     }
     public function setQuery()

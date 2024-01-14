@@ -85,6 +85,9 @@
                 <x-input label="{{ __('admin.name') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-1/2 w-full" wire:model.defer="account_to_edit.name"></x-input>
             </div>
             <div class="flex xl:flex-nowrap flex-wrap w-full">
+                <x-input label="{{ __('generic.address') }}" skin="input_element" :edit="true" classElement="flex-grow w-full" wire:model.defer="account_to_edit.address"></x-input>
+            </div>
+            <div class="flex xl:flex-nowrap flex-wrap w-full">
                 <x-input label="IBAN" skin="input_element" :edit="true" classElement="flex-grow lg:w-6/12 w-full lg:mr-2" wire:model.defer="account_to_edit.iban"></x-input>
                 <x-checkbox label="{{ __('generic.active') }}" type="switch" classElement="flex-grow lg:w-3/12 w-full h-12 lg:mr-2" value="1" wire:model.defer="account_to_edit.active"></x-checkbox>
                 <x-checkbox label="{{ __('generic.default') }}" type="switch" classElement="flex-grow lg:w-3/12 w-full h-12" value="1" wire:model.defer="account_to_edit.default"></x-checkbox>

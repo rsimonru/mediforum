@@ -22,11 +22,8 @@ Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
     'verified'
-])
-// Route::middleware('auth')
-->group(function () {
+])->group(function () {
     Route::get('/', [PanelController::class, 'show'])->name('panel');
-    // Route::post('/autocomplete', [Autocomplete::class, 'search'])->name('autocomplete');
 
     if (env('APP_DEBUG', false)) {
         Route::get('/test', [TestController::class, 'test'])->name('test');
@@ -75,6 +72,14 @@ Route::middleware([
         Route::get('/reports/dashboard', App\Http\Livewire\Reports\Dashboard::class)->name('sales.reports.dashboard');
         Route::get('/reports/invoices-by-customers', App\Http\Livewire\Reports\InvoicesSummaryCustomers::class)->name('sales.reports.invoices-by-customers');
         Route::get('/reports/invoices-by-companies', App\Http\Livewire\Reports\InvoicesSummaryCompanies::class)->name('sales.reports.invoices-by-companies');
+
+        Route::get('/staff/employees', App\Http\Livewire\Staff\Employees::class)->name('staff.employees');
+        Route::get('/staff/employee', App\Http\Livewire\Staff\Employee::class)->name('staff.employee.new');
+        Route::get('/staff/employees/{id}', App\Http\Livewire\Staff\Employee::class)->name('staff.employees.id');
+
+        Route::get('/expenses/expenses', App\Http\Livewire\Expenses\Expenses::class)->name('expenses.expenses');
+        Route::get('/expenses/expense', App\Http\Livewire\Expenses\Expense::class)->name('expenses.expense.new');
+        Route::get('/expenses/expenses/{id}', App\Http\Livewire\Expenses\Expense::class)->name('expenses.expenses.id');
 
     });
 });

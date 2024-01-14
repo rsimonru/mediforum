@@ -40,7 +40,7 @@
                 x-bind:value="value"
                 {{ $attributes->merge(['class' => 'flex absolute w-full pr-8 pl-3 mt-3 pt-3 '. $class]) }}>
 
-                <input type="text" {{ $attributes->whereDoesntStartWith('wire:model')->merge(['class' => $class . ' flex relative w-full pr-9 pl-3 mt-3 pt-3 ']) }} data-input >
+                <input type="text" {{ $attributes->whereDoesntStartWith('wire:model')->merge(['class' => $class . ' text-center flex relative w-full pr-9 pl-3 mt-3 pt-3 ']) }} data-input >
                 @if($allowClear)
                     <span @click.stop="clearDate()" class="flex relative font-medium px-1 mt-1 pt-0 ml-auto z-10 w-4 cursor-pointer">
                         <i class="las la-times ml-2"></i>

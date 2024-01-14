@@ -18,6 +18,7 @@ return [
     'downgrade_group_info' => 'Al degradar al grupo se eliminan los permisos y menús que no le correspondan',
     'upgrade_group' => 'Subir de nivel el grupo',
     'upgrade_group_info' => 'Al subir de nivel el grupo se eliminan los usuarios que no le correspondan',
+    'commission_on_invoices' => 'Comisión sobre facturas',
 
     'filter_groups' => 'Filtrar grupos',
     'delete_group' => 'Borrar grupo',

@@ -36,6 +36,9 @@ return [
     'billing_customer' => 'Billing by customer',
     'billing_company' => 'Billing by company',
     'email_text' => 'Email text',
+    'assigned_to' => 'Assigned to',
+    'assign_to' => 'Assign to',
+    'assign' => 'Assign',
 
     'no_invoices' => 'There no invoices to show',
     'no_budgets' => 'There no budgets to show',

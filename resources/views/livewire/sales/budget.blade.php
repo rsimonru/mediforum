@@ -22,7 +22,7 @@
         @endcan
     @endsection
     @section('breadcrumbs')
-    <li class="flex">{{ __('sales.sales') }}</li>
+        <li class="flex">{{ __('sales.sales') }}</li>
         <li class="flex las la-braille"></li>
         <li class="flex"><x-button :hideText="false" type="breadcrumb" href="{{ emt_signedRoute('sales.budgets') }}">{{ trans_choice('sales.budgets', 2) }}</x-button></li>
         <li class="flex las la-braille"></li>

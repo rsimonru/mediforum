@@ -18,6 +18,7 @@ class AddColumnsToUsersTable extends Migration
             $table->timestamp('last_login')->nullable();
             $table->foreignId('level_id');
             $table->foreignId('company_id')->index();
+            $table->tinyInteger('commission_on_invoices')->nullable()->default(0);
             $table->json('filters')->after('remember_token')->nullable();
         });
     }

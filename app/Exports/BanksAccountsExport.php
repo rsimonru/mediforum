@@ -21,7 +21,7 @@ class BanksAccountsExport extends ExcelExport
             ['title' => 'IBAN', 'type' => 'string', 'width' => 35],
             ['title' => __('generic.active'), 'type' => 'string', 'width' => 10],
             ['title' => __('generic.default'), 'type' => 'string', 'width' => 10],
-            ['title' => __('generic.created'), 'type' => 'string', 'width' => 30],
+            ['title' => __('generic.created'), 'type' => 'DD/MM/YYYY HH:MM', 'width' => 30],
         ];
     }
     public function map($record): array
@@ -33,7 +33,7 @@ class BanksAccountsExport extends ExcelExport
             $record->iban,
             ($record->active) ? __('generic.true') : __('generic.false'),
             ($record->default) ? __('generic.true') : __('generic.false'),
-            $record->created_at->format('d-m-Y H:i'),
+            $record->created_at->format('Y-m-d H:i:s'),
         ];
     }
     public function setQuery()

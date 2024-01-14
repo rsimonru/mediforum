@@ -31,14 +31,14 @@
                             <th width="10%" wire:click="sortBy('id')">
                                 @include('/layouts/sorting-icon',['vcField'=>[ 'ID' ,'id']])
                             </th>
-                            <th width="25%" wire:click="sortBy('name')">
+                            <th width="35%" wire:click="sortBy('name')">
                                 @include('/layouts/sorting-icon',['vcField'=>[ __('generic.name'), 'name']])
                             </th>
-                            <th width="25%" wire:click="sortBy('t.legal_form')">
+                            <th width="30%" wire:click="sortBy('t.legal_form')">
                                 @include('/layouts/sorting-icon',['vcField'=>[ trans_choice('sales.customers', 1), 't.legal_form']])
                             </th>
-                            <th wire:click="sortBy('description')">
-                                @include('/layouts/sorting-icon',['vcField'=>[ __('generic.description'), 'description']])
+                            <th>
+                                {{ __('generic.amount') }} (min-max)
                             </th>
                             <th width="10%" wire:click="sortBy('created_at')">
                                 @include('/layouts/sorting-icon',['vcField'=>[ __('admin.created'),'created_at']])
@@ -57,7 +57,8 @@
                                 </a>
                             </td>
                             <td class="">{{ $service->thirdparty->legal_form }}</td>
-                            <td class="">{{ $service->description }}</td>
+                            {{-- <td class="">{{ $service->description }}</td> --}}
+                            <td class="text-center">{{ number_format(min(array_column($service->month_values, 'amount')),2,',','.') }} / {{ number_format(max(array_column($service->month_values, 'amount')),2,',','.') }}</td>
                             <td class="text-center">{{ ($service->created_at) ? $service->created_at->format('d-m-Y'):'' }}</td>
                         </tr>
                         @endforeach

@@ -44,6 +44,20 @@ class PermissionsTableSeeder extends Seeder
                 "description" => json_encode(["es" => "Servicios - Modificar", "en"=> "Services - Update"]), ],
             ["id" => 12, "created_at" => now(), "updated_at" => now(), "name" => "SERVICES_DELETE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
                 "description" => json_encode(["es" => "Servicios - Eliminar", "en"=> "Services - Delete"]), ],
+
+            ["id" => 13, "created_at" => now(), "updated_at" => now(), "name" => "EMPLOYEES_CREATE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Empleados - Crear", "en"=> "Employees - Create"]), ],
+            ["id" => 14, "created_at" => now(), "updated_at" => now(), "name" => "EMPLOYEES_UPDATE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Empleados - Modificar", "en"=> "Employees - Update"]), ],
+            ["id" => 15, "created_at" => now(), "updated_at" => now(), "name" => "EMPLOYEES_DELETE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Empleados - Eliminar", "en"=> "Employees - Delete"]), ],
+
+            ["id" => 16, "created_at" => now(), "updated_at" => now(), "name" => "EXPENSES_CREATE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Gastos - Crear", "en"=> "Expenses - Create"]), ],
+            ["id" => 17, "created_at" => now(), "updated_at" => now(), "name" => "EXPENSES_UPDATE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Gastos - Modificar", "en"=> "Expenses - Update"]), ],
+            ["id" => 18, "created_at" => now(), "updated_at" => now(), "name" => "EXPENSES_DELETE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Gastos - Eliminar", "en"=> "Expenses - Delete"]), ],
         ];
 
         $menus = Menu::all();

@@ -52,6 +52,7 @@ class Invoice extends Component
             'line.project_id' => '',
             'line.tax_type' => 'required',
             'email_text' => '',
+            'invoice.assigned_to' => '',
         ];
     }
     protected function validationAttributes()
@@ -64,6 +65,7 @@ class Invoice extends Component
         'line.base_unit' => __('generic.amount'),
         'line.tax_type' => __('sales.tax_type'),
         'line.description' => __('generic.concept'),
+        'invoice.assigned_to' => __('sales.assigned_to'),
         ];
     }
 
@@ -168,6 +170,7 @@ class Invoice extends Component
         // dump($this->invoice->paid_date);
         $this->invoice->paid_date = empty($this->invoice->paid_date) ? null : $this->invoice->paid_date;
         $this->invoice->sent_date = empty($this->invoice->sent_date) ? null : $this->invoice->sent_date;
+        $this->invoice->assigned_to = empty($this->invoice->assigned_to) ? null : $this->invoice->assigned_to;
         // dd($this);
 
         $this->invoice->thirdparty_id = $this->thirdparty_id;
@@ -179,7 +182,7 @@ class Invoice extends Component
         $this->invoice->province = $this->thirdparty->province;
         $this->invoice->zip = $this->thirdparty->zip;
         $this->invoice->phone = $this->thirdparty->phone;
-        $this->invoice->email = (empty($this->invoice->email)) ? $this->thirdparty->invoice_email : $this->invoice->email;
+        $this->invoice->email = empty($this->invoice->email) ? $this->thirdparty->invoice_email : $this->invoice->email;
 
         $this->invoice->save();
         $this->line->sinvoice_id = $this->invoice->id;

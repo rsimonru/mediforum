@@ -17,7 +17,7 @@ class SalesInvoicesExport extends ExcelExport
         return [
             ['title' => 'id', 'type' => 'integer', 'width' => 10],
             ['title' =>  __('sales.invoice_number'), 'type' => 'string', 'width' => 15],
-            ['title' => __('generic.invoice_date'), 'type' => 'string', 'width' => 15],
+            ['title' => __('generic.invoice_date'), 'type' => 'DD/MM/YYYY', 'width' => 15],
             ['title' => __('generic.vat'), 'type' => 'string', 'width' => 15],
             ['title' => __('generic.name'), 'type' => 'string', 'width' => 50],
             ['title' => __('generic.address'), 'type' => 'string', 'width' => 50],
@@ -30,8 +30,8 @@ class SalesInvoicesExport extends ExcelExport
             ['title' => __('sales.taxes_amount'), 'type' => 'euro', 'width' => 10],
             ['title' => __('sales.total_amount'), 'type' => 'euro', 'width' => 10],
             ['title' => __('generic.state'), 'type' => 'string', 'width' => 10],
-            ['title' => __('generic.payment_date'), 'type' => 'string', 'width' => 15],
-            ['title' => __('generic.created'), 'type' => 'string', 'width' => 30],
+            ['title' => __('generic.payment_date'), 'type' => 'DD/MM/YYYY', 'width' => 15],
+            ['title' => __('generic.created'), 'type' => 'DD/MM/YYYY HH:MM', 'width' => 30],
         ];
     }
     public function map($record): array
@@ -39,7 +39,7 @@ class SalesInvoicesExport extends ExcelExport
         return [
             $record->id,
             $record->number,
-            ($record->invoice_date) ? $record->invoice_date->format('d-m-Y') : '',
+            ($record->invoice_date) ? $record->invoice_date->format('Y-m-d') : '',
             $record->vat,
             $record->legal_form,
             $record->address,
@@ -52,8 +52,8 @@ class SalesInvoicesExport extends ExcelExport
             $record->tax_line,
             $record->total_line,
             $record->state->description,
-            ($record->paid_date) ? $record->paid_date->format('d-m-Y') : '',
-            $record->created_at->format('d-m-Y H:i'),
+            ($record->paid_date) ? $record->paid_date->format('Y-m-d') : '',
+            $record->created_at->format('Y-m-d H:i:s'),
         ];
     }
     public function setQuery()

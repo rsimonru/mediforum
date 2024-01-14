@@ -19,6 +19,9 @@ class Icons extends Component
         $this->noText = $noText;
         $this->class = $class;
         switch ($icon) {
+            case 'copy':
+                $this->icon = 'fas fa-copy';
+                break;
             case 'expand':
                 $this->icon = 'fas fa-expand';
                 break;

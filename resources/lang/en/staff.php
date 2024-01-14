@@ -1,0 +1,25 @@
+<?php
+return [
+    'salary_amount' => 'Salary',
+    'social_security_amount' => 'SS Amount',
+    'supplies_amount' => 'Supplies',
+    'start_date' => 'Start date',
+    'end_date' => 'End date',
+    'social_security_number' => 'SS Number',
+    'employees' => 'Employee|Employees',
+    'payrolls' => 'Payrolls|Payrolls',
+    'departments' => 'Department|Departments',
+    'year_summary' => 'Year summary',
+    'delete_employee' => 'Delete employee',
+    'delete_payrolls' => 'Delete employee\'s payrolls',
+    'sure_employee_delete' => 'Sure?. All payrolls will be deleted',
+    'sure_payrolls_delete' => 'Sure?. Selected year payrolls will be deleted',
+    'copy_payrolls' => 'Copy payrolls',
+
+    'no_employees' => 'There no employees to show',
+    'no_payrolls' => 'There no payrolls to show',
+    'no_date_selected' => 'No date selected',
+    'same_year_selected' => 'Same year copy not allowed',
+    'no_employees_selected' => 'There no employees selected',
+    'only_new_payrolls_copied' => 'Only new payrolls will be copied',
+];

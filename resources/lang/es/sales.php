@@ -36,6 +36,9 @@ return [
     'billing_customer' => 'Fact. por cliente',
     'billing_company' => 'Fact. por empresa',
     'email_text' => 'Texto email',
+    'assigned_to' => 'Asignada a',
+    'assign_to' => 'Asignar a',
+    'assign' => 'Asignar',
 
     'no_invoices' => 'No hay facturas para mostrar',
     'no_budgets' => 'No hay presupuestos para mostrar',

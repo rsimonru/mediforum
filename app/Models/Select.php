@@ -62,6 +62,12 @@ class Select extends Model
                     ->orderBy('companies.name', 'asc')
                     ->get()->toArray();
                 break;
+            case "dates_expenses":
+                $oSelect = [
+                    ["value" => 'date', "option" => __('generic.invoice_date')],
+                    ["value" => 'paid_date', "option" => __('generic.payment_date')],
+                ];
+                break;
             case "dates_invoices":
                 $oSelect = [
                     ["value" => 'invoice_date', "option" => __('generic.invoice_date')],
@@ -72,6 +78,16 @@ class Select extends Model
                 $oSelect = [
                     ["value" => 'created_at', "option" => __('generic.create_date')],
                 ];
+                break;
+            case "employees_departments":
+                $oSelect = EmployeesDepartment::select('id as value', 'name->'.app()->getLocale().' as option')
+                    ->orderBy('name->'.app()->getLocale(), 'asc')
+                    ->get()->toArray();
+                break;
+            case "expenses_categories":
+                $oSelect = ExpensesCategory::select('id as value', 'name->'.app()->getLocale().' as option')
+                    ->orderBy('name->'.app()->getLocale(), 'asc')
+                    ->get()->toArray();
                 break;
             case "fiscal_years":
                 $year = date("Y")+1;
@@ -146,6 +162,9 @@ class Select extends Model
                 $oSelect = User::select('users.id as value', 'users.name as option')
                     ->when(!empty($parameter1), function ($query) use ($parameter1) {
                         $query->whereNotIn('users.id', $parameter1);
+                    })
+                    ->when(!empty($parameter2), function ($query) use ($parameter2) {
+                        $query->where('users.commission_on_invoices', $parameter2);
                     })
                     ->where('users.active', 1)
                     ->orderBy('users.name', 'asc')

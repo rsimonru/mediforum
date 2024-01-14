@@ -49,6 +49,8 @@ return [
     'is_supplier' => 'Is supplier',
     'customers' => 'Customer|Customers',
     'suppliers' => 'Supplier|Suppliers',
+    'employees' => 'Employee|Employees',
+    'staff' => 'Staff',
     'representative' => 'Representative',
     'amount' => 'Amount',
     'value' => 'Value',

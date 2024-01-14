@@ -20,8 +20,8 @@ class UsersExport extends ExcelExport
             ['title' => __('generic.name'), 'type' => 'string', 'width' => 15],
             ['title' => __('generic.phone'), 'type' => 'string', 'width' => 25],
             ['title' => 'Rol', 'type' => 'string', 'width' => 25],
-            ['title' => 'Ultimo acceso', 'type' => 'string', 'width' => 25],
-            ['title' => 'Creado', 'type' => 'string', 'width' => 25],
+            ['title' => 'Ultimo acceso', 'type' => 'DD/MM/YYYY HH:MM', 'width' => 25],
+            ['title' => 'Creado', 'type' => 'DD/MM/YYYY HH:MM', 'width' => 25],
         ];
     }
     public function map($record): array
@@ -36,8 +36,8 @@ class UsersExport extends ExcelExport
             $record->name,
             $record->phone,
             $rol,
-            $record->last_login ? $record->last_login->format('d-m-Y H:i') : 'Sin acceso',
-            $record->created_at->format('d-m-Y H:i'),
+            $record->last_login ? $record->last_login->format('Y-m-d H:i:s') : '',
+            $record->created_at->format('Y-m-d H:i:s'),
         ];
     }
     public function setQuery()

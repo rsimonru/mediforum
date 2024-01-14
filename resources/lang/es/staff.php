@@ -1,0 +1,25 @@
+<?php
+return [
+    'salary_amount' => 'Salario',
+    'social_security_amount' => 'Seg. Social',
+    'supplies_amount' => 'Otros',
+    'start_date' => 'Fecha alta',
+    'end_date' => 'Fecha baja',
+    'social_security_number' => 'Nº Seg. Social',
+    'employees' => 'Empleado|Empleados',
+    'payrolls' => 'Nómina|Nóminas',
+    'departments' => 'Departamento|Departamentos',
+    'year_summary' => 'Resumen anual',
+    'delete_employee' => 'Borrar empleado',
+    'delete_payrolls' => 'Borrar nóminas de empleado',
+    'sure_employee_delete' => '¿Seguro?. Se borrarán todas las nóminas',
+    'sure_payrolls_delete' => '¿Seguro?. Se borrarán las nóminas del año seleccionado',
+    'copy_payrolls' => 'Copiar nóminas',
+
+    'no_employees' => 'No hay empleados para mostrar',
+    'no_payrolls' => 'No hay nóminas para mostrar',
+    'no_date_selected' => 'No se ha indicado ninguna fecha',
+    'same_year_selected' => 'No se puede copiar sobre el mismo año',
+    'no_employees_selected' => 'No hay seleccionado ningún empleado',
+    'only_new_payrolls_copied' => 'Solo se copiarán las nóminas que no existan',
+];

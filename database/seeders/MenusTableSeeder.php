@@ -53,6 +53,16 @@ class MenusTableSeeder extends Seeder
                 "route" => "/reports/dashboard" ,"pmenus_id" => 14, "order" => 1, "deep" => 2, "type" => "route", "icon" => "las la-chart-pie", "level" => 2, "group" => null, "group_description" => null, ],
             ["id" => 17, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Billing per company", "es": "Fact. por empresa"}',
                 "route" => "/reports/invoices-by-companies" ,"pmenus_id" => 14, "order" => 3, "deep" => 2, "type" => "route", "icon" => "la la-users", "level" => 2, "group" => null, "group_description" => null, ],
+
+            ["id" => 18, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Staff", "es": "Personal"}',
+                "route" => "" ,"pmenus_id" => 18, "order" => 4, "deep" => 1, "type" => "route", "icon" => "las la-user-clock", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 19, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Employees", "es": "Empleados"}',
+                "route" => "/staff/employees" ,"pmenus_id" => 18, "order" => 2, "deep" => 2, "type" => "route", "icon" => "las la-user-clock", "level" => 2, "group" => null, "group_description" => null, ],
+
+            ["id" => 20, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Expenses", "es": "Gastos"}',
+                "route" => "" ,"pmenus_id" => 20, "order" => 5, "deep" => 1, "type" => "route", "icon" => "las la-money-check-alt", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 21, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Expenses", "es": "Gastos"}',
+                "route" => "/expenses/expenses" ,"pmenus_id" => 20, "order" => 2, "deep" => 2, "type" => "route", "icon" => "las la-money-check-alt", "level" => 2, "group" => null, "group_description" => null, ],
         ];
 
         Menu::upsert($records, ['id'], ['description', 'route', 'pmenus_id', 'order', 'deep', 'type', 'group', 'group_description', 'created_at', 'updated_at']);

@@ -48,6 +48,8 @@ return [
     'is_supplier' => 'Es proveedor',
     'customers' => 'Cliente|Clientes',
     'suppliers' => 'Proveedor|Proveedores',
+    'employees' => 'Empleado|Empleados',
+    'staff' => 'Personal',
     'representative' => 'Representante',
     'amount' => 'Importe',
     'value' => 'Valor',

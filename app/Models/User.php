@@ -142,6 +142,9 @@ class User extends Authenticatable
         ->when(isset($aFilters['level_id']) && !empty($aFilters['level_id']), function($query) use ($aFilters) {
             return $query->where('users.level_id',$aFilters['level_id']);
         })
+        ->when(isset($aFilters['commission_on_invoices']) && $aFilters['commission_on_invoices'] !== null, function($query) use ($aFilters) {
+            return $query->where('users.commission_on_invoices',$aFilters['commission_on_invoices']);
+        })
         ->when(isset($aFilters['levels']) && !empty($aFilters['levels']), function($query) use ($aFilters) {
             return $query->whereIn('users.level_id',$aFilters['levels']);
         })
