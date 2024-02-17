@@ -2,6 +2,7 @@
 
 return [
     'expenses' => 'Gastos',
+    'miscellaneous_expenses' => 'Gastos varios',
     'suppliers' => 'Proveedor|Proveedores',
     'categories' => 'Categoría|Categorías',
     'supplier_vat_number' => 'Proveedor, CIF o factura',
@@ -11,6 +12,7 @@ return [
     'taxes_amount' => 'Impuestos',
     'total_amount' => 'Total',
     'total_expended' => 'Total gastado',
+    'expenses_total' => 'Total gastos',
     'total_paid' => 'Pagado',
     'total_pending' => 'Pendiente',
     'tax_type' => '% IVA',
@@ -21,6 +23,7 @@ return [
     'new_category' => 'Nueva categoria',
     'mark_paid' => 'Marcar pagados',
     'copy_expenses' => 'Copiar gastos',
+    'expenses_company' => 'Gastos por empresa',
 
     'no_expenses' => 'No hay gastos para mostrar',
     'no_expenses_selected' => "No se ha seleccionado ningún gasto",

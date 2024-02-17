@@ -15,6 +15,7 @@ return [
     'sure_employee_delete' => '¿Seguro?. Se borrarán todas las nóminas',
     'sure_payrolls_delete' => '¿Seguro?. Se borrarán las nóminas del año seleccionado',
     'copy_payrolls' => 'Copiar nóminas',
+    'payrolls_total' => 'Total nóminas',
 
     'no_employees' => 'No hay empleados para mostrar',
     'no_payrolls' => 'No hay nóminas para mostrar',

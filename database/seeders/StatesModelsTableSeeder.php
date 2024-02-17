@@ -26,6 +26,9 @@ class StatesModelsTableSeeder extends Seeder
 
             ["id" => 9, "created_at" => now(), "updated_at" => now(), 'states_id' => 2, 'model' => 'App\Models\Expense', 'order' => 1, ],
             ["id" => 10, "created_at" => now(), "updated_at" => now(), 'states_id' => 1, 'model' => 'App\Models\Expense', 'order' => 2, ],
+
+            ["id" => 11, "created_at" => now(), "updated_at" => now(), 'states_id' => 2, 'model' => 'App\Models\Proposal', 'order' => 1, ],
+            ["id" => 12, "created_at" => now(), "updated_at" => now(), 'states_id' => 1, 'model' => 'App\Models\Proposal', 'order' => 2, ],
         ];
 
         StatesModel::upsert($records, ['id'], ['states_id', 'model', 'order', 'created_at', 'updated_at']);

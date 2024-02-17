@@ -61,6 +61,7 @@ return [
     'fiscal_year' => 'Año fiscal',
     'email_invoice_template' => 'Plantilla correo factura',
     'email_budget_template' => 'Plantilla correo presupuesto',
+    'email_proposal_template' => 'Plantilla correo propuesta',
 
     'description' => 'Descripción',
     'no_menus' => 'No hay menús para mostrar',

@@ -6,6 +6,7 @@ use App\Models\Scopes\CompanyScope;
 use App\Traits\WithExtensions;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use PHPUnit\Util\GlobalState;
 
 class ExpensesBudget extends Model
 {
@@ -91,8 +92,38 @@ class ExpensesBudget extends Model
 
         return $query;
     }
+    public static function emtGetSummaryByCompanies(
+        int $records_in_page = 0,
+        array $sort = [],
+        array $filters = [],
+        $globalScope = true
+    ) {
+        $filters['company_id'] = null;
+        $oQuery = static::selectRaw('
+            c.id,
+            c.legal_form,
+            sum(ex.amount) as base_line
+        ')
+        ->join('companies as c', 'c.id', 'expenses_budgets.company_id')
+        ->leftJoin('expenses as ex', 'ex.budget_id', 'expenses_budgets.id');
+
+        if (!$globalScope) {
+            $oQuery->withoutGlobalScope(CompanyScope::class);
+        }
+
+        $oQuery = static::dlApplyFilters($oQuery, $filters);
+
+        foreach ($sort as $key => $value) {
+            $oQuery->orderBy($key, $value);
+        }
+
+        $oQuery->groupBy('expenses_budgets.company_id');
+
+        return static::getModelData($oQuery, 0, $records_in_page);
+    }
     public static function emtGetSummary(
-        ?array $filters = []
+        ?array $filters = [],
+        $globalScope = true
     ) {
         $oQuery = static::selectRaw('
             count(distinct expenses_budgets.id) as documents,
@@ -101,6 +132,10 @@ class ExpensesBudget extends Model
         ')
         ->join('expenses as e', 'e.budget_id', 'expenses_budgets.id')
         ->join('expenses_categories as c', 'c.id', 'expenses_budgets.category_id');
+        if (!$globalScope) {
+            $oQuery->withoutGlobalScope(CompanyScope::class);
+        }
+
         $oQuery = static::dlApplyFilters($oQuery, $filters);
 
         return $oQuery->get()->first();

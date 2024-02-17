@@ -11,7 +11,7 @@
                     <a class="font-medium text-sm text-slate-600 hover:text-slate-800 flex py-1 px-3 items-center" href="#0" wire:click="generatePDF" @focus="open = true" @focusout="open = false">
                         {{-- <x-icons icon="pdf" class="la-lg mr-2"></x-icons> {{ __('generic.button_print') }} --}}
                         <div wire:loading.remove wire:target="generatePDF">
-                            <x-icons icon="pdf" :noText="false" class='la-xl py-1'></x-icons>
+                            <x-icons icon="pdf" :noText="false" class='la-lg mr-2'></x-icons>
                             {{ __('generic.button_print') }}
                         </div>
                         <div wire:loading wire:target="generatePDF">

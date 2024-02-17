@@ -69,9 +69,15 @@ Route::middleware([
         Route::get('/sales/services/{id}', App\Http\Livewire\Sales\Service::class)->name('sales.services.id');
         Route::get('/sales/services-billing', App\Http\Livewire\Sales\ServicesBilling::class)->name('sales.services-billing');
 
+        Route::get('/sales/proposals', App\Http\Livewire\Sales\Proposals::class)->name('sales.proposals');
+        Route::get('/sales/proposal', App\Http\Livewire\Sales\Proposal::class)->name('sales.proposal.new');
+        Route::get('/sales/proposals/{id}', App\Http\Livewire\Sales\Proposal::class)->name('sales.proposals.id');
+
         Route::get('/reports/dashboard', App\Http\Livewire\Reports\Dashboard::class)->name('sales.reports.dashboard');
-        Route::get('/reports/invoices-by-customers', App\Http\Livewire\Reports\InvoicesSummaryCustomers::class)->name('sales.reports.invoices-by-customers');
-        Route::get('/reports/invoices-by-companies', App\Http\Livewire\Reports\InvoicesSummaryCompanies::class)->name('sales.reports.invoices-by-companies');
+        Route::get('/reports/invoices-by-customers', App\Http\Livewire\Reports\InvoicesSummaryCustomers::class)->name('reports.invoices-by-customers');
+        Route::get('/reports/invoices-by-companies', App\Http\Livewire\Reports\InvoicesSummaryCompanies::class)->name('reports.invoices-by-companies');
+        Route::get('/reports/expenses-by-companies', App\Http\Livewire\Reports\ExpensesSummaryCompanies::class)->name('reports.expenses-by-companies');
+        Route::get('/reports/consolidated', App\Http\Livewire\Reports\Consolidated::class)->name('reports.consolidated');
 
         Route::get('/staff/employees', App\Http\Livewire\Staff\Employees::class)->name('staff.employees');
         Route::get('/staff/employee', App\Http\Livewire\Staff\Employee::class)->name('staff.employee.new');

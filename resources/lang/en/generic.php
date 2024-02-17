@@ -63,6 +63,7 @@ return [
     'active' => 'Active',
     'default' => 'Default',
     'active_yes_no' => 'Active YES/NO',
+    'result' => 'Result',
 
     'new' => 'New',
     'pending' => 'Pending',

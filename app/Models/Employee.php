@@ -98,7 +98,8 @@ class Employee extends Model
         return $query;
     }
     public static function emtGetSummary(
-        ?array $filters = []
+        ?array $filters = [],
+        $globalScope = true
     ) {
         $oQuery = static::selectRaw('
             count(distinct employees.id) as employees,
@@ -110,9 +111,41 @@ class Employee extends Model
             $join->on('pr.employee_id', 'employees.id')
                 ->whereNull('pr.deleted_at');
         });
+        if (!$globalScope) {
+            $oQuery->withoutGlobalScope(CompanyScope::class);
+        }
         $oQuery = static::dlApplyFilters($oQuery, $filters);
 
         return $oQuery->get()->first();
+    }
+    public static function emtGetSummaryByCompanies(
+        int $records_in_page = 0,
+        array $sort = [],
+        array $filters = [],
+        $globalScope = true
+    ) {
+        $filters['company_id'] = null;
+        $oQuery = static::selectRaw('
+            c.id,
+            c.legal_form,
+            sum(pr.salary) as salary,
+            sum(pr.social_security) as social_security,
+            sum(pr.supplies) as supplies
+        ')
+        ->join('companies as c', 'c.id', 'employees.company_id')
+        ->leftJoin('employees_payrolls as pr', 'pr.employee_id', 'employees.id');
+        if (!$globalScope) {
+            $oQuery->withoutGlobalScope(CompanyScope::class);
+        }
+        $oQuery = static::dlApplyFilters($oQuery, $filters);
+
+        foreach ($sort as $key => $value) {
+            $oQuery->orderBy($key, $value);
+        }
+
+        $oQuery->groupBy('employees.company_id');
+
+        return static::getModelData($oQuery, 0, $records_in_page);
     }
     public function save(array $options = array(), $do_log = true)
     {

@@ -65,6 +65,9 @@
                                 <x-input label="{{ __('admin.email_invoice_template') }}" skin="tinymce" classElement="flex-grow lg:w-1/2 w-full lg:mr-2" data-height="250" wire:model.defer="company.email_invoice_template"></x-input>
                                 <x-input label="{{ __('admin.email_budget_template') }}" skin="tinymce" classElement="flex-grow lg:w-1/2 w-full" data-height="250" wire:model.defer="company.email_budget_template"></x-input>
                             </div>
+                            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                                <x-input label="{{ __('admin.email_proposal_template') }}" skin="tinymce" classElement="flex-grow lg:w-1/2 w-full lg:mr-2" data-height="250" wire:model.defer="company.email_proposal_template"></x-input>
+                            </div>
                             <div class="flex flex-wrap w-full justify-end mt-2">
                                 <x-button icon="save" wire:click="saveCompany()" :hideText="false">
                                     {{ __('generic.button_save') }}

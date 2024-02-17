@@ -2,6 +2,7 @@
 
 return [
     'expenses' => 'Expenses',
+    'miscellaneous_expenses' => 'Miscellaneous expenses',
     'suppliers' => 'Supplier|Suppliers',
     'categories' => 'Category|Categories',
     'supplier_vat_number' => 'Supplier, VAT or number',
@@ -11,6 +12,7 @@ return [
     'taxes_amount' => 'Taxes amount',
     'total_amount' => 'Total amount',
     'total_expended' => 'Total expended',
+    'expenses_total' => 'Total expenses',
     'total_paid' => 'Paid',
     'total_pending' => 'Pending',
     'tax_type' => 'VAT %',
@@ -21,6 +23,7 @@ return [
     'new_category' => 'New category',
     'mark_paid' => 'Mark paid',
     'copy_expenses' => 'Copy expenses',
+    'expenses_company' => 'Expenses by company',
 
     'no_expenses' => 'There no expenses to show',
     'no_expenses_selected' => 'There no expenses selected',

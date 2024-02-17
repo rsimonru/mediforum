@@ -62,6 +62,7 @@ return [
     'active' => 'Activo',
     'default' => 'Por defecto',
     'active_yes_no' => 'Activo SI/NO',
+    'result' => 'Resultado',
 
     'new' => 'Nuevo',
     'pending' => 'Pendiente',

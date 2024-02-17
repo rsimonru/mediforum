@@ -15,6 +15,7 @@ return [
     'sure_employee_delete' => 'Sure?. All payrolls will be deleted',
     'sure_payrolls_delete' => 'Sure?. Selected year payrolls will be deleted',
     'copy_payrolls' => 'Copy payrolls',
+    'payrolls_total' => 'Payrolls total',
 
     'no_employees' => 'There no employees to show',
     'no_payrolls' => 'There no payrolls to show',

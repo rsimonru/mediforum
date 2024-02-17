@@ -58,6 +58,13 @@ class PermissionsTableSeeder extends Seeder
                 "description" => json_encode(["es" => "Gastos - Modificar", "en"=> "Expenses - Update"]), ],
             ["id" => 18, "created_at" => now(), "updated_at" => now(), "name" => "EXPENSES_DELETE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
                 "description" => json_encode(["es" => "Gastos - Eliminar", "en"=> "Expenses - Delete"]), ],
+
+            ["id" => 19, "created_at" => now(), "updated_at" => now(), "name" => "PROPOSALS_CREATE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Propuestas - Crear", "en"=> "Proposals - Create"]), ],
+            ["id" => 20, "created_at" => now(), "updated_at" => now(), "name" => "PROPOSALS_UPDATE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Propuestas - Modificar", "en"=> "Proposals - Update"]), ],
+            ["id" => 21, "created_at" => now(), "updated_at" => now(), "name" => "PROPOSALS_DELETE",        "guard_name" => "web", "class" => "permission", "model" => null, "model_id" => null, "data" => null, "level" => 2,
+                "description" => json_encode(["es" => "Propuestas - Eliminar", "en"=> "Proposals - Delete"]), ],
         ];
 
         $menus = Menu::all();

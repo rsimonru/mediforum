@@ -38,6 +38,7 @@ class Company extends Component
             'company.active' => '',
             'company.email_invoice_template' => '',
             'company.email_budget_template' => '',
+            'company.email_proposal_template' => '',
         ];
     }
 

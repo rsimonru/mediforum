@@ -39,11 +39,16 @@ return [
     'assigned_to' => 'Asignada a',
     'assign_to' => 'Asignar a',
     'assign' => 'Asignar',
+    'proposals' => 'Propuesta|Propuestas',
+    'proposal_date' => 'Fecha propuesta',
+    'proposal_number' => 'Nº propuesta',
+    'notice_date' => 'Fecha aviso',
 
     'no_invoices' => 'No hay facturas para mostrar',
     'no_budgets' => 'No hay presupuestos para mostrar',
     'no_services' => 'No hay servicios para mostrar',
     'no_objectives' => 'No hay objetivos para mostrar',
+    'no_proposals' => 'No hay propuestas para mostrar',
 
     'invoices_sent_success' => 'Factura enviada correctamente|Facturas enviadas correctamente',
     'invoice_without_email' => "La factura no tiene email grabado",
@@ -59,11 +64,16 @@ return [
     'no_services_selected' => "No se ha seleccionado ningún servicio",
     'generated_invoices' => "{1}Se ha generado :invoices factura|[2,*]Se han generado :invoices facturas",
     'service_without_reference' => "No se ha indicado el pedido/referencia del servicio :service",
+    'send_proposals' => 'Enviar propuesta|Enviar propuestas',
+    'proposal_sent_success' => 'Propuesta enviada correctamente',
+    'budget_create_success' => 'Presupuesto creado correctamente',
 
     'send_cc_to' => 'Enviar copia a',
     'send_copy' => 'Enviar copia',
+    'create_budget' => 'Crear presupuesto',
 
     'delete_budget' => 'Borrar presupuesto',
     'delete_invoice' => 'Borrar factura',
     'delete_service' => 'Borrar servicio',
+    'delete_proposal' => 'Borrar propuesta',
 ];

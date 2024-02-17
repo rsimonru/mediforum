@@ -43,7 +43,9 @@ class MenusTableSeeder extends Seeder
             ["id" => 12, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Services", "es": "Servicios"}',
                 "route" => "/sales/services" ,"pmenus_id" => 9, "order" => 4, "deep" => 2, "type" => "route", "icon" => "las la-sitemap", "level" => 2, "group" => null, "group_description" => null, ],
             ["id" => 13, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Invoicing", "es": "Prev. facturación"}',
-                "route" => "/sales/services-billing" ,"pmenus_id" => 9, "order" => 4, "deep" => 2, "type" => "route", "icon" => "las la-calendar", "level" => 2, "group" => null, "group_description" => null, ],
+                "route" => "/sales/services-billing" ,"pmenus_id" => 9, "order" => 5, "deep" => 2, "type" => "route", "icon" => "las la-calendar", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 24, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Proposals", "es": "Propuestas"}',
+                "route" => "/sales/proposals" ,"pmenus_id" => 9, "order" => 1, "deep" => 2, "type" => "route", "icon" => "las la-file-invoice", "level" => 2, "group" => null, "group_description" => null, ],
 
             ["id" => 14, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Reports", "es": "Informes"}',
                 "route" => "" ,"pmenus_id" => 14, "order" => 4, "deep" => 1, "type" => "route", "icon" => "las la-file-invoice", "level" => 2, "group" => null, "group_description" => null, ],
@@ -53,6 +55,10 @@ class MenusTableSeeder extends Seeder
                 "route" => "/reports/dashboard" ,"pmenus_id" => 14, "order" => 1, "deep" => 2, "type" => "route", "icon" => "las la-chart-pie", "level" => 2, "group" => null, "group_description" => null, ],
             ["id" => 17, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Billing per company", "es": "Fact. por empresa"}',
                 "route" => "/reports/invoices-by-companies" ,"pmenus_id" => 14, "order" => 3, "deep" => 2, "type" => "route", "icon" => "la la-users", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 22, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Expenses per company", "es": "Gastos por empresa"}',
+                "route" => "/reports/expenses-by-companies" ,"pmenus_id" => 14, "order" => 4, "deep" => 2, "type" => "route", "icon" => "la la-users", "level" => 2, "group" => null, "group_description" => null, ],
+            ["id" => 23, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Consolidated", "es": "Consolidado"}',
+                "route" => "/reports/consolidated" ,"pmenus_id" => 14, "order" => 5, "deep" => 2, "type" => "route", "icon" => "la la-users", "level" => 2, "group" => null, "group_description" => null, ],
 
             ["id" => 18, "created_at" => now(), "updated_at" => now(), "description" => '{"en": "Staff", "es": "Personal"}',
                 "route" => "" ,"pmenus_id" => 18, "order" => 4, "deep" => 1, "type" => "route", "icon" => "las la-user-clock", "level" => 2, "group" => null, "group_description" => null, ],

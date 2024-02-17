@@ -61,6 +61,7 @@ return [
     'fiscal_year' => 'Fiscal year',
     'email_invoice_template' => 'Invoice email template',
     'email_budget_template' => 'Budget email template',
+    'email_proposal_template' => 'Proposal email template',
 
     'description' => 'Description',
     'no_menus' => 'There are no menus to show',

@@ -47,7 +47,7 @@ class InvoicesSummaryCompanies extends Component
     {
         $this->filters=[
             // 'company_id' => session('company')->id,
-            'search' => $this->search,
+            'legal_form' => $this->search,
             'fiscal_year' => $this->working_fiscal_year,
         ];
         $invoices = SalesInvoice::emtGetSummaryByCompanies(0, [$this->sortBy => $this->sortDirection], $this->filters);

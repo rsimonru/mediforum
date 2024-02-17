@@ -1,7 +1,7 @@
 
 <x-app.documents buttonsWidth="lg:w-2/3" breadcrumbsWidth="lg:w-1/3">
     @section('buttons')
-        <x-search-form :placeholder="__('sales.customer_vat_number')" wire:model.debounce.500ms="search" />
+        {{-- <x-search-form :placeholder="trans_choice('sales.companies', 1)" wire:model.debounce.500ms="search" /> --}}
         <x-select query="fiscal_years" id="filter_fiscal_year0" name="filter_fiscal_year0" placeholder="{{ __('generic.choose') }}" skin="inline"
                 :allowClear="false" :multiple="false" wire:model="working_fiscal_year" wire:key.defer='filter_fiscal_year0' class="w-15"></x-select>
         <x-button icon="excel" color="success" wire:click="excelExport" :hideText="true">
