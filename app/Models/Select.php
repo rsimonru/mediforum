@@ -112,15 +112,15 @@ class Select extends Model
                 ];
                 break;
             case "projects":
-                $oSelect = Project::select('projects.id as value', 'p.description as option')
-                    ->join('products as p', 'p.id', 'projects.product_id')
+                $oSelect = Project::select('projects.id as value', 'projects.name as option')
+                    // ->join('products as p', 'p.id', 'projects.product_id')
                     ->when(!empty($parameter1), function ($query) use ($parameter1) {
                         $query->where('projects.thirdparty_id', $parameter1);
                     })
                     ->when(!empty($parameter2), function ($query) use ($parameter2) {
                         $query->where('projects.fiscal_year', $parameter2);
                     })
-                    ->orderBy('p.description', 'asc')
+                    ->orderBy('projects.name', 'asc')
                     ->get()->toArray();
                 break;
             case "provinces":
