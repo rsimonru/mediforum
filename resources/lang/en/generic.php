@@ -102,6 +102,7 @@ return [
     'button_lightbulb' => 'Light',
     'button_billing' => 'Billing',
     'button_objectives' => 'Objectives',
+    'button_copy' => 'Copy',
 
     'export_pdf' => 'Export to PDF',
     'export_excel' => 'Export to Excel',

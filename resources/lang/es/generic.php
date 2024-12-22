@@ -100,6 +100,7 @@ return [
     'button_stop' => 'Detener',
     'button_billing' => 'Facturar',
     'button_objectives' => 'Objetivos',
+    'button_copy' => 'Copiar',
 
     'export_pdf' => 'Exportar a PDF',
     'export_excel' => 'Exportar a Excel',

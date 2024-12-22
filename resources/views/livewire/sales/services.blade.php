@@ -5,6 +5,9 @@
         <x-select query="fiscal_years" id="filter_fiscal_year0" name="filter_fiscal_year0" placeholder="{{ __('generic.choose') }}" skin="inline"
                 :allowClear="false" :multiple="false" wire:model="working_fiscal_year" wire:key.defer='filter_fiscal_year0' class="w-15"></x-select>
 
+        <x-button icon="copy" @click="$dispatch('copymodal',{open:true})" :hideText="true">
+            {{ __('generic.button_copy') }}
+        </x-button>
         <x-button icon="filter" @click="$dispatch('filtermodal',{open:true})" :hideText="true">
             {{ __('generic.button_filter') }}
         </x-button>
@@ -28,6 +31,14 @@
                 <x-table class="table_bordered">
                     <thead class="text-xs table-header-group font-semibold uppercase text-slate-500 border-t border-b border-slate-200">
                         <tr>
+                            <th class="px-2 first:pl-5 last:pr-5 py-3 whitespace-nowrap w-px">
+                                <div class="flex items-center">
+                                    <label class="inline-flex">
+                                        <span class="sr-only">Select all</span>
+                                        <input type="checkbox" class="form-checkbox" autocomplete="off" x-data="selectAllData()" @click="toggleAllCheckboxes('selected')">
+                                    </label>
+                                </div>
+                            </th>
                             <th width="10%" wire:click="sortBy('id')">
                                 @include('/layouts/sorting-icon',['vcField'=>[ 'ID' ,'id']])
                             </th>
@@ -48,6 +59,12 @@
                     <tbody class=" text text-sm divide-y divide-slate-200 border-b border-slate-200">
                         @foreach($services as $service)
                         <tr>
+                            <td class="text-center">
+                                <label class="custom-checkbox justify-center">
+                                    <input type="checkbox" class="form-checkbox" wire:model.defer="selected.{{ $service->id }}" id="selected_{{ $service->id }}">
+                                    <span></span>
+                                </label>
+                            </td>
                             <td class="text-center">
                                 {{ $service->id }}
                             </td>
@@ -78,6 +95,23 @@
         </div>
     </div>
 
+    {{-- Copy modal --}}
+    <x-modal x-data="{ open: false }" @copymodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="true">
+        <x-slot name="title">
+            {{ __('sales.copy_services') }}
+        </x-slot>
+        <x-slot name="content">
+            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                <x-select label="{{ trans_choice('generic.years', 1) }}" query="fiscal_years" id="copy_fiscal_year" name="copy_fiscal_year" placeholder="{{ __('generic.choose') }}"
+                :allowClear="false" :multiple="false" wire:model="copy_fiscal_year" wire:key.defer='copy_fiscal_year' class="lg:w-1/2 w-full"></x-select>
+            </div>
+        </x-slot>
+        <x-slot name="buttons">
+            <x-button wire:click="copyServices" icon="copy" :hideText="false">
+                {{ ucfirst(__('sales.copy_services')) }}
+            </x-button>
+        </x-slot>
+    </x-modal>
     {{-- Filter modal --}}
     <x-modal x-data="{ open: false }" @filtermodal.window="open=event.detail.open;" maxWidth="max-w-2xl" :btnCancel="false">
         <x-slot name="title">
