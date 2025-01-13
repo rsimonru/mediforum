@@ -229,7 +229,9 @@ class SalesInvoice extends Model
         if ($is_new){
             $current_year = date("Y");
             $this->company_id = empty($this->company_id) ? session('company')->id : $this->company_id;
-            $this->fiscal_year = empty($this->fiscal_year) ? $current_year : $this->fiscal_year;
+            // $this->fiscal_year = empty($this->fiscal_year) ? $current_year : $this->fiscal_year;
+            $this->fiscal_year = empty($this->fiscal_year) ? session('working_year') : $this->fiscal_year;
+
 
             $last_invoice = SalesInvoice::where('fiscal_year', $this->fiscal_year)->where('company_id', $this->company_id)->orderBy('sequential', 'desc')->take(1)->get()->first();
             if (empty($this->invoice_date)) {
