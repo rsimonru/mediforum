@@ -37,11 +37,11 @@ return [
             'permissions' => [
                 'file' => [
                     'public' => 0666,
-                    'private' => 0600,
+                    'private' => 0660,
                 ],
                 'dir' => [
                     'public' => 0777,
-                    'private' => 0700,
+                    'private' => 0770,
                 ],
             ],
         ],

@@ -3,6 +3,8 @@ import './bootstrap';
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
 
+import JsonViewer from "@andypf/json-viewer"
+
 // Import Chart.js
 import { Chart } from 'chart.js';
 

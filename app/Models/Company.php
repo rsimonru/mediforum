@@ -19,6 +19,8 @@ class Company extends Model
      */
     protected $casts = [
         'parameters' => 'array',
+        'verifactu_data' => 'array',
+        'certificate_expiration' => 'date',
     ];
 
     /**

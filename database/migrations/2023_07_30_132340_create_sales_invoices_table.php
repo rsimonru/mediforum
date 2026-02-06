@@ -40,6 +40,8 @@ return new class extends Migration
             $table->mediumText('internal_note')->nullable();
             $table->foreignId('assigned_to')->nullable();
 
+            $table->json('verifactu_data')->nullable();
+
             $table->timestamps();
             $table->softDeletes();
 

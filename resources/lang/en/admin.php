@@ -74,4 +74,8 @@ return [
     'deep' => 'Deep',
     'level' => 'Level',
     'order' => 'Order',
+
+    'certificate' => 'Certificate',
+    'certificate_password' => 'Certificate password',
+    'certificate_expiration' => 'Certificate expiration',
 ];

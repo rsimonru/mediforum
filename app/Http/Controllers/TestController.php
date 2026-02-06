@@ -2,11 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\AeatAPI;
 use App\Classes\PdfInvoice;
+use App\Classes\Verifactu;
 use App\Models\Budget;
 use App\Models\Menu;
 use App\Models\SalesInvoice;
 use App\Models\User;
+use App\Models\VerifactuLog;
 use App\Notifications\SendBudget;
 use App\Notifications\SendInvoice;
 use Illuminate\Support\Facades\Schema;
@@ -23,9 +26,20 @@ class TestController extends Controller
     public function test()
     {
 
+        // $response = VerifactuLog::find(4)->response;
+        // $lines_response = collect($response[0]['RespuestaRegFactuSistemaFacturacion']['RespuestaLinea'])->keyBy('IDFactura.NumSerieFactura');
+        // dd($lines_response);
 
+        // $invoice = SalesInvoice::emtGet(8324);
 
-        // $invoice = SalesInvoice::emtGet(4096);
+        // dd(Verifactu::xmlToJson($invoice->verifactu_data['result']));
+
+        // $result = Verifactu::registerInvoice($invoice);
+        // dd($invoice, $result);
+        $result = Verifactu::registerInvoices(null, 2024);
+
+        dd($result);
+
         // Notification::route('mail', 'rsimonru@gmail.com')->notify(new SendInvoice($invoice));
         $budget = Budget::emtGet(1);
         Notification::route('mail', ['rsimonru@gmail.com', 'roberto.simon@euromatica.es'])->notify(new SendBudget($budget));

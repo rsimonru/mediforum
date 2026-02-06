@@ -8,6 +8,7 @@
         "php": "^8.1",
         "carlos-meneses/laravel-mpdf": "^2.1",
         "guzzlehttp/guzzle": "^7.2",
+        "josemmo/verifactu-php": "^0.0.2",
         "laravel/framework": "^10.0",
         "laravel/jetstream": "^3.1",
         "laravel/sanctum": "^3.2",

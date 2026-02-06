@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('province', 45)->nullable();
             $table->string('town', 75)->nullable();
             $table->string('zip', 15)->nullable();
-            $table->foreignId('country_id')->nullable();
+            $table->foreignId('country_id')->constrained('countries')->nullable();
             $table->tinyInteger('active')->default(0);
             $table->text('legal_info')->nullable();
             $table->json('additional_info')->nullable();
@@ -35,13 +35,13 @@ return new class extends Migration
             $table->string('logo', 250)->nullable();
             $table->text('email_invoice_template')->nullable();
             $table->text('email_budget_template')->nullable();
+            $table->json('verifactu_data')->nullable();
+            $table->string('certificate_path', 255)->nullable();
+            $table->string('certificate_password', 100)->nullable();
+            $table->date('certificate_expiration')->nullable();
 
             $table->timestamps();
             $table->softDeletes()->index();
-
-            $table->foreign('country_id')
-                ->references('id')
-                ->on('countries');
         });
     }
 

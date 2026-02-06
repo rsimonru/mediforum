@@ -54,6 +54,12 @@
                                 <x-input label="{{ __('generic.province') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-3/12 w-full lg:mr-2" wire:model.defer="company.province"></x-input>
                                 <x-input label="{{ __('generic.zip') }}" skin="input_element" :edit="true" classElement="flex-grow lg:w-2/12 w-full" wire:model.defer="company.zip"></x-input>
                             </div>
+                            <div class="flex lg:flex-nowrap flex-wrap w-full">
+                                <x-input label="{{ __('admin.certificate') }}" skin="input_element" type="file" :edit="true" classElement="flex-grow lg:w-6/12 w-full lg:mr-2" wire:model.defer="certificate"></x-input>
+                                <x-input label="{{ __('admin.certificate_password') }}" type="password" id="certificate_password" skin="input_element" :edit="true" classElement="flex-grow lg:w-6/12 w-full lg:mr-2" wire:model.defer="company.certificate_password"></x-input>
+                                <x-datepicker label="{{ __('admin.certificate_expiration') }}" id="certificate_expiration" name="certificate_expiration" wire:model.defer="company.certificate_expiration" wire:key="certificate_expiration"
+                                    class="flex datepicker" classElement="flex-grow lg:w-3/12 w-full lg:mr-2"></x-datepicker>
+                            </div>
                             {{-- <div class="flex lg:flex-nowrap flex-wrap w-full">
                                 <x-input label="{{ __('admin.fiscal_year') }}" skin="input_element" :edit="false" classElement="flex-grow lg:w-1/3 w-full lg:mr-2" value="{{ $company->fiscal_year }}"></x-input>
                                 <x-select label="{{ __('admin.fiscal_start_month') }}" query="months" id="fiscal_start_month" name="fiscal_start_month" placeholder="{{ __('generic.choose') }}"
@@ -83,7 +89,7 @@
         </div>
     </div>
 
-    {{-- Filter modal --}}
+    {{-- Upload logo modal --}}
     <x-modal x-data="{ open: false }" @uploadmodal.window="open=event.detail.open;" maxWidth="max-w-2xl" :btnCancel="true" :diposable="true">
         <x-slot name="title">
             {{ __('admin.upload_logo') }}
@@ -102,6 +108,17 @@
         </x-slot>
     </x-modal>
     @section('js-scripts')
+    <script>
+        function togglePassword()
+        {
+            password = document.getElementById('certificate_password');
+            if (password.type === "password") {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+        }
+    </script>
     <script src="/build/tinymce/tinymce.min.js"></script>
     @endsection
 </x-app.document>

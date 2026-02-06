@@ -23,7 +23,7 @@ class Service extends Component
         return [
             'thirdparty_id' => 'required',
             'project.fiscal_year' => 'required',
-            'project.name' => '',
+            'project.name' => 'required',
             'project.reference' => '',
             'project.reference_required' => '',
             'project.description' => '',

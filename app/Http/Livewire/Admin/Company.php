@@ -17,6 +17,7 @@ class Company extends Component
     public $company;
     public $logo;
     public $bUploadLogoImageModal;
+    public $certificate;
     public $active_tab;
 
     protected function rules()
@@ -39,6 +40,9 @@ class Company extends Component
             'company.email_invoice_template' => '',
             'company.email_budget_template' => '',
             'company.email_proposal_template' => '',
+            'certificate' => 'nullable|max:256',
+            'company.certificate_password' => '',
+            'company.certificate_expiration' => 'nullable|date',
         ];
     }
 
@@ -51,6 +55,15 @@ class Company extends Component
     public function saveCompany()
     {
         $this->validate();
+
+        if (!empty($this->certificate)) {
+            if (!Storage::exists('companies/' . $this->company->id)) {
+                Storage::makeDirectory('companies/' . $this->company->id);
+            }
+            $path = $this->certificate->storeAs('companies/' . $this->company->id,'certificate-'.date('Y').'.'.pathinfo($this->certificate->getFilename())['extension']);
+            $this->company->certificate_path = $path;
+        }
+
         $this->company->save();
 
         if (empty($this->company_id) && !empty($this->company->id)) {

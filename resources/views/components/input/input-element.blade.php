@@ -42,12 +42,12 @@
                         <input type="file" id="{{ $component_id }}" x-ref="{{ $clean_component_id }}" class="hidden" {{ $attributes->whereStartsWith('wire:model') }} {{ $attributes->whereStartsWith('accept') }}>
                     </div>
                     @if(empty($addOn))
-                        <div class="absolute inset-0 left-auto flex items-center pointer-events-none h-10 px-3 mt-3 pt-3 ">
+                        <div class="absolute inset-0 left-auto flex items-center pointer-events-none h-10 px-0 mt-2 pt-2 ">
                             <span class="btn btn_primary text-slate-400 bg-gray-200 font-medium mr-0.5 border border-gray-300">{{ __('generic.choose_file') }}</span>
                         </div>
                     @else
                         <div class="absolute inset-0 left-auto flex items-center pointer-events-none">
-                            <span class="btn btn_primary text-slate-400 bg-gray-200 font-medium h-10 px-3 mt-3 pt-3 mr-0.5 border border-gray-300"><i class="{{ $addOn }}"></i></span>
+                            <span class="btn btn_primary text-slate-400 bg-gray-200 font-medium h-10 px-1 mt-1 pt-1 mr-0.5 border border-gray-300"><i class="{{ $addOn }}"></i></span>
                         </div>
                     @endif
                 </div>

@@ -6,7 +6,10 @@
     $errors_name = $attributes->whereStartsWith('wire:model')->first();
 @endphp
 <div class="relative flex flex-shrink flex-wrap text-sm mb-2 {{ $classElement }}"
-    wire:key="{{ ($attributes->get('wire:key')) ? $attributes->get('wire:key').now() : $clean_component_id.now() }}">
+    wire:ignore
+    {{-- wire:key="{{ ($attributes->get('wire:key')) ? $attributes->get('wire:key').now() : $clean_component_id.now() }}" --}}
+    wire:key="{{ ($attributes->get('wire:key')) ? $attributes->get('wire:key') : $clean_component_id }}"
+    >
     <div class="text-sm w-full">
         @if(!empty($label))
             <label class="{{ $labelClass }}" for="{{ $attributes->get('id') }}">{{ $label }}</label>
@@ -16,6 +19,9 @@
                     value: @entangle($attributes->wire('model')),
                     instance: null,
                     init() {
+                        if(this.instance){
+                            this.instance.destroy();
+                        }
                         let fixed_date = (this.value) ? moment(this.value).add({{now()->getTimezone()->getOffset(now())/3600}}, 'hours').format('YYYY-MM-DD') : null;
                         let options = {
                             static: true,

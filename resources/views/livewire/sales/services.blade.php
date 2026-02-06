@@ -73,7 +73,11 @@
                                     {{ $service->name }}
                                 </a>
                             </td>
-                            <td class="">{{ $service->thirdparty->legal_form }}</td>
+                            <td class="">
+                                <a href="{{ emt_signedRoute('sales.services.id', ['id' => $service->id]) }}" class="text-primary">
+                                    {{ $service->thirdparty->legal_form }}
+                                </a>
+                            </td>
                             {{-- <td class="">{{ $service->description }}</td> --}}
                             <td class="text-center">{{ number_format(min(array_column($service->month_values, 'amount')),2,',','.') }} / {{ number_format(max(array_column($service->month_values, 'amount')),2,',','.') }}</td>
                             <td class="text-center">{{ ($service->created_at) ? $service->created_at->format('d-m-Y'):'' }}</td>

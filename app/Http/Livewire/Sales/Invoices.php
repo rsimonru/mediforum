@@ -36,6 +36,7 @@ class Invoices extends Component
     public $send_copy;
     public $email_text;
     public $assigned_to;
+    public $verifactu_pending;
 
     public function mount()
     {
@@ -240,6 +241,15 @@ class Invoices extends Component
         ];
         $invoices = SalesInvoice::emtGet(0, 0, [$this->sortBy => $this->sortDirection], $this->filters, ['thirdparty', 'state', 'sales_invoices_products']);
         $sumary = SalesInvoice::emtGetSummary($this->filters);
+
+        $last_verifactu = SalesInvoice::where('company_id', session('company')->id)->whereNotNull('verifactu_data')->orderBy('id', 'desc')->first();
+        $last_invoice = SalesInvoice::where('company_id', session('company')->id)->orderBy('id', 'desc')->first();
+
+        if ($last_verifactu && $last_invoice && $last_verifactu->id != $last_invoice->id) {
+            $this->verifactu_pending = true;
+        } else {
+            $this->verifactu_pending = false;
+        }
 
         return view('livewire.sales.invoices', [
             'invoices' => $invoices,

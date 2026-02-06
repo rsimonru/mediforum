@@ -74,4 +74,8 @@ return [
     'deep' => 'Profundidad',
     'level' => 'Nivel',
     'order' => 'Orden',
+
+    'certificate' => 'Certificado',
+    'certificate_password' => 'Contraseña del certificado',
+    'certificate_expiration' => 'Caducidad del certificado',
 ];

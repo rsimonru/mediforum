@@ -18,6 +18,7 @@ class SalesInvoice extends Model
         'updated_at' => 'datetime',
         'paid_date' => 'date',
         'sent_date' => 'date',
+        'verifactu_data' => 'array',
     ];
 
     /**
@@ -102,6 +103,9 @@ class SalesInvoice extends Model
         })
         ->when(isset($filters['assigned_to']) && !empty($filters['assigned_to']), function($query) use ($filters) {
             return $query->whereIn('sales_invoices.assigned_to',$filters['assigned_to']);
+        })
+        ->when(isset($filters['verifactu_pending']) && !empty($filters['verifactu_pending']), function($query) use ($filters) {
+            return $query->whereNull('sales_invoices.verifactu_data');
         })
         ->when(isset($filters['date']) && !empty($filters['date']), function ($query) use ($filters) {
             return $query->whereBetween('sales_invoices.' . $filters['date'][0], [$filters['date'][1], $filters['date'][2]]);

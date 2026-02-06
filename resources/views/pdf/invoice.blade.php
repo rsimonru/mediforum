@@ -39,17 +39,35 @@
             header: page-header;
             footer: page-footer;
         }
+
+        .barcode {
+            text-align: center;
+        }
+
+        /* Estilo para el texto del código QR */
+        .qr-text {
+            font-size: 10px;
+            text-align: center;
+            margin-top: 5px;
+            font-weight: bold;
+        }
     </style>
 </header>
 <body>
     <htmlpageheader name="page-header">
         <div class="mb-2">
-            <div style="width: 70%; position:absolute; float: left;">
-                <span class="text-6xl" style="color: rgb(20, 83, 136);">FACTURA</span>
+            <div style="width: 35%; position:absolute; float: left;">
+                <span class="text-5xl" style="color: rgb(20, 83, 136);">FACTURA</span>
 
             </div>
-            <div style="width: 30%; position:absolute; float: left;">
-                <img src="/storage/companies/{{ $company->id }}/logo_gran.png" style="width: 300px;">
+            <div style="width: 25%; position:absolute; float: left; text-align: center;">
+                <div class="qr-text" style="text-align: center;">QR tributario:</div>
+                <barcode code="{{config('mediforum.verifactu.qr_base_url')}}?nif={{$invoice->company->vat}}&numserie={{$invoice->number}}&fecha={{$invoice->invoice_date->format('d-m-Y')}}&importe={{number_format($invoice->total_line, 2, '.', '')}}"
+                    type="QR" class="barcode" size="1.8" error="M"></barcode>
+                <div class="qr-text" style="text-align: center;">Factura verificable en la sede electrónica de la AEAT</div>
+            </div>
+            <div style="width: 40%; position:absolute; float: left; text-align: right;">
+                <img src="/storage/companies/{{ $company->id }}/logo_gran.png" style="width: 250px;">
             </div>
         </div>
     </htmlpageheader>
@@ -74,7 +92,7 @@
             <td width="50%">
                 <table>
                     <tr>
-                        <td width="30%" class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE FACTURA</span></td>
+                        <td width="40%" class="right"><span class="mr-2 text-xl" style="color: rgb(20, 83, 136);">Nº DE FACTURA</span></td>
                         <td width="20%" class="right">{{ $invoice->number }}</td>
                     </tr>
                     <tr>

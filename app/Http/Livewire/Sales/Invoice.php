@@ -125,6 +125,10 @@ class Invoice extends Component
         }
         $this->dispatchBrowserEvent('sendmodal', ['open' => false]);
     }
+    public function showVerifactu()
+    {
+        $this->dispatchBrowserEvent('verifactumodal', ['open' => true]);
+    }
     public function updateLineData()
     {
         $this->line->units = 1;

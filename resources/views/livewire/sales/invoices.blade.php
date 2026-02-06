@@ -136,6 +136,9 @@
                             <td class="text-center {{ ($invoice->total_line < 0 ? 'text-red': '' ) }}">{{ number_format($invoice->total_line, 2, ',', '.') }}€</td>
                             <td class="text-center flex flex-nowrap">
                                 <div class="w-4/6">
+                                    @if($invoice->verifactu_data)
+                                        <p class="text-xs">VF</p>
+                                    @endif
                                     <a href="{{ emt_signedRoute('general.pdf-download', ['model' => 'SalesInvoice', 'id' => $invoice->id]) }}" target="_blank" class="badge badge_{{ $invoice->state->class }} uppercase text-xs">
                                         {{ $invoice->state->description }}
                                     </a>

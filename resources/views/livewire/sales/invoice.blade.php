@@ -1,7 +1,12 @@
 <x-app.document buttonsWidth="lg:w-2/3" breadcrumbsWidth="lg:w-1/3">
     @section('buttons')
         @if($invoice->id)
-            @if(empty($invoice->paid_date) && empty($invoice->sent_date) && $invoice->state_id == config('constants.states.pending'))
+            @if($invoice->verifactu_data)
+                <x-button icon="extract" @click="$dispatch('verifactumodal', {open:true})" :hideText="true">
+                    VeriFactu
+                </x-button>
+            @endif
+            @if(empty($invoice->verifactu_data) && empty($invoice->paid_date) && empty($invoice->sent_date) && $invoice->state_id == config('constants.states.pending'))
                 @can("INVOICES_DELETE")
                     <x-button icon="delete" color="danger" @click="$dispatch('deletemodal', {open:true})" :hideText="true">
                         {{ __('generic.button_delete') }}
@@ -145,6 +150,25 @@
             <x-button wire:click="sendPDF" :hideText="false" icon="send">
                 {{ __('generic.button_send') }}
             </x-button>
+        </x-slot>
+    </x-modal>
+    {{-- Verifactu Modal --}}
+    <x-modal x-data="{ open: false }" @verifactumodal.window="open=event.detail.open;" maxWidth="max-w-xl" :btnCancel="false" :diposable="true">
+        <x-slot name="title">
+            VeriFactu
+        </x-slot>
+        <x-slot name="content">
+            <div class="flex lg:flex-nowrap flex-wrap w-full overflow-auto h-96">
+                <andypf-json-viewer
+                    expanded="true"
+                    show-size="false"
+                    show-data-types="false"
+                >
+                    {{ json_encode($invoice->verifactu_data['result'] ?? []) }}
+                </andypf-json-viewer>
+            </div>
+        </x-slot>
+        <x-slot name="buttons">
         </x-slot>
     </x-modal>
     @section('js-scripts')
