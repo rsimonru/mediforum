@@ -36,6 +36,10 @@
                         :allowClear="false" :multiple="false" wire:model.defer="project.fiscal_year" wire:key='fiscal_year' class="lg:w-3/12 w-full"></x-select>
                 </div>
                 <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-select label="{{ __('sales.bank_account') }}" query="banks_accounts" :parameters="['parameter1'=> session('company')->id ]" id="bank_account_id" name="bank_account_id" placeholder="{{ __('generic.choose') }}"
+                        :allowClear="true" :multiple="false" wire:model.defer="project.bank_account_id" wire:key='bank_account_id' class="flex-grow lg:w-1/2 w-full"></x-select>
+                </div>
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
                     <x-textarea label="{{ __('generic.observations') }}" skin="textarea-element" rows="3" classElement="flex-grow lg:w-1/2 w-full" wire:model.defer="project.description"></x-input>
                 </div>
             </div>

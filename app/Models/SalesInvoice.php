@@ -107,6 +107,11 @@ class SalesInvoice extends Model
         ->when(isset($filters['verifactu_pending']) && !empty($filters['verifactu_pending']), function($query) use ($filters) {
             return $query->whereNull('sales_invoices.verifactu_data');
         })
+        ->when(isset($filters['amount']) && !empty($filters['amount']) && !empty($filters['amount'][0]) && !empty($filters['amount'][1]), function ($query) use ($filters) {
+            return $query->whereHas('sales_invoices_products', function ($query) use ($filters) {
+                return $query->whereBetween('total_line', [$filters['amount'][0], $filters['amount'][1]]);
+            });
+        })
         ->when(isset($filters['date']) && !empty($filters['date']), function ($query) use ($filters) {
             return $query->whereBetween('sales_invoices.' . $filters['date'][0], [$filters['date'][1], $filters['date'][2]]);
         })

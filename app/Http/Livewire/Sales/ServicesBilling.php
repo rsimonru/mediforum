@@ -113,7 +113,7 @@ class ServicesBilling extends Component
                 $invoice->zip = $thirdparty->zip;
                 $invoice->phone = $thirdparty->phone;
                 $invoice->email = $thirdparty->invoice_email;
-                $invoice->bank_account_id = session('company')->banks_account->id ?? null;
+                $invoice->bank_account_id = $service->bank_account_id ? $service->bank_account_id : (session('company')->banks_account->id ?? null);
                 $invoice->save();
 
                 $line = new SalesInvoicesProduct();

@@ -192,6 +192,10 @@
                     <x-select label="{{ trans_choice('sales.customers', 1) }}" query="thirdparties" :parameters="['parameter1'=> 1 ]" id="filter_thirdparties" name="filter_thirdparties" placeholder="{{ __('generic.choose') }}"
                         :allowClear="true" :multiple="true" wire:model.defer="filter_thirdparties" wire:key='filter_thirdparties' class="flex-grow lg:w-1/2 w-full"></x-select>
                 </div>
+                <div class="flex lg:flex-nowrap flex-wrap w-full">
+                    <x-input label="{{ __('generic.amount') }} {{ __('generic.from') }}" skin="input_numeric" :edit="true" class="text-right" classElement="flex-grow lg:w-1/2 w-full lg:mr-2" wire:model.defer="filter_amount.0" addOn="las la-lg la-euro-sign"></x-input>
+                    <x-input label="{{ __('generic.amount') }} {{ __('generic.to') }}" skin="input_numeric" :edit="true" class="text-right" classElement="flex-grow lg:w-1/2 w-full" wire:model.defer="filter_amount.1" addOn="las la-lg la-euro-sign"></x-input>
+                </div>
             </x-slot>
             <x-slot name="buttons">
                 <x-button wire:click="deleteFilter" icon="delete" :hideText="false">

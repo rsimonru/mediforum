@@ -22,6 +22,7 @@ return new class extends Migration
             $table->tinyInteger('reference_required')->default(0);
             $table->json('month_values');
             $table->integer('fiscal_year');
+            $table->foreignId('bank_account_id')->nullable();
             $table->timestamps();
             $table->softDeletes();
 
@@ -36,6 +37,10 @@ return new class extends Migration
             $table->foreign('company_id')
                 ->references('id')
                 ->on('companies');
+
+            $table->foreign('bank_account_id')
+                ->references('id')
+                ->on('banks_accounts');
         });
     }
 

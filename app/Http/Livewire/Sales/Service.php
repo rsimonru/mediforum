@@ -24,6 +24,7 @@ class Service extends Component
             'thirdparty_id' => 'required',
             'project.fiscal_year' => 'required',
             'project.name' => 'required',
+            'project.bank_account_id' => 'nullable',
             'project.reference' => '',
             'project.reference_required' => '',
             'project.description' => '',
@@ -35,6 +36,7 @@ class Service extends Component
     {
         return [
             'thirdparty_id' => trans_choice('sales.customers', 1),
+            'project.bank_account_id' => __('sales.bank_account'),
         ];
     }
     public function mount($id=0)
@@ -71,6 +73,7 @@ class Service extends Component
             $this->project->company_id = session('company')->id;
         }
         $this->project->thirdparty_id = $this->thirdparty_id;
+        $this->project->bank_account_id = empty($this->project->bank_account_id) ? null : $this->project->bank_account_id;
 
         $this->project->month_values = array_combine(["1","2","3","4","5","6","7","8","9","10","11","12"], array_values($this->project->month_values));
         $this->project->reference_required = ($this->project->reference_required) ? true : false;

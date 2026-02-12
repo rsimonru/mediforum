@@ -26,6 +26,7 @@ class Invoices extends Component
     public $filter_states;
     public $filter_date;
     public $filter_assigned_to;
+    public $filter_amount;
     public $working_fiscal_year;
     public $filter_thirdparties;
     public $paid_date;
@@ -47,6 +48,7 @@ class Invoices extends Component
             1 => null,
             2 => null,
         ];
+        $this->filter_amount = [null, null];
         $this->selected = [];
         $this->working_fiscal_year = session('working_year');
         $this->email_bcc = auth()->user()->email;
@@ -54,14 +56,16 @@ class Invoices extends Component
     public function deleteFilter()
     {
         $this->filter_date = [
-            0 => [],
+            0 => null,
             1 => null,
             2 => null,
         ];
         $this->filter_states = [];
         $this->filter_assigned_to = [];
+        $this->filter_amount = [null, null];
         $this->reset(['filter_thirdparties']);
         $this->resetPage();
+        $this->dispatchBrowserEvent('updatenumericvalue');
     }
     public function filterInvoices()
     {
@@ -238,6 +242,7 @@ class Invoices extends Component
             'fiscal_year' => $this->working_fiscal_year,
             'thirdparties_ids' => $this->filter_thirdparties,
             'assigned_to' => (auth()->user()->commission_on_invoices) ? [auth()->user()->id] : $this->filter_assigned_to,
+            'amount' => $this->filter_amount,
         ];
         $invoices = SalesInvoice::emtGet(0, 0, [$this->sortBy => $this->sortDirection], $this->filters, ['thirdparty', 'state', 'sales_invoices_products']);
         $sumary = SalesInvoice::emtGetSummary($this->filters);

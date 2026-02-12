@@ -5,17 +5,15 @@
     $labelClass= "label absolute block border rounded bg-gray-200 border-gray-300 text-gray-600 top-0 ml-4 px-2 font-heading z-10";
     $errors_name = $attributes->whereStartsWith('wire:model')->first();
 @endphp
-<div class="relative flex flex-shrink flex-wrap text-sm mb-2 {{ $classElement }}"
-    wire:ignore
-    {{-- wire:key="{{ ($attributes->get('wire:key')) ? $attributes->get('wire:key').now() : $clean_component_id.now() }}" --}}
-    wire:key="{{ ($attributes->get('wire:key')) ? $attributes->get('wire:key') : $clean_component_id }}"
-    >
+<div class="relative flex flex-shrink flex-wrap text-sm mb-2 {{ $classElement }}" id="fp{{ $clean_component_id }}">
     <div class="text-sm w-full">
         @if(!empty($label))
             <label class="{{ $labelClass }}" for="{{ $attributes->get('id') }}">{{ $label }}</label>
         @endif
         <div class="text-sm w-full">
-            <div x-data="{
+            <div wire:ignore
+                wire:key="{{ ($attributes->get('wire:key')) ? $attributes->get('wire:key') : $clean_component_id }}"
+                x-data="{
                     value: @entangle($attributes->wire('model')),
                     instance: null,
                     init() {
@@ -52,11 +50,6 @@
                         <i class="las la-times ml-2"></i>
                     </span>
                 @endif
-                {{-- @if(!empty($addOn))
-                    <div class="absolute inset-0 left-auto flex items-center pointer-events-none pt-0 h-10 z-10">
-                        <span class="btn btn_primary text-slate-400 bg-gray-200 font-medium px-1 mt-3 h-10 pt-0 mr-0.5 border border-gray-300"><i class="{{ $addOn }}"></i></span>
-                    </div>
-                @endif --}}
             </div>
         </div>
     </div>
