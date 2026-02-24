@@ -166,10 +166,12 @@
         <div class="w-full">
             <div style="width: 100%; position:absolute; float: left;">
                 Forma de pago: Transferencia bancaria <br>
-                {{ $company->legal_form }} {{ ($invoice->banks_account) ?
-                    ($invoice->banks_account->bank.', '.$invoice->banks_account->address) :
-                    ($company->banks_account->bank.', '.$company->banks_account->address) }}<br>
-                IBAN: {{ ($invoice->banks_account) ? $invoice->banks_account->iban : $company->banks_account->iban }}<br>
+                @if($budget->banks_account || $company->banks_account)
+                    {{ $company->legal_form }} {{ ($invoice->banks_account) ?
+                        ($invoice->banks_account->bank.', '.$invoice->banks_account->address) :
+                        ($company->banks_account->bank.', '.$company->banks_account->address) }}<br>
+                    IBAN: {{ ($invoice->banks_account) ? $invoice->banks_account->iban : $company->banks_account->iban }}<br>
+                @endif
             </div>
         </div>
     </htmlpagefooter>
