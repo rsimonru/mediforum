@@ -56,19 +56,24 @@
 <body>
     <htmlpageheader name="page-header">
         <div class="mb-2">
-            <div style="width: 35%; position:absolute; float: left;">
-                <span class="text-5xl" style="color: rgb(20, 83, 136);">FACTURA</span>
-
-            </div>
-            <div style="width: 25%; position:absolute; float: left; text-align: center;">
-                <div class="qr-text" style="text-align: center;">QR tributario:</div>
-                <barcode code="{{config('mediforum.verifactu.qr_base_url')}}?nif={{$invoice->company->vat}}&numserie={{$invoice->number}}&fecha={{$invoice->invoice_date->format('d-m-Y')}}&importe={{number_format($invoice->total_line, 2, '.', '')}}"
-                    type="QR" class="barcode" size="1.8" error="M"></barcode>
-                <div class="qr-text" style="text-align: center;">Factura verificable en la sede electrónica de la AEAT</div>
-            </div>
-            <div style="width: 40%; position:absolute; float: left; text-align: right;">
-                <img src="/storage/companies/{{ $company->id }}/logo_gran.png" style="width: 250px;">
-            </div>
+            <table width="100%">
+                <tr>
+                    <td width="35%" style="text-align: left;">
+                        <span class="text-5xl" style="color: rgb(20, 83, 136);">FACTURA</span>
+                    </td>
+                    <td width="35%" style="text-align: center;">
+                        @if(!empty($invoice->verifactu_data))
+                        <div class="qr-text" style="text-align: center;">QR tributario:</div>
+                        <barcode code="{{config('mediforum.verifactu.qr_base_url')}}?nif={{$invoice->company->vat}}&numserie={{$invoice->number}}&fecha={{$invoice->invoice_date->format('d-m-Y')}}&importe={{number_format($invoice->total_line, 2, '.', '')}}"
+                            type="QR" class="barcode" size="1.8" error="M"></barcode>
+                        <div class="qr-text" style="text-align: center;">Factura verificable en la sede electrónica de la AEAT</div>
+                        @endif
+                    </td>
+                    <td width="30%" style="text-align: right;">
+                        <img src="/storage/companies/{{ $company->id }}/logo_gran.png" style="width: 250px;">
+                    </td>
+                </tr>
+            </table>
         </div>
     </htmlpageheader>
     <table width="100%" class="mb-4">
@@ -166,7 +171,7 @@
         <div class="w-full">
             <div style="width: 100%; position:absolute; float: left;">
                 Forma de pago: Transferencia bancaria <br>
-                @if($budget->banks_account || $company->banks_account)
+                @if($invoice->banks_account || $company->banks_account)
                     {{ $company->legal_form }} {{ ($invoice->banks_account) ?
                         ($invoice->banks_account->bank.', '.$invoice->banks_account->address) :
                         ($company->banks_account->bank.', '.$company->banks_account->address) }}<br>
