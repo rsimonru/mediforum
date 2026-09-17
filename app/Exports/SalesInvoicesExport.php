@@ -26,6 +26,8 @@ class SalesInvoicesExport extends ExcelExport
             ['title' => __('generic.zip'), 'type' => 'string', 'width' => 15],
             ['title' => __('generic.email'), 'type' => 'string', 'width' => 50],
             ['title' => __('generic.phone'), 'type' => 'string', 'width' => 10],
+            ['title' => __('sales.reference'), 'type' => 'string', 'width' => 15],
+            ['title' => __('generic.description'), 'type' => 'string', 'width' => 50],
             ['title' => __('sales.base_amount'), 'type' => 'euro', 'width' => 10],
             ['title' => __('sales.taxes_amount'), 'type' => 'euro', 'width' => 10],
             ['title' => __('sales.total_amount'), 'type' => 'euro', 'width' => 10],
@@ -48,6 +50,8 @@ class SalesInvoicesExport extends ExcelExport
             $record->zip,
             $record->email,
             $record->phone,
+            $record->reference,
+            $record->description,
             $record->base_line,
             $record->tax_line,
             $record->total_line,
@@ -59,7 +63,7 @@ class SalesInvoicesExport extends ExcelExport
     public function setQuery()
     {
         $this->query = SalesInvoice::select('sales_invoices.*')
-        ->selectRaw('sum(sip.base_line) as base_line, sum(sip.tax_line) as tax_line, sum(sip.total_line) as total_line')
+        ->selectRaw('sum(sip.base_line) as base_line, sum(sip.tax_line) as tax_line, sum(sip.total_line) as total_line, min(sip.description) as description')
         ->leftJoin('sales_invoices_products as sip', 'sip.sinvoice_id', 'sales_invoices.id')
         ->groupBy('sales_invoices.id')->with('state');
         $this->query = SalesInvoice::dlApplyFilters($this->query, $this->filters);
